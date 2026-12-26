@@ -46,7 +46,7 @@ spawn-sh-at-startup "qs -p ~/Projects/My-Dune/shell"
 
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
-    Mod+Space repeat=false hotkey-overlay-title="Launcher" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call launcher toggle"; }
+    Mod+D repeat=false hotkey-overlay-title="Launcher" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call launcher toggle"; }
     Mod+Return repeat=false hotkey-overlay-title="Terminal" { spawn "alacritty"; }
     Mod+Escape repeat=false hotkey-overlay-title="Lock" { spawn "hyprlock"; }
     Mod+Q repeat=false { close-window; }

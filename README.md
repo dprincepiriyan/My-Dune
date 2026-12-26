@@ -18,7 +18,7 @@ Mod is Super, or Alt when running in a window.
 
 | Key | Action |
 |---|---|
-| Mod+Space | Launcher |
+| Mod+D | Launcher |
 | Mod+Return | Terminal |
 | Mod+Q | Close window |
 | Mod+H J K L or arrows | Move focus (add Shift to move the window) |
