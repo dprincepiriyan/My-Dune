@@ -1,0 +1,40 @@
+# My-Dune
+
+A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github.com/YaLTeR/niri) manages the windows; the bar and launcher are written from scratch in [Quickshell](https://quickshell.org).
+
+## Try it
+
+```sh
+sudo pacman -S --needed niri quickshell otf-montserrat alacritty hyprlock brightnessctl wireplumber upower
+git clone https://github.com/dprincepiriyan/My-Dune.git ~/Projects/My-Dune
+niri -c ~/Projects/My-Dune/niri/config.kdl
+```
+
+Run from an existing desktop, that opens My-Dune in a window and changes nothing else. The config expects the repo at `~/Projects/My-Dune`.
+
+## Keys
+
+Mod is Super, or Alt when running in a window.
+
+| Key | Action |
+|---|---|
+| Mod+Space | Launcher |
+| Mod+Return | Terminal |
+| Mod+Q | Close window |
+| Mod+H J K L or arrows | Move focus (add Shift to move the window) |
+| Mod+1 to 9 | Workspace (add Shift to send the column there) |
+| Mod+Tab | Overview |
+| Mod+Escape | Lock |
+| Mod+Shift+E | Quit |
+| Mod+Shift+/ | Show every key |
+
+## Battery
+
+Animations run only while the charger is plugged in. On battery the shell stops its own and writes `niri/power.kdl`, which turns niri's off too.
+
+## Test
+
+```sh
+niri validate -c niri/config.kdl
+QT_QPA_PLATFORM=offscreen /usr/lib/qt6/bin/qmltestrunner -input tests
+```
