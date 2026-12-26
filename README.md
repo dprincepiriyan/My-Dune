@@ -1,14 +1,16 @@
 # My-Dune
 
-A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github.com/YaLTeR/niri) manages the windows; the bar, launcher and living dune wallpaper are written from scratch in [Quickshell](https://quickshell.org).
+A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github.com/YaLTeR/niri) manages the windows; the bar, launcher, notifications, power menu and living dune wallpaper are written from scratch in [Quickshell](https://quickshell.org).
 
 ## Try it
 
 ```sh
 sudo pacman -S --needed niri quickshell otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick hyprlock brightnessctl wireplumber upower
 git clone https://github.com/dprincepiriyan/My-Dune.git ~/Projects/My-Dune
-niri -c ~/Projects/My-Dune/niri/config.kdl
+dbus-run-session niri -c ~/Projects/My-Dune/niri/config.kdl
 ```
+
+`dbus-run-session` lets My-Dune show its own notifications while another desktop is running.
 
 Run from an existing desktop, that opens My-Dune in a window and changes nothing else. The config expects the repo at `~/Projects/My-Dune`.
 
@@ -25,7 +27,8 @@ Mod is Super, or Alt when running in a window.
 | Mod+1 to 9 | Workspace (add Shift to send the column there) |
 | Mod+Tab | Overview |
 | Mod+Escape | Lock |
-| Mod+Shift+E | Quit |
+| Mod+Shift+E | Power menu: lock, sleep, log out, restart, shut down |
+| Ctrl+Alt+Delete | Quit, even if the shell has crashed |
 | Mod+Shift+/ | Show every key |
 
 ## Change the pictures

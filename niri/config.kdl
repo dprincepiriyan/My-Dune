@@ -68,7 +68,9 @@ binds {
     Mod+Return repeat=false hotkey-overlay-title="Terminal" { spawn-sh "kitty -c ~/Projects/My-Dune/terminal/kitty.conf ~/Projects/My-Dune/terminal/greet.sh"; }
     Mod+Escape repeat=false hotkey-overlay-title="Lock" { spawn "hyprlock"; }
     Mod+Q repeat=false { close-window; }
-    Mod+Shift+E { quit; }
+    Mod+Shift+E repeat=false hotkey-overlay-title="Power menu" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call power toggle"; }
+    // Works even if the shell has crashed.
+    Ctrl+Alt+Delete { quit; }
 
     Mod+H { focus-column-left; }
     Mod+L { focus-column-right; }
@@ -124,8 +126,8 @@ binds {
     XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
     XF86AudioMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
     XF86AudioMicMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
-    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "-c" "backlight" "set" "5%+"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "-c" "backlight" "set" "5%-"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call osd brightness $(brightnessctl -m -c backlight set 5%+ | cut -d, -f4 | tr -d %)"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call osd brightness $(brightnessctl -m -c backlight --min-value=8 set 5%- | cut -d, -f4 | tr -d %)"; }
 
     Print { screenshot; }
     Ctrl+Print { screenshot-screen; }
