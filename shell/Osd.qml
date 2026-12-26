@@ -10,6 +10,7 @@ PanelWindow {
     property string label: ""
     property int percent: 0
     property bool muted: false
+    property string message: ""
     readonly property var audio: Pipewire.defaultAudioSink?.audio ?? null
 
     visible: false
@@ -24,6 +25,7 @@ PanelWindow {
     WlrLayershell.namespace: "my-dune-osd"
 
     function show(name, value, off) {
+        message = "";
         label = name;
         percent = value;
         muted = off;
@@ -48,6 +50,7 @@ PanelWindow {
     IpcHandler {
         target: "osd"
         function brightness(percent: int): void { root.show("Brightness", percent, false); }
+        function message(name: string, text: string): void { root.show(name, 100, false); root.message = text; }
     }
 
     Text {
@@ -58,7 +61,7 @@ PanelWindow {
     }
     Text {
         anchors { right: parent.right; top: parent.top; rightMargin: 20; topMargin: 13 }
-        text: root.muted ? "MUTED" : root.percent + "%"
+        text: root.message ? root.message.toUpperCase() : root.muted ? "MUTED" : root.percent + "%"
         color: root.muted ? Theme.danger : Theme.sand
         font { family: Theme.font; pixelSize: 11; letterSpacing: 2; weight: Font.Medium }
     }

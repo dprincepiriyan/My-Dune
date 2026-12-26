@@ -1,0 +1,8 @@
+#!/bin/sh
+# Next power profile: performance, balanced, power-saver.
+case $(powerprofilesctl get) in
+    performance) next=balanced ;;
+    balanced) next=power-saver ;;
+    *) next=performance ;;
+esac
+powerprofilesctl set $next && qs -p "$(dirname "$(readlink -f "$0")")/../shell" ipc call osd message Power "$next"

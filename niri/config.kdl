@@ -44,10 +44,38 @@ window-rule {
     default-window-height { fixed 520; }
 }
 
-// Without this the border colour shows through the glass terminal.
+// Slightly see-through windows; Mod+Shift+S makes one solid. The terminal has its own glass.
 window-rule {
-    match app-id="^(kitty|my-dune-float)$"
-    draw-border-with-background false
+    exclude app-id="^(kitty|my-dune-float)$"
+    opacity 0.95
+}
+window-rule {
+    match is-active=false
+    exclude app-id="^(kitty|my-dune-float)$"
+    opacity 0.90
+}
+// Without this the border colour shows through see-through windows.
+window-rule { draw-border-with-background false; }
+
+window-rule {
+    match app-id=r"^dev\.lockin\.(daily|weekly|monthly|quarterly|yearly)$"
+    open-floating true
+    open-focused true
+    default-column-width { fixed 580; }
+    default-window-height { fixed 780; }
+}
+window-rule {
+    match app-id=r"^dev\.lockin\.calendar$"
+    open-floating true
+    open-focused true
+    default-column-width { fixed 1040; }
+    default-window-height { fixed 560; }
+}
+window-rule {
+    match app-id=r"^dev\.hype\.Flow$"
+    open-floating true
+    default-column-width { fixed 960; }
+    default-window-height { fixed 680; }
 }
 
 prefer-no-csd
@@ -70,53 +98,109 @@ include optional=true "live.kdl"
 
 spawn-sh-at-startup "qs -p ~/Projects/My-Dune/shell"
 spawn-sh-at-startup "~/Projects/My-Dune/session/autolock"
+// Dictation. Only in a real session: a test window would start a second copy.
+spawn-sh-at-startup "[ -z \"$NIRI_CONFIG\" ] || exec ~/.local/bin/hype-flow --background"
 // asks for your password when an app needs admin rights
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
 spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
 
 binds {
-    Mod+Shift+Slash { show-hotkey-overlay; }
-    Mod+D repeat=false hotkey-overlay-title="Launcher" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call launcher toggle"; }
-    Mod+C repeat=false hotkey-overlay-title="Clipboard history" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call clipboard toggle"; }
-    Mod+Return repeat=false hotkey-overlay-title="Terminal" { spawn-sh "kitty -c ~/Projects/My-Dune/terminal/kitty.conf ~/Projects/My-Dune/terminal/greet.sh"; }
-    Mod+Escape repeat=false hotkey-overlay-title="Lock" { spawn-sh "~/Projects/My-Dune/lock/lock.sh"; }
-    Mod+Q repeat=false { close-window; }
-    Mod+Shift+E repeat=false hotkey-overlay-title="Power menu" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call power toggle"; }
-    // Works even if the shell has crashed.
-    Ctrl+Alt+Delete { quit; }
+    // Apps
+    Mod+T repeat=false hotkey-overlay-title="Terminal" { spawn-sh "kitty -c ~/Projects/My-Dune/terminal/kitty.conf ~/Projects/My-Dune/terminal/greet.sh"; }
+    Mod+Return repeat=false hotkey-overlay-title=null { spawn-sh "kitty -c ~/Projects/My-Dune/terminal/kitty.conf ~/Projects/My-Dune/terminal/greet.sh"; }
+    Mod+A repeat=false hotkey-overlay-title="Launcher" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call launcher toggle"; }
+    Mod+D repeat=false hotkey-overlay-title=null { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call launcher toggle"; }
+    Mod+V repeat=false hotkey-overlay-title="Clipboard history" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call clipboard toggle"; }
+    Mod+Period repeat=false hotkey-overlay-title="Emoji" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call emoji toggle"; }
+    Mod+E repeat=false hotkey-overlay-title="Files" { spawn "nautilus" "-w"; }
+    Mod+U repeat=false hotkey-overlay-title=null { spawn "nautilus" "-w"; }
+    Mod+B repeat=false hotkey-overlay-title="Browser" { spawn "brave"; }
+    Mod+C repeat=false hotkey-overlay-title="Neovim" { spawn-sh "kitty -c ~/Projects/My-Dune/terminal/kitty.conf nvim"; }
+    Ctrl+Shift+Escape repeat=false hotkey-overlay-title="htop" { spawn-sh "kitty -c ~/Projects/My-Dune/terminal/kitty.conf htop"; }
+    Mod+Shift+P repeat=false hotkey-overlay-title="Pick a colour" { spawn "hyprpicker" "-a"; }
+    // The Copilot key, under every name keyboards give it.
+    Mod+Shift+F23 repeat=false hotkey-overlay-title="VS Code" { spawn "code"; }
+    Mod+Shift+XF86TouchpadOff repeat=false { spawn "code"; }
+    Mod+Shift+XF86Assistant repeat=false { spawn "code"; }
+    Mod+F23 repeat=false { spawn "code"; }
+    Mod+XF86Assistant repeat=false { spawn "code"; }
+    XF86Assistant repeat=false { spawn "code"; }
 
-    Mod+H { focus-column-left; }
-    Mod+L { focus-column-right; }
-    Mod+J { focus-window-or-workspace-down; }
-    Mod+K { focus-window-or-workspace-up; }
+    // Goals and dictation
+    Mod+Y repeat=false hotkey-overlay-title="Lock-in goals" { spawn "~/.config/scripts/lockin" "menu"; }
+    Mod+Shift+Y repeat=false hotkey-overlay-title="Quick-add goal" { spawn "~/.config/scripts/lockin" "quick"; }
+    Alt+Space repeat=false hotkey-overlay-title="Dictate" { spawn-sh "gapplication action dev.hype.Flow toggle 2>/dev/null || exec ~/.local/bin/hype-flow --toggle"; }
+    Mod+Ctrl+Escape repeat=false hotkey-overlay-title="Cancel dictation" { spawn-sh "gapplication action dev.hype.Flow cancel 2>/dev/null || exec ~/.local/bin/hype-flow --cancel"; }
+
+    // Session
+    Mod+L repeat=false hotkey-overlay-title="Lock" { spawn-sh "~/Projects/My-Dune/lock/lock.sh & sleep 30; pidof hyprlock && niri msg action power-off-monitors"; }
+    Mod+Shift+Delete repeat=false hotkey-overlay-title="Power menu" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call power toggle"; }
+    Mod+Shift+E repeat=false hotkey-overlay-title=null { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call power toggle"; }
+    // These two work even if the shell has crashed.
+    Mod+Delete { quit; }
+    Ctrl+Alt+Delete { quit; }
+    XF86PowerOff repeat=false allow-when-locked=true { spawn "systemctl" "suspend"; }
+    XF86Sleep repeat=false allow-when-locked=true { spawn "systemctl" "suspend"; }
+    XF86Suspend repeat=false allow-when-locked=true { spawn "systemctl" "suspend"; }
+    Mod+M repeat=false hotkey-overlay-title="Cycle power profile" { spawn-sh "~/Projects/My-Dune/session/power-profile"; }
+    Mod+Shift+D repeat=false hotkey-overlay-title="Toggle refresh rate" { spawn-sh "~/Projects/My-Dune/session/refresh-rate"; }
+    Mod+Alt+Up repeat=false hotkey-overlay-title="Restart the bar" { spawn-sh "qs -p ~/Projects/My-Dune/shell kill; exec qs -p ~/Projects/My-Dune/shell"; }
+    Mod+Alt+R repeat=false hotkey-overlay-title=null { spawn-sh "qs -p ~/Projects/My-Dune/shell kill; exec qs -p ~/Projects/My-Dune/shell"; }
+    Mod+Alt+Down repeat=false hotkey-overlay-title="Stop the bar" { spawn-sh "qs -p ~/Projects/My-Dune/shell kill"; }
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    // Windows
+    Mod+Q repeat=false { close-window; }
+    Ctrl+Q repeat=false { close-window; }
+    Alt+F4 repeat=false { close-window; }
     Mod+Left { focus-column-left; }
     Mod+Right { focus-column-right; }
-    Mod+Down { focus-window-or-workspace-down; }
-    Mod+Up { focus-window-or-workspace-up; }
+    Mod+Up { focus-window-up; }
+    Mod+Down { focus-window-down; }
+    Alt+Shift+Left { move-column-left; }
+    Alt+Shift+Right { move-column-right; }
+    Alt+Shift+Up { move-window-up; }
+    Alt+Shift+Down { move-window-down; }
+    Mod+Space { toggle-window-floating; }
+    Mod+Shift+Space { switch-focus-between-floating-and-tiling; }
+    Mod+W { toggle-column-tabbed-display; }
+    Mod+Shift+S repeat=false { toggle-window-rule-opacity; }
+    Mod+BracketLeft { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+Comma { consume-window-into-column; }
 
-    Mod+Shift+H { move-column-left; }
-    Mod+Shift+L { move-column-right; }
-    Mod+Shift+J { move-window-down-or-to-workspace-down; }
-    Mod+Shift+K { move-window-up-or-to-workspace-up; }
-    Mod+Shift+Left { move-column-left; }
-    Mod+Shift+Right { move-column-right; }
-    Mod+Shift+Down { move-window-down-or-to-workspace-down; }
-    Mod+Shift+Up { move-window-up-or-to-workspace-up; }
-
-    Mod+Ctrl+Left { focus-monitor-left; }
-    Mod+Ctrl+Right { focus-monitor-right; }
-    Mod+Ctrl+Shift+Left { move-column-to-monitor-left; }
-    Mod+Ctrl+Shift+Right { move-column-to-monitor-right; }
-
-    Mod+R { switch-preset-column-width; }
+    // Sizes
     Mod+F { maximize-column; }
     Mod+Shift+F { fullscreen-window; }
-    Mod+V { toggle-window-floating; }
-    Mod+Tab repeat=false { toggle-overview; }
-    Mod+Comma { consume-or-expel-window-left; }
-    Mod+Period { consume-or-expel-window-right; }
+    Mod+Ctrl+F { expand-column-to-available-width; }
+    Mod+Shift+C { center-column; }
+    Mod+R { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-window-height; }
+    Mod+Ctrl+R { reset-window-height; }
+    Mod+Ctrl+Left { set-column-width "-30"; }
+    Mod+Ctrl+Right { set-column-width "+30"; }
+    Mod+Ctrl+Up { set-window-height "-30"; }
+    Mod+Ctrl+Down { set-window-height "+30"; }
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
 
+    // Workspaces and monitors
+    Mod+Tab repeat=false { toggle-overview; }
+    Mod+O repeat=false { toggle-overview; }
+    Mod+Page_Down { focus-workspace-down; }
+    Mod+Page_Up { focus-workspace-up; }
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+    Mod+Ctrl+Page_Down { move-column-to-workspace-down; }
+    Mod+Ctrl+Page_Up { move-column-to-workspace-up; }
+    Mod+Shift+Left { focus-monitor-left; }
+    Mod+Shift+Right { focus-monitor-right; }
+    Mod+Shift+Alt+Left { move-column-to-monitor-left; }
+    Mod+Shift+Alt+Right { move-column-to-monitor-right; }
     Mod+1 { focus-workspace 1; }
     Mod+2 { focus-workspace 2; }
     Mod+3 { focus-workspace 3; }
@@ -126,6 +210,7 @@ binds {
     Mod+7 { focus-workspace 7; }
     Mod+8 { focus-workspace 8; }
     Mod+9 { focus-workspace 9; }
+    Mod+0 { focus-workspace 10; }
     Mod+Shift+1 { move-column-to-workspace 1; }
     Mod+Shift+2 { move-column-to-workspace 2; }
     Mod+Shift+3 { move-column-to-workspace 3; }
@@ -135,11 +220,20 @@ binds {
     Mod+Shift+7 { move-column-to-workspace 7; }
     Mod+Shift+8 { move-column-to-workspace 8; }
     Mod+Shift+9 { move-column-to-workspace 9; }
+    Mod+Shift+0 { move-column-to-workspace 10; }
 
+    // Sound, media, brightness
+    F12 allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%+"; }
     XF86AudioRaiseVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%+"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+    F11 allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn "wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%-"; }
+    F10 allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
     XF86AudioMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
     XF86AudioMicMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
+    XF86AudioPlay allow-when-locked=true repeat=false { spawn "playerctl" "play-pause"; }
+    XF86AudioPause allow-when-locked=true repeat=false { spawn "playerctl" "play-pause"; }
+    XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
+    XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
     XF86MonBrightnessUp allow-when-locked=true { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call osd brightness $(brightnessctl -m -c backlight set 5%+ | cut -d, -f4 | tr -d %)"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call osd brightness $(brightnessctl -m -c backlight --min-value=8 set 5%- | cut -d, -f4 | tr -d %)"; }
 

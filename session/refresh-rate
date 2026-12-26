@@ -1,0 +1,10 @@
+#!/bin/sh
+# Switches the focused monitor between its highest and lowest refresh rate at the current resolution.
+set -e
+next=$(niri msg --json focused-output | jq -r '
+    .name as $name | .modes[.current_mode] as $now
+    | [.modes[] | select(.width == $now.width and .height == $now.height)] | sort_by(.refresh_rate)
+    | (if $now.refresh_rate == last.refresh_rate then first else last end)
+    | "\($name) \(.width)x\(.height)@\(.refresh_rate / 1000)"')
+niri msg output "${next% *}" mode "${next#* }"
+qs -p "$(dirname "$(readlink -f "$0")")/../shell" ipc call osd message Refresh "${next#*@} Hz"

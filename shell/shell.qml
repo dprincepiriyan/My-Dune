@@ -11,6 +11,7 @@ ShellRoot {
     }
     Launcher {}
     Clipboard {}
+    Emoji {}
     PowerMenu {}
     Osd {}
     Notifications {}

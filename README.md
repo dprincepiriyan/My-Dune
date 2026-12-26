@@ -5,7 +5,7 @@ A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github
 ## Try it
 
 ```sh
-sudo pacman -S --needed niri quickshell otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick hypridle cliphist wl-clipboard polkit-gnome networkmanager blueman hyprlock brightnessctl wireplumber upower
+sudo pacman -S --needed niri quickshell otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick hypridle cliphist wl-clipboard polkit-gnome networkmanager blueman playerctl hyprpicker power-profiles-daemon jq hyprlock brightnessctl wireplumber upower
 git clone https://github.com/dprincepiriyan/My-Dune.git ~/Projects/My-Dune
 dbus-run-session niri -c ~/Projects/My-Dune/niri/config.kdl
 ```
@@ -16,21 +16,28 @@ Run from an existing desktop, that opens My-Dune in a window and changes nothing
 
 ## Keys
 
-Mod is Super, or Alt when running in a window.
+Mod is Super, or Alt when running in a window. Mod+Shift+/ shows a list on screen; all of them are in `niri/config.kdl`.
 
 | Key | Action |
 |---|---|
-| Mod+D | Launcher |
-| Mod+Return | Terminal |
-| Mod+C | Clipboard history |
+| Mod+A or D | Launcher |
+| Mod+T or Return | Terminal |
+| Mod+V | Clipboard history |
+| Mod+. | Emoji |
+| Mod+E / B / C | Files / browser / Neovim |
 | Mod+Q | Close window |
-| Mod+H J K L or arrows | Move focus (add Shift to move the window) |
-| Mod+1 to 9 | Workspace (add Shift to send the column there) |
+| Mod+arrows | Move focus |
+| Alt+Shift+arrows | Move window |
+| Mod+Ctrl+arrows | Resize |
+| Mod+F, Mod+Shift+F | Maximise, fullscreen |
+| Mod+Space | Float or tile |
+| Mod+1 to 0 | Workspace (add Shift to send the column there) |
 | Mod+Tab | Overview |
-| Mod+Escape | Lock |
-| Mod+Shift+E | Power menu: lock, sleep, log out, restart, shut down |
-| Ctrl+Alt+Delete | Quit, even if the shell has crashed |
-| Mod+Shift+/ | Show every key |
+| Mod+L | Lock |
+| Mod+Shift+Delete | Power menu |
+| Mod+Delete | Quit, even if the shell has crashed |
+
+A few keys start apps from the author's machine (`brave`, `code`, `nautilus`, `lockin`, `hype-flow`). Change or remove them to taste.
 
 ## Use it as your desktop
 
