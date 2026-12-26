@@ -1,7 +1,6 @@
 pragma Singleton
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import Quickshell.Services.UPower
 
 Singleton {
@@ -29,34 +28,4 @@ Singleton {
 
     // Every animation in the shell checks this: plugged in moves, battery is still.
     readonly property bool animate: !UPower.onBattery
-
-    // niri, kitty and hyprlock cannot see this file, so each includes a small one that is rewritten here.
-    FileView {
-        id: niri
-        path: Quickshell.shellPath("../niri/live.kdl")
-        printErrors: false
-    }
-    FileView {
-        id: kitty
-        path: Quickshell.shellPath("../terminal/live.conf")
-        printErrors: false
-        // USR1 makes open kitty windows reload their config.
-        onSaved: Quickshell.execDetached(["pkill", "-USR1", "-x", "kitty"])
-    }
-    FileView {
-        id: lock
-        path: Quickshell.shellPath("../lock/live.conf")
-        printErrors: false
-    }
-    function syncNiri() {
-        niri.setText((animate ? "" : "animations { off; }\n") + (isNight ? 'layout { border { inactive-color "#2c3a50"; }; }\n' : "") + "// written by the shell\n");
-    }
-    function syncTime() {
-        lock.setText("$image = " + Quickshell.shellPath(isNight ? "../lock/night.jpg" : "../lock/day.jpg") + "\n"
-            + (isNight ? "$ground = rgb(0b0f18)\n$text = rgb(d5deec)\n$dim = rgb(aab6ca)\n$accent = rgb(9db8dc)\n" : ""));
-        kitty.setText(isNight ? "include night.conf\n" : "# written by the shell\n");
-    }
-    onAnimateChanged: syncNiri()
-    onIsNightChanged: { syncNiri(); syncTime(); }
-    Component.onCompleted: { syncNiri(); syncTime(); }
 }

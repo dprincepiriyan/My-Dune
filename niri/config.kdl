@@ -98,8 +98,8 @@ include optional=true "live.kdl"
 
 spawn-sh-at-startup "qs -p ~/Projects/My-Dune/shell"
 spawn-sh-at-startup "~/Projects/My-Dune/session/autolock"
-// Dictation. Only in a real session: a test window would start a second copy.
-spawn-sh-at-startup "[ -z \"$NIRI_CONFIG\" ] || exec ~/.local/bin/hype-flow --background"
+// Dictation. Only in a real session: a test window has its own bus and would start a second copy.
+spawn-sh-at-startup "[ \"$DBUS_SESSION_BUS_ADDRESS\" != \"unix:path=$XDG_RUNTIME_DIR/bus\" ] || exec ~/.local/bin/hype-flow --background"
 // asks for your password when an app needs admin rights
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"

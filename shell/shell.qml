@@ -1,6 +1,7 @@
 import Quickshell
 
 ShellRoot {
+    Sync {}
     Variants {
         model: Quickshell.screens
         Wallpaper {}
