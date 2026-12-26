@@ -75,8 +75,8 @@ PanelWindow {
                     anchors.fill: parent
                     onClicked: {
                         const open = card.modelData.actions.find(a => a.identifier === "default");
-                        if (open) open.invoke();
-                        card.modelData.dismiss();
+                        if (open) open.invoke(); // closes it too
+                        else card.modelData.dismiss();
                     }
                 }
 

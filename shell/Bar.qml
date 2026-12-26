@@ -2,6 +2,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
 import Quickshell.Networking
+import Quickshell.Services.Mpris
+import Quickshell.Services.SystemTray
 
 PanelWindow {
     id: bar
@@ -15,6 +17,12 @@ PanelWindow {
     readonly property int current: places.findIndex(w => w.is_active)
 
     readonly property var wifi: Networking.devices.values.find(d => d.type === DeviceType.Wifi && d.connected)?.networks.values.find(n => n.connected)
+
+    // What plays now, else what played last, so that a second click resumes what the first one paused.
+    readonly property var playing: Mpris.players.values.find(p => p.isPlaying) ?? null
+    property var played: null
+    onPlayingChanged: if (playing) played = playing
+    readonly property var player: playing ?? (Mpris.players.values.includes(played) ? played : Mpris.players.values.find(p => p.trackTitle)) ?? null
 
     SystemClock { id: clock; precision: SystemClock.Minutes }
 
@@ -79,9 +87,43 @@ PanelWindow {
         font { family: Theme.font; pixelSize: 13; letterSpacing: 6; weight: Font.Medium }
     }
 
+    Link {
+        readonly property real room: stats.x - 30 - x
+        visible: bar.player !== null && bar.player.trackTitle !== "" && room > 160
+        x: bar.width / 2 + 60
+        label: bar.player?.isPlaying ? "PLAYING" : "PAUSED"
+        value: [bar.player?.trackTitle, bar.player?.trackArtist].filter(s => s).join("  ·  ")
+        maxWidth: Math.min(260, room - 65)
+        onClicked: if (bar.player.canTogglePlaying) bar.player.togglePlaying()
+    }
+
+    TrayMenu { id: menu; anchor.window: bar }
+
     Row {
+        id: stats
         anchors { right: parent.right; rightMargin: 20; verticalCenter: parent.verticalCenter }
         spacing: 14
+        Repeater {
+            model: SystemTray.items
+            Image {
+                id: icon
+                required property var modelData
+                anchors.verticalCenter: parent.verticalCenter
+                width: 16; height: 16
+                sourceSize { width: 32; height: 32 }
+                source: modelData.icon
+                Accessible.name: modelData.title
+                MouseArea {
+                    anchors.fill: parent
+                    acceptedButtons: Qt.LeftButton | Qt.RightButton
+                    onClicked: event => {
+                        const item = icon.modelData;
+                        if (item.hasMenu && (event.button === Qt.RightButton || item.onlyMenu)) menu.show(item.menu, icon.mapToItem(null, 0, 0).x);
+                        else item.activate();
+                    }
+                }
+            }
+        }
         Link {
             // Too narrow a bar would run into the clock.
             visible: bar.width >= 1200 && Networking.devices.values.length > 0
