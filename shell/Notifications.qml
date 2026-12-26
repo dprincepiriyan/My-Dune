@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Services.Notifications
 import Quickshell.Wayland
 
@@ -23,14 +24,29 @@ PanelWindow {
         onNotification: notification => notification.tracked = true
     }
 
+    // lock/lock.sh keeps this file while the screen is locked.
+    property bool locked: false
+    FileView {
+        path: Quickshell.env("XDG_RUNTIME_DIR") + "/my-dune-locked"
+        watchChanges: true
+        printErrors: false
+        onFileChanged: reload()
+        onLoaded: root.locked = true
+        onLoadFailed: root.locked = false
+    }
+
     // Lives outside the cards, so ones waiting behind the first five expire too.
     Instantiator {
         model: server.trackedNotifications
         Timer {
             required property var modelData
-            interval: 6000
-            running: modelData.urgency !== NotificationUrgency.Critical
+            // -1: the app leaves it to us. 0: stay until clicked.
+            interval: modelData.expireTimeout > 0 ? modelData.expireTimeout : 6000
+            // Waits while locked, so what came in is still there afterwards.
+            running: !root.locked && modelData.urgency !== NotificationUrgency.Critical && modelData.expireTimeout !== 0
             onTriggered: modelData.expire()
+            readonly property string words: modelData.summary + modelData.body
+            onWordsChanged: if (running) restart()
         }
     }
 

@@ -89,4 +89,5 @@ Animations run only while the charger is plugged in. On battery the sand stands 
 niri validate -c niri/config.kdl
 QT_QPA_PLATFORM=offscreen /usr/lib/qt6/bin/qmltestrunner -input tests
 sh tests/lock.sh
+sh tests/shaders.sh
 ```
