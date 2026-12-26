@@ -46,7 +46,10 @@ PanelWindow {
             running: !root.locked && modelData.urgency !== NotificationUrgency.Critical && modelData.expireTimeout !== 0
             onTriggered: modelData.expire()
             readonly property string words: modelData.summary + modelData.body
-            onWordsChanged: if (running) restart()
+            onWordsChanged: {
+                Study.remember(modelData, modelData.urgency === NotificationUrgency.Critical);
+                if (running) restart();
+            }
         }
     }
 
@@ -58,7 +61,11 @@ PanelWindow {
 
         Repeater {
             id: cards
-            model: ScriptModel { values: [...server.trackedNotifications.values].reverse().slice(0, 5) }
+            // While quiet only critical ones and our own show; the rest wait in the history.
+            model: ScriptModel {
+                values: [...server.trackedNotifications.values].reverse()
+                    .filter(n => !Study.quiet || n.urgency === NotificationUrgency.Critical || n.hints.category === "my-dune").slice(0, 5)
+            }
             Rectangle {
                 id: card
                 required property var modelData

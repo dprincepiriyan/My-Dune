@@ -13,6 +13,7 @@ ShellRoot {
     Launcher {}
     Clipboard {}
     Emoji {}
+    History {}
     PowerMenu {}
     Osd {}
     Notifications {}

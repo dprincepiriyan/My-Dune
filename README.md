@@ -24,6 +24,9 @@ Mod is Super, or Alt when running in a window. Mod+Shift+/ shows a list on scree
 | Mod+T or Return | Terminal |
 | Mod+V | Clipboard history |
 | Mod+. | Emoji |
+| Mod+N | Study mode |
+| Mod+Ctrl+N | Do not disturb |
+| Mod+Shift+N | Past notifications |
 | Mod+E / B / C | Files / browser / Neovim |
 | Mod+Q | Close window |
 | Mod+arrows | Move focus |
@@ -78,6 +81,12 @@ From 40% CPU a mound travels under the dunes. After 8 seconds at 90% or more the
 ## Goals
 
 The bar shows the day count and today's goals from `~/.config/scripts/lockin`, if that script exists. Click it for today's list. It also sends the script's reminders. The entry hides when there is no room beside the clock.
+
+## Study mode
+
+Mod+N starts 25 quiet minutes: a worm crosses the bar, and when it reaches the thumper you get a break. Popups are held back meanwhile, except critical ones. Mod+Ctrl+N holds them back without a timer. Click the bar entry to stop either.
+
+Mod+Shift+N lists the last 50 notifications; choose one to see it in full. The list lives in memory only and is gone when the bar restarts. The length is in `shell/Study.qml`.
 
 ## Tray and now playing
 

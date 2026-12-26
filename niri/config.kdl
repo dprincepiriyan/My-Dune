@@ -113,6 +113,9 @@ binds {
     Mod+D repeat=false hotkey-overlay-title=null { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call launcher toggle"; }
     Mod+V repeat=false hotkey-overlay-title="Clipboard history" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call clipboard toggle"; }
     Mod+Period repeat=false hotkey-overlay-title="Emoji" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call emoji toggle"; }
+    Mod+N repeat=false hotkey-overlay-title="Study mode" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call study toggle"; }
+    Mod+Ctrl+N repeat=false hotkey-overlay-title="Do not disturb" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call study mute"; }
+    Mod+Shift+N repeat=false hotkey-overlay-title="Past notifications" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call history toggle"; }
     Mod+E repeat=false hotkey-overlay-title="Files" { spawn "nautilus" "-w"; }
     Mod+U repeat=false hotkey-overlay-title=null { spawn "nautilus" "-w"; }
     Mod+B repeat=false hotkey-overlay-title="Browser" { spawn "brave"; }

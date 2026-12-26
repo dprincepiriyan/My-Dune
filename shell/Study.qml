@@ -1,0 +1,68 @@
+pragma Singleton
+import QtQuick
+import Quickshell
+import Quickshell.Io
+import "study.js" as Logic
+
+// Study mode: 25 quiet minutes. Also holds do not disturb and the notification history.
+Singleton {
+    id: root
+    readonly property int length: 25 * 60000
+    readonly property bool running: saved.until > 0
+    readonly property bool quiet: running || saved.muted
+    readonly property real left: running ? Math.min(length, Math.max(0, saved.until - clock.date.getTime())) : 0
+    readonly property int minutes: Math.ceil(left / 60000)
+    // The worm's way to the thumper, 0 to 1. On battery it moves once a minute.
+    readonly property real progress: 1 - (Theme.animate ? left : minutes * 60000) / length
+    readonly property var history: JSON.parse(saved.history)
+    readonly property alias held: saved.held
+
+    // Survives a reload of the shell, not a restart. Messages are never written to disk.
+    PersistentProperties {
+        id: saved
+        reloadableId: "study"
+        property real until: 0
+        property bool muted: false
+        property int held: 0 // came in while quiet
+        property string history: "[]" // text, because a list does not survive a reload
+    }
+    // The wall clock, not a Timer: those stand still while the laptop sleeps.
+    SystemClock {
+        id: clock
+        enabled: root.running
+        precision: SystemClock.Seconds
+        // Not `left`: it is still 0 at the tick that comes with starting.
+        onDateChanged: if (saved.until > 0 && date.getTime() >= saved.until) root.finish()
+    }
+    onQuietChanged: if (quiet) saved.held = 0
+
+    function toggle() { saved.until = running ? 0 : Date.now() + length; }
+    function mute() { saved.muted = !saved.muted; }
+    function stop() { saved.until = 0; saved.muted = false; }
+    function finish() {
+        const waiting = held;
+        saved.until = 0;
+        show("Study", "The worm has come", "25 minutes done. Take a break."
+            + (waiting ? `\n${waiting} notification${waiting > 1 ? "s" : ""} waited: Super+Shift+N.` : ""), 0);
+    }
+    // Our own popups: shown even when quiet, and not remembered.
+    function show(app, title, body, timeout) {
+        Quickshell.execDetached(["notify-send", "-e", "-c", "my-dune", "-t", String(timeout), "-a", app, "--", title, body]);
+    }
+    function remember(notification, critical) {
+        if (notification.transient) return;
+        const known = history.some(e => e.id === notification.id);
+        if (quiet && !critical && !known) saved.held++;
+        const at = Qt.formatDateTime(new Date(), "HH:mm");
+        saved.history = JSON.stringify(Logic.remember(history, {
+            id: notification.id, app: notification.appName, title: notification.summary, body: notification.body,
+            name: [at, notification.appName, notification.summary, notification.body.replace(/\s+/g, " ")].filter(s => s).join("  ·  ")
+        }));
+    }
+
+    IpcHandler {
+        target: "study"
+        function toggle(): void { root.toggle(); }
+        function mute(): void { root.mute(); }
+    }
+}

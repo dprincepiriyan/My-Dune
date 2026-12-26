@@ -72,13 +72,23 @@ PanelWindow {
 
     Link {
         // Hidden without the lockin script, and when many workspaces push it into the clock.
-        visible: Goals.day !== "" && x + width < bar.width / 2 - 50
+        visible: Goals.day !== "" && x + width < (study.visible ? study.x - 20 : bar.width / 2 - 50)
         anchors { left: row.right; leftMargin: 20 }
         label: Goals.day.toUpperCase()
         value: Goals.status
         maxWidth: 220
         onClicked: Quickshell.execDetached([Goals.script, "open", "daily"])
     }
+
+    Link {
+        id: study
+        visible: Study.quiet && x > row.x + row.width + 10
+        x: bar.width / 2 - 60 - width
+        label: Study.running ? "STUDY" : "QUIET"
+        value: Study.running ? Study.minutes + " min" : Study.held + " held"
+        onClicked: Study.stop()
+    }
+    Worm { anchors { left: parent.left; right: parent.right; bottom: parent.bottom } }
 
     Text {
         anchors.centerIn: parent
