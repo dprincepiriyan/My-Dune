@@ -71,6 +71,14 @@ Each new terminal greets you with a random picture.
 
 The desert is orange from 06:00 to 18:00 and moonlit from 18:00 to 06:00. The bar, menus, window borders and terminal turn from sand to silver-blue with it. The hours are in `shell/Theme.qml`.
 
+## Wormsign
+
+From 40% CPU a mound travels under the dunes. After 8 seconds at 90% or more the worm surfaces, and it sinks when the load drops. Charger only. The numbers are in `shell/Wallpaper.qml`.
+
+## Goals
+
+The bar shows the day count and today's goals from `~/.config/scripts/lockin`, if that script exists. Click it for today's list. It also sends the script's reminders. The entry hides when there is no room beside the clock.
+
 ## Battery
 
 Animations run only while the charger is plugged in. On battery the sand stands still and the shell writes `niri/live.kdl`, which turns niri's off too.

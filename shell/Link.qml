@@ -5,6 +5,7 @@ Row {
     id: root
     required property string label
     required property string value
+    property int maxWidth: 120
     signal clicked
     signal toggled
     anchors.verticalCenter: parent.verticalCenter
@@ -18,7 +19,7 @@ Row {
     }
     Text {
         id: name
-        width: Math.min(implicitWidth, 120)
+        width: Math.min(implicitWidth, root.maxWidth)
         elide: Text.ElideRight
         textFormat: Text.PlainText
         text: root.value

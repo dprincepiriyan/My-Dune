@@ -62,6 +62,16 @@ PanelWindow {
         Behavior on width { enabled: Theme.animate; NumberAnimation { duration: 600; easing.type: Easing.OutExpo } }
     }
 
+    Link {
+        // Hidden without the lockin script, and when many workspaces push it into the clock.
+        visible: Goals.day !== "" && x + width < bar.width / 2 - 50
+        anchors { left: row.right; leftMargin: 20 }
+        label: Goals.day.toUpperCase()
+        value: Goals.status
+        maxWidth: 220
+        onClicked: Quickshell.execDetached([Goals.script, "open", "daily"])
+    }
+
     Text {
         anchors.centerIn: parent
         text: Qt.formatDateTime(clock.date, "HH:mm")
