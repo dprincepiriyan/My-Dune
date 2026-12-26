@@ -39,6 +39,10 @@ Each new terminal greets you with a random picture.
 - **Remove one:** delete its file.
 - **Name and accent colour:** lines 1 and 2 of a `.txt` with the same name, so `worm.txt` for `worm.png`.
 
+## Day and night
+
+The desert is orange from 06:00 to 18:00 and moonlit from 18:00 to 06:00. The hours are in `shell/Wallpaper.qml`.
+
 ## Battery
 
 Animations run only while the charger is plugged in. On battery the sand stands still and the shell writes `niri/power.kdl`, which turns niri's off too.

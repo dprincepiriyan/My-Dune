@@ -8,6 +8,7 @@ layout(std140, binding = 0) uniform buf {
     float qt_Opacity;
     float time;
     float aspect;
+    float night;
 };
 layout(binding = 1) uniform sampler2D land;
 
@@ -32,7 +33,7 @@ void main() {
         float far = noise(vec2(p.x * 2.4 - time * 0.22, p.y * 34.0)) * 0.65 + noise(vec2(p.x * 6.0 - time * 0.60, p.y * 70.0)) * 0.35;
         float close = noise(vec2(p.x * 1.8 - time * 0.55, p.y * 24.0 - p.x * 2.0)) * 0.65 + noise(vec2(p.x * 5.0 - time * 1.50, p.y * 52.0)) * 0.35;
         float gust = mix(far, close, smoothstep(0.62, 0.9, p.y));
-        col = mix(col, vec3(0.93, 0.64, 0.37), smoothstep(0.45, 0.85, gust) * ground.a);
+        col = mix(col, mix(vec3(0.93, 0.64, 0.37), vec3(0.42, 0.51, 0.64), night), smoothstep(0.45, 0.85, gust) * ground.a);
     }
     fragColor = vec4(col, 1.0) * qt_Opacity;
 }

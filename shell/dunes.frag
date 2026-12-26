@@ -7,6 +7,7 @@ layout(std140, binding = 0) uniform buf {
     mat4 qt_Matrix;
     float qt_Opacity;
     float aspect;
+    float night; // 0 day, 1 night
 };
 
 float hash(vec2 p) {
@@ -38,10 +39,15 @@ void main() {
     vec2 uv = qt_TexCoord0;
     vec2 p = vec2(uv.x * aspect, uv.y);
 
-    vec3 haze = vec3(0.72, 0.43, 0.22);
-    vec3 col = mix(vec3(0.09, 0.055, 0.04), haze, pow(smoothstep(0.0, 0.66, uv.y), 1.7));
-    col = moon(col, p, vec2(aspect * 0.70, 0.40), 0.15, vec3(0.96, 0.78, 0.56));
-    col = moon(col, p, vec2(aspect * 0.53, 0.20), 0.032, vec3(0.80, 0.68, 0.56));
+    vec3 haze = mix(vec3(0.72, 0.43, 0.22), vec3(0.17, 0.23, 0.33), night);
+    vec3 col = mix(mix(vec3(0.09, 0.055, 0.04), vec3(0.012, 0.018, 0.040), night), haze, pow(smoothstep(0.0, 0.66, uv.y), 1.7));
+    // One star in some cells of a grid, fading out towards the horizon.
+    vec2 cell = floor(p * 70.0);
+    vec2 spot = 0.2 + 0.6 * vec2(hash(cell + 3.0), hash(cell + 8.0));
+    float star = step(0.86, hash(cell)) * smoothstep(0.09, 0.02, length(fract(p * 70.0) - spot)) * (0.35 + 0.65 * hash(cell + 21.0));
+    col += vec3(0.80, 0.88, 1.0) * star * night * smoothstep(0.58, 0.15, uv.y);
+    col = moon(col, p, vec2(aspect * 0.70, 0.40), 0.15, mix(vec3(0.96, 0.78, 0.56), vec3(0.80, 0.86, 0.94), night));
+    col = moon(col, p, vec2(aspect * 0.53, 0.20), 0.032, mix(vec3(0.80, 0.68, 0.56), vec3(0.62, 0.70, 0.82), night));
     col = mix(col, haze, 0.35 * smoothstep(0.3, 0.62, uv.y) * fbm(vec2(p.x * 1.6, p.y * 7.0)));
 
     float moving = 0.0;
@@ -65,6 +71,8 @@ void main() {
         float lit = smoothstep(-0.035, 0.035, slope);
         vec3 light = mix(vec3(0.70, 0.42, 0.22), vec3(0.60, 0.32, 0.15), near);
         vec3 dark = mix(vec3(0.46, 0.26, 0.14), vec3(0.085, 0.05, 0.035), near);
+        light = mix(light, mix(vec3(0.25, 0.32, 0.43), vec3(0.20, 0.25, 0.34), near), night);
+        dark = mix(dark, mix(vec3(0.12, 0.16, 0.24), vec3(0.022, 0.030, 0.052), near), night);
         vec3 sand = mix(dark, light, lit * mix(1.0, 0.75, near));
         sand *= 1.0 - 0.10 * near * sin(uv.y * 420.0 + 16.0 * noise(p * 5.0)) * lit;
         sand *= mix(1.0, 0.45, near * smoothstep(0.0, 0.35, below));
