@@ -65,7 +65,12 @@ PanelWindow {
         font { family: Theme.font; pixelSize: 13; letterSpacing: 6; weight: Font.Medium }
     }
 
-    Water {
+    Row {
         anchors { right: parent.right; rightMargin: 20; verticalCenter: parent.verticalCenter }
+        spacing: 14
+        Stat { anchors.verticalCenter: parent.verticalCenter; label: "CPU"; value: Stats.cpu + "%"; high: Stats.cpu >= 90 }
+        Stat { anchors.verticalCenter: parent.verticalCenter; label: "RAM"; value: Stats.memory.gib.toFixed(1) + "G"; high: Stats.memory.percent >= 90 }
+        Stat { anchors.verticalCenter: parent.verticalCenter; visible: Stats.temp > 0; label: "TEMP"; value: Stats.temp + "°"; high: Stats.temp >= 90 }
+        Water { anchors.verticalCenter: parent.verticalCenter }
     }
 }
