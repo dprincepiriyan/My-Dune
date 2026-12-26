@@ -10,7 +10,7 @@ hypridle -q -c "$(dirname "$(readlink -f "$0")")/hypridle.conf" &
 export LOCK="$(dirname "$(readlink -f "$0")")/../lock/lock.sh"
 export SIGNAL="${SIGNAL:---system wait /org/freedesktop/login1 org.freedesktop.login1.Manager PrepareForSleep}"
 while systemd-inhibit --what=sleep --mode=delay --who=My-Dune --why="Lock before sleep" \
-    sh -c 'busctl $SIGNAL >/dev/null && { "$LOCK" & sleep 1; }'
+    sh -c 'busctl $SIGNAL >/dev/null && { "$LOCK" & timeout 4 sh -c "until [ -e $XDG_RUNTIME_DIR/my-dune-locked ]; do sleep 0.1; done"; true; }'
 do
     # The same signal comes once more on wake-up.
     busctl $SIGNAL >/dev/null

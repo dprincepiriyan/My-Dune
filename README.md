@@ -45,11 +45,19 @@ A few keys start apps from the author's machine (`brave`, `code`, `nautilus`, `l
 sudo ~/Projects/My-Dune/session/install.sh
 ```
 
-Then log out and pick My-Dune on the login screen. Other desktops stay as they are. To undo: `sudo rm /usr/share/wayland-sessions/my-dune.desktop`.
+Then restart and pick My-Dune on the login screen. Other desktops stay as they are. To undo: `sudo rm /usr/share/wayland-sessions/my-dune.desktop`.
 
 - **Lock:** after 5 minutes idle, and before every sleep. The screen turns off 30 seconds later. Times are in `session/hypridle.conf`.
 - **Wi-Fi and Bluetooth:** click them in the bar for settings, right-click to switch them on or off. They hide when the bar is narrower than 1200 pixels.
 - **Clipboard:** history is stored unencrypted in `~/.cache/cliphist`. `cliphist wipe` clears it.
+
+## Lock screen
+
+Two scenes take turns: a thumper that calls the sandworm, and the Gom Jabbar's pain box. Both are `shell/lock.qml`, a program of its own. If it crashes or fails to start, the screen stays locked and hyprlock takes over.
+
+- **Stuck on it:** press Ctrl+Alt+F3, log in, run `pkill -f shell/lock.qml`, then go back with Ctrl+Alt+F2. hyprlock is there now, and your windows are still open.
+- **Always use plain hyprlock:** `touch ~/Projects/My-Dune/lock/use-plain`. Delete that file to get the scenes back.
+- Three wrong passwords lock the account for 10 minutes. That is Arch's default, and the screen says so.
 
 ## Change the pictures
 

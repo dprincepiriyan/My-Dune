@@ -9,4 +9,4 @@ Exec=$(dirname "$(readlink -f "$0")")/my-dune-session
 Type=Application
 DesktopNames=niri
 END
-echo "My-Dune is on the login screen."
+echo "My-Dune will be on the login screen after a restart."
