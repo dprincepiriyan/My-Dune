@@ -30,12 +30,13 @@ Mod is Super, or Alt when running in a window.
 
 ## Change the characters
 
-Each new terminal greets you with the character of its workspace. To replace one, overwrite its files in `art/`:
+Each new terminal greets you with a random picture for its workspace. Pictures are matched by the start of their file name, so `tabr.png` and `tabr-eyes.png` both belong to Tabr.
 
-- `art/tabr.png`: any PNG, pixel art or photo. Square looks best.
-- `art/tabr.txt`: the name on line 1 and the accent colour on line 2.
+- **Add one:** drop `tabr-anything.png` into `art/`, or into `art/local/` to keep it off GitHub.
+- **Replace or remove one:** overwrite or delete its file.
+- **Name and accent colour:** lines 1 and 2 of the `.txt` with the same name, such as `tabr-anything.txt`.
 
-The files are named after the workspaces in `niri/config.kdl`. Workspaces without art use `arrakeen`.
+The names match the workspaces in `niri/config.kdl`. Workspaces without pictures use the Arrakeen ones.
 
 ## Battery
 
