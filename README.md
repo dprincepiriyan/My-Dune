@@ -1,6 +1,6 @@
 # My-Dune
 
-A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github.com/YaLTeR/niri) manages the windows; the bar and launcher are written from scratch in [Quickshell](https://quickshell.org).
+A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github.com/YaLTeR/niri) manages the windows; the bar, launcher and living dune wallpaper are written from scratch in [Quickshell](https://quickshell.org).
 
 ## Try it
 
@@ -30,7 +30,7 @@ Mod is Super, or Alt when running in a window.
 
 ## Battery
 
-Animations run only while the charger is plugged in. On battery the shell stops its own and writes `niri/power.kdl`, which turns niri's off too.
+Animations run only while the charger is plugged in. On battery the sand stands still and the shell writes `niri/power.kdl`, which turns niri's off too.
 
 ## Test
 

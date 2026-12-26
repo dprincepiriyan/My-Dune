@@ -52,7 +52,7 @@ PanelWindow {
     Rectangle {
         id: veil
         anchors.fill: parent
-        color: "#e614100c"
+        color: "#d014100c"
         opacity: 0
 
         MouseArea { anchors.fill: parent; onClicked: root.open = false }

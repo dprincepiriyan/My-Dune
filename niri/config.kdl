@@ -8,7 +8,8 @@ input {
 
 layout {
     gaps 14
-    background-color "#1a130d"
+    // The dunes sit still behind everything while workspaces slide over them.
+    background-color "transparent"
     default-column-width { proportion 0.5; }
     preset-column-widths {
         proportion 0.33333
@@ -23,6 +24,17 @@ layout {
         inactive-color "#4a3a2a"
         urgent-color "#d9532c"
     }
+}
+
+workspace "Arrakeen"
+workspace "Tabr"
+workspace "Carthag"
+workspace "Caladan"
+workspace "Giedi"
+
+layer-rule {
+    match namespace="^my-dune-wallpaper$"
+    place-within-backdrop true
 }
 
 prefer-no-csd

@@ -7,8 +7,8 @@ Singleton {
     id: root
     property var workspaces: []
 
-    function focus(idx) {
-        Quickshell.execDetached(["niri", "msg", "action", "focus-workspace", String(idx)]);
+    function focus(place) {
+        Quickshell.execDetached(["niri", "msg", "action", "focus-workspace", String(place)]);
     }
 
     function handle(event) {

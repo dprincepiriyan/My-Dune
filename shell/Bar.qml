@@ -7,45 +7,55 @@ PanelWindow {
     screen: modelData
     anchors { top: true; left: true; right: true }
     implicitHeight: 34
-    color: Theme.night
+    color: "#b814100c"
 
-    readonly property var places: ["Arrakeen", "Tabr", "Carthag", "Caladan", "Giedi Prime", "Kaitain", "Salusa", "Ix", "Tleilax"]
+    readonly property var places: Niri.workspaces.filter(w => w.output === screen.name)
+    readonly property int current: places.findIndex(w => w.is_active)
 
     SystemClock { id: clock; precision: SystemClock.Minutes }
 
     Row {
+        id: row
         anchors { left: parent.left; leftMargin: 10; top: parent.top; bottom: parent.bottom }
         Repeater {
-            model: Niri.workspaces.filter(w => w.output === bar.screen.name)
+            id: labels
+            // A count, not the list: a new list would rebuild every label and kill the animations.
+            model: bar.places.length
             Item {
                 id: place
-                required property var modelData
-                readonly property bool active: modelData.is_active
+                required property int index
+                readonly property var workspace: bar.places[index]
+                readonly property bool active: index === bar.current
                 height: parent.height
-                width: label.implicitWidth + 20
+                width: label.implicitWidth + 22
 
                 Text {
                     id: label
                     anchors.centerIn: parent
-                    text: place.active ? (bar.places[place.modelData.idx - 1] ?? place.modelData.idx).toString().toUpperCase() : place.modelData.idx
+                    text: (place.workspace?.name ?? place.workspace?.idx ?? "").toString().toUpperCase()
                     color: place.active ? Theme.sand : hover.containsMouse ? Theme.spice : Theme.dust
-                    font { family: Theme.font; pixelSize: 11; letterSpacing: place.active ? 4 : 0; weight: Font.Medium }
-                }
-                Rectangle {
-                    anchors { bottom: parent.bottom; horizontalCenter: parent.horizontalCenter }
-                    height: 2
-                    width: place.active ? parent.width - 20 : 0
-                    color: Theme.ibad
-                    Behavior on width { enabled: Theme.animate; NumberAnimation { duration: 450; easing.type: Easing.OutExpo } }
+                    font { family: Theme.font; pixelSize: 10; letterSpacing: 2; weight: Font.Medium }
+                    Behavior on color { enabled: Theme.animate; ColorAnimation { duration: 300 } }
                 }
                 MouseArea {
                     id: hover
                     anchors.fill: parent
                     hoverEnabled: true
-                    onClicked: Niri.focus(place.modelData.idx)
+                    onClicked: Niri.focus(place.workspace.name ?? place.workspace.idx)
                 }
             }
         }
+    }
+
+    Rectangle {
+        readonly property Item target: labels.count > bar.current && bar.current >= 0 ? labels.itemAt(bar.current) : null
+        anchors.bottom: parent.bottom
+        height: 2
+        x: target ? row.x + target.x + 10 : 0
+        width: target ? target.width - 20 : 0
+        color: Theme.ibad
+        Behavior on x { enabled: Theme.animate; NumberAnimation { duration: 600; easing.type: Easing.OutExpo } }
+        Behavior on width { enabled: Theme.animate; NumberAnimation { duration: 600; easing.type: Easing.OutExpo } }
     }
 
     Text {
