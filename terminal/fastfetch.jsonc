@@ -1,0 +1,17 @@
+{
+  "logo": { "padding": { "top": 1, "left": 1, "right": 4 } },
+  "display": { "separator": "  ", "key": { "width": 10 } },
+  "modules": [
+    "break",
+    "break",
+    { "type": "command", "key": "who", "text": "echo \"$MY_DUNE_NAME\"" },
+    "break",
+    { "type": "os", "key": "world", "format": "{name}" },
+    { "type": "kernel", "key": "core", "format": "{release}" },
+    { "type": "wm", "key": "ruler", "format": "{pretty-name}" },
+    { "type": "packages", "key": "stores", "format": "{all}" },
+    { "type": "memory", "key": "spice", "format": "{used} of {total}" },
+    { "type": "battery", "key": "water", "format": "{capacity}" },
+    { "type": "uptime", "key": "awake" }
+  ]
+}

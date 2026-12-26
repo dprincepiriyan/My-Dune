@@ -39,7 +39,7 @@ PanelWindow {
         if (!app) return;
         open = false;
         if (app.runInTerminal)
-            Quickshell.execDetached({ command: ["alacritty", "-e", ...app.command], workingDirectory: app.workingDirectory });
+            Quickshell.execDetached({ command: ["kitty", "-c", Quickshell.shellPath("../terminal/kitty.conf"), ...app.command], workingDirectory: app.workingDirectory });
         else
             app.execute();
     }

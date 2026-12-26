@@ -37,6 +37,12 @@ layer-rule {
     place-within-backdrop true
 }
 
+// Without this the border colour shows through the glass terminal.
+window-rule {
+    match app-id="^kitty$"
+    draw-border-with-background false
+}
+
 prefer-no-csd
 hotkey-overlay { skip-at-startup; }
 screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
@@ -59,7 +65,7 @@ spawn-sh-at-startup "qs -p ~/Projects/My-Dune/shell"
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
     Mod+D repeat=false hotkey-overlay-title="Launcher" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call launcher toggle"; }
-    Mod+Return repeat=false hotkey-overlay-title="Terminal" { spawn "alacritty"; }
+    Mod+Return repeat=false hotkey-overlay-title="Terminal" { spawn-sh "kitty -c ~/Projects/My-Dune/terminal/kitty.conf ~/Projects/My-Dune/terminal/greet.sh"; }
     Mod+Escape repeat=false hotkey-overlay-title="Lock" { spawn "hyprlock"; }
     Mod+Q repeat=false { close-window; }
     Mod+Shift+E { quit; }

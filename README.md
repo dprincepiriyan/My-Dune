@@ -5,7 +5,7 @@ A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github
 ## Try it
 
 ```sh
-sudo pacman -S --needed niri quickshell otf-montserrat alacritty hyprlock brightnessctl wireplumber upower
+sudo pacman -S --needed niri quickshell otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick jq hyprlock brightnessctl wireplumber upower
 git clone https://github.com/dprincepiriyan/My-Dune.git ~/Projects/My-Dune
 niri -c ~/Projects/My-Dune/niri/config.kdl
 ```
@@ -27,6 +27,15 @@ Mod is Super, or Alt when running in a window.
 | Mod+Escape | Lock |
 | Mod+Shift+E | Quit |
 | Mod+Shift+/ | Show every key |
+
+## Change the characters
+
+Each new terminal greets you with the character of its workspace. To replace one, overwrite its files in `art/`:
+
+- `art/tabr.png`: any PNG, pixel art or photo. Square looks best.
+- `art/tabr.txt`: the name on line 1 and the accent colour on line 2.
+
+The files are named after the workspaces in `niri/config.kdl`. Workspaces without art use `arrakeen`.
 
 ## Battery
 
