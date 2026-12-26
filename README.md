@@ -5,7 +5,7 @@ A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github
 ## Try it
 
 ```sh
-sudo pacman -S --needed niri quickshell otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick jq hyprlock brightnessctl wireplumber upower
+sudo pacman -S --needed niri quickshell otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick hyprlock brightnessctl wireplumber upower
 git clone https://github.com/dprincepiriyan/My-Dune.git ~/Projects/My-Dune
 niri -c ~/Projects/My-Dune/niri/config.kdl
 ```
@@ -28,15 +28,13 @@ Mod is Super, or Alt when running in a window.
 | Mod+Shift+E | Quit |
 | Mod+Shift+/ | Show every key |
 
-## Change the characters
+## Change the pictures
 
-Each new terminal greets you with a random picture for its workspace. Pictures are matched by the start of their file name, so `tabr.png` and `tabr-eyes.png` both belong to Tabr.
+Each new terminal greets you with a random picture.
 
-- **Add one:** drop `tabr-anything.png` into `art/`, or into `art/local/` to keep it off GitHub.
-- **Replace or remove one:** overwrite or delete its file.
-- **Name and accent colour:** lines 1 and 2 of the `.txt` with the same name, such as `tabr-anything.txt`.
-
-The names match the workspaces in `niri/config.kdl`. Workspaces without pictures use the Arrakeen ones.
+- **Add one:** drop any PNG into `art/`, or into `art/local/` to keep it off GitHub.
+- **Remove one:** delete its file.
+- **Name and accent colour:** lines 1 and 2 of a `.txt` with the same name, so `worm.txt` for `worm.png`.
 
 ## Battery
 
