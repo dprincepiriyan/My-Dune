@@ -1,11 +1,11 @@
 #version 440
+// The still landscape, drawn once. Alpha is not opacity: it says how much moving sand sand.frag may add.
 // Rebuild after editing: /usr/lib/qt6/bin/qsb --glsl "100 es,120,150" -o dunes.frag.qsb dunes.frag
 layout(location = 0) in vec2 qt_TexCoord0;
 layout(location = 0) out vec4 fragColor;
 layout(std140, binding = 0) uniform buf {
     mat4 qt_Matrix;
     float qt_Opacity;
-    float time;
     float aspect;
 };
 
@@ -42,8 +42,9 @@ void main() {
     vec3 col = mix(vec3(0.09, 0.055, 0.04), haze, pow(smoothstep(0.0, 0.66, uv.y), 1.7));
     col = moon(col, p, vec2(aspect * 0.70, 0.40), 0.15, vec3(0.96, 0.78, 0.56));
     col = moon(col, p, vec2(aspect * 0.53, 0.20), 0.032, vec3(0.80, 0.68, 0.56));
-    col = mix(col, haze, 0.35 * smoothstep(0.3, 0.62, uv.y) * fbm(vec2(p.x * 1.6 - time * 0.02, p.y * 7.0)));
+    col = mix(col, haze, 0.35 * smoothstep(0.3, 0.62, uv.y) * fbm(vec2(p.x * 1.6, p.y * 7.0)));
 
+    float moving = 0.0;
     for (int i = 0; i < 4; i++) {
         float n = float(i);
         float near = n / 3.0;
@@ -55,10 +56,8 @@ void main() {
         float top = base - amp * crest(x, seed);
         float below = uv.y - top;
 
-        // Sand tearing off this crest, seen against whatever is behind it.
-        float gust = fbm(vec2(p.x * 2.2 - time * mix(0.10, 0.34, near), uv.y * 34.0 + n * 9.0));
-        float plume = smoothstep(0.42, 0.85, gust) * exp(-max(-below, 0.0) * mix(60.0, 22.0, near));
-        col = mix(col, vec3(0.90, 0.62, 0.36), plume * 0.55 * step(below, 0.0));
+        // Sand tears off this crest and thins out above it.
+        moving = max(moving, 0.65 * exp(-max(-below, 0.0) * mix(60.0, 22.0, near)));
 
         // Skewing the slope test with depth sweeps the shadow edge down the face.
         float sx = x + below * 1.6 * freq + 0.10 * sin(below * 22.0);
@@ -69,13 +68,12 @@ void main() {
         vec3 sand = mix(dark, light, lit * mix(1.0, 0.75, near));
         sand *= 1.0 - 0.10 * near * sin(uv.y * 420.0 + 16.0 * noise(p * 5.0)) * lit;
         sand *= mix(1.0, 0.45, near * smoothstep(0.0, 0.35, below));
-        // Low sand snaking across the face.
-        float drift = smoothstep(0.55, 0.9, fbm(vec2(p.x * 1.8 - time * 0.30, uv.y * 26.0 - p.x * 2.0 + n * 5.0)));
-        sand += vec3(0.30, 0.17, 0.08) * drift * near * 0.7;
         sand = mix(sand, haze, 0.55 * (1.0 - near));
-        col = mix(col, sand, smoothstep(-0.0008, 0.0008, below));
+        float cover = smoothstep(-0.0008, 0.0008, below);
+        col = mix(col, sand, cover);
+        moving = mix(moving, 0.35 * near, cover);
     }
 
     col += (hash(uv * 913.0) - 0.5) / 200.0;
-    fragColor = vec4(col, 1.0) * qt_Opacity;
+    fragColor = vec4(col, moving);
 }

@@ -14,14 +14,23 @@ PanelWindow {
     ShaderEffect {
         id: dunes
         anchors.fill: parent
-        property real time: 0
+        visible: false
+        layer.enabled: true
         property real aspect: width / Math.max(height, 1)
         fragmentShader: "dunes.frag.qsb"
-        // Slow sand looks the same at 30 fps as at 144. On battery it stands still and costs nothing.
-        Timer {
-            interval: 33; repeat: true
+    }
+
+    ShaderEffect {
+        id: sand
+        anchors.fill: parent
+        property var land: dunes
+        property real time: 0
+        property real aspect: dunes.aspect
+        fragmentShader: "sand.frag.qsb"
+        // On battery the sand stands still and costs nothing.
+        FrameAnimation {
             running: Theme.animate
-            onTriggered: dunes.time = (dunes.time + 0.033) % 3600
+            onTriggered: sand.time = (sand.time + frameTime) % 3600
         }
     }
 }
