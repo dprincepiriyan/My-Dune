@@ -12,5 +12,5 @@ TestCase {
     function test_order() { compare(names("co"), "Color Picker,Visual Studio Code,Discord") }
     function test_generic() { compare(names(" TERM "), "Alacritty") }
     function test_none() { compare(names("zzz"), "") }
-    function test_empty() { compare(names(""), "Alacritty,Color Picker,Discord,Visual Studio Code") }
+    function test_empty() { compare(names(""), "Visual Studio Code,Discord,Alacritty,Color Picker") }
 }

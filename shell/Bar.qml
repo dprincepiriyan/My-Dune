@@ -1,5 +1,7 @@
 import QtQuick
 import Quickshell
+import Quickshell.Bluetooth
+import Quickshell.Networking
 
 PanelWindow {
     id: bar
@@ -11,6 +13,8 @@ PanelWindow {
 
     readonly property var places: Niri.workspaces.filter(w => w.output === screen.name)
     readonly property int current: places.findIndex(w => w.is_active)
+
+    readonly property var wifi: Networking.devices.values.find(d => d.type === DeviceType.Wifi && d.connected)?.networks.values.find(n => n.connected)
 
     SystemClock { id: clock; precision: SystemClock.Minutes }
 
@@ -68,6 +72,22 @@ PanelWindow {
     Row {
         anchors { right: parent.right; rightMargin: 20; verticalCenter: parent.verticalCenter }
         spacing: 14
+        Link {
+            // Too narrow a bar would run into the clock.
+            visible: bar.width >= 1200 && Networking.devices.values.length > 0
+            label: "WIFI"
+            value: !Networking.wifiEnabled ? "Off" : bar.wifi?.name ?? "Not connected"
+            onClicked: Quickshell.execDetached(["kitty", "-c", Quickshell.shellPath("../terminal/kitty.conf"), "--class", "my-dune-float", "nmtui", "connect"])
+            onToggled: Networking.wifiEnabled = !Networking.wifiEnabled
+        }
+        Link {
+            readonly property var adapter: Bluetooth.defaultAdapter
+            visible: bar.width >= 1200 && adapter !== null
+            label: "BT"
+            value: !adapter?.enabled ? "Off" : Bluetooth.devices.values.find(d => d.connected)?.name ?? "On"
+            onClicked: Quickshell.execDetached(["blueman-manager"])
+            onToggled: adapter.enabled = !adapter.enabled
+        }
         Stat { anchors.verticalCenter: parent.verticalCenter; label: "CPU"; value: Stats.cpu + "%"; high: Stats.cpu >= 90 }
         Stat { anchors.verticalCenter: parent.verticalCenter; label: "RAM"; value: Stats.memory.gib.toFixed(1) + "G"; high: Stats.memory.percent >= 90 }
         Stat { anchors.verticalCenter: parent.verticalCenter; visible: Stats.temp > 0; label: "TEMP"; value: Stats.temp + "°"; high: Stats.temp >= 90 }

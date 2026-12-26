@@ -1,0 +1,17 @@
+#!/bin/sh
+# Locks when idle (hypridle) and before sleep (the loop below: lid, power menu, anything).
+# hypridle can only do the second on compositors with hyprland's lock protocol, which niri lacks.
+
+# Own process group, so everything here can end together with niri.
+[ "$1" = child ] || exec setsid "$0" child
+{ niri msg event-stream >/dev/null 2>&1; kill 0; } &
+hypridle -q -c "$(dirname "$(readlink -f "$0")")/hypridle.conf" &
+
+export LOCK="$(dirname "$(readlink -f "$0")")/../lock/lock.sh"
+export SIGNAL="${SIGNAL:---system wait /org/freedesktop/login1 org.freedesktop.login1.Manager PrepareForSleep}"
+while systemd-inhibit --what=sleep --mode=delay --who=My-Dune --why="Lock before sleep" \
+    sh -c 'busctl $SIGNAL >/dev/null && { "$LOCK" & sleep 1; }'
+do
+    # The same signal comes once more on wake-up.
+    busctl $SIGNAL >/dev/null
+done

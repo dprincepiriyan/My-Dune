@@ -5,7 +5,7 @@ A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github
 ## Try it
 
 ```sh
-sudo pacman -S --needed niri quickshell otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick hyprlock brightnessctl wireplumber upower
+sudo pacman -S --needed niri quickshell otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick hypridle cliphist wl-clipboard polkit-gnome networkmanager blueman hyprlock brightnessctl wireplumber upower
 git clone https://github.com/dprincepiriyan/My-Dune.git ~/Projects/My-Dune
 dbus-run-session niri -c ~/Projects/My-Dune/niri/config.kdl
 ```
@@ -22,6 +22,7 @@ Mod is Super, or Alt when running in a window.
 |---|---|
 | Mod+D | Launcher |
 | Mod+Return | Terminal |
+| Mod+C | Clipboard history |
 | Mod+Q | Close window |
 | Mod+H J K L or arrows | Move focus (add Shift to move the window) |
 | Mod+1 to 9 | Workspace (add Shift to send the column there) |
@@ -30,6 +31,18 @@ Mod is Super, or Alt when running in a window.
 | Mod+Shift+E | Power menu: lock, sleep, log out, restart, shut down |
 | Ctrl+Alt+Delete | Quit, even if the shell has crashed |
 | Mod+Shift+/ | Show every key |
+
+## Use it as your desktop
+
+```sh
+sudo ~/Projects/My-Dune/session/install.sh
+```
+
+Then log out and pick My-Dune on the login screen. Other desktops stay as they are. To undo: `sudo rm /usr/share/wayland-sessions/my-dune.desktop`.
+
+- **Lock:** after 5 minutes idle, and before every sleep. The screen turns off 30 seconds later. Times are in `session/hypridle.conf`.
+- **Wi-Fi and Bluetooth:** click them in the bar for settings, right-click to switch them on or off. They hide when the bar is narrower than 1200 pixels.
+- **Clipboard:** history is stored unencrypted in `~/.cache/cliphist`. `cliphist wipe` clears it.
 
 ## Change the pictures
 

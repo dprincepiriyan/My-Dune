@@ -10,10 +10,11 @@ Overlay {
     top: height * 0.4
     onOpened: { current = 0; choices.forceActiveFocus(); }
 
+    readonly property string lock: Quickshell.shellPath("../lock/lock.sh")
     readonly property var actions: [
-        { name: "Lock", command: ["sh", "-c", "pidof hyprlock || exec hyprlock"] },
-        // Lock first, so the desktop is not readable on wake.
-        { name: "Sleep", command: ["sh", "-c", "pidof hyprlock || { hyprlock & sleep 1; }; systemctl suspend"] },
+        { name: "Lock", command: [lock] },
+        // session/autolock locks the screen on the way down.
+        { name: "Sleep", command: ["systemctl", "suspend"] },
         { name: "Log out", command: ["niri", "msg", "action", "quit", "--skip-confirmation"] },
         { name: "Restart", command: ["systemctl", "reboot"] },
         { name: "Shut down", command: ["systemctl", "poweroff"] }

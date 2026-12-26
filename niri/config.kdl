@@ -37,9 +37,16 @@ layer-rule {
     place-within-backdrop true
 }
 
+window-rule {
+    match app-id="^(my-dune-float|blueman-manager)$"
+    open-floating true
+    default-column-width { fixed 720; }
+    default-window-height { fixed 520; }
+}
+
 // Without this the border colour shows through the glass terminal.
 window-rule {
-    match app-id="^kitty$"
+    match app-id="^(kitty|my-dune-float)$"
     draw-border-with-background false
 }
 
@@ -62,12 +69,18 @@ animations {
 include optional=true "live.kdl"
 
 spawn-sh-at-startup "qs -p ~/Projects/My-Dune/shell"
+spawn-sh-at-startup "~/Projects/My-Dune/session/autolock"
+// asks for your password when an app needs admin rights
+spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
+spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
+spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
 
 binds {
     Mod+Shift+Slash { show-hotkey-overlay; }
     Mod+D repeat=false hotkey-overlay-title="Launcher" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call launcher toggle"; }
+    Mod+C repeat=false hotkey-overlay-title="Clipboard history" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call clipboard toggle"; }
     Mod+Return repeat=false hotkey-overlay-title="Terminal" { spawn-sh "kitty -c ~/Projects/My-Dune/terminal/kitty.conf ~/Projects/My-Dune/terminal/greet.sh"; }
-    Mod+Escape repeat=false hotkey-overlay-title="Lock" { spawn "hyprlock"; }
+    Mod+Escape repeat=false hotkey-overlay-title="Lock" { spawn-sh "~/Projects/My-Dune/lock/lock.sh"; }
     Mod+Q repeat=false { close-window; }
     Mod+Shift+E repeat=false hotkey-overlay-title="Power menu" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call power toggle"; }
     // Works even if the shell has crashed.

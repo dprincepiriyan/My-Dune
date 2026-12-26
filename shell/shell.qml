@@ -10,6 +10,7 @@ ShellRoot {
         Bar {}
     }
     Launcher {}
+    Clipboard {}
     PowerMenu {}
     Osd {}
     Notifications {}
