@@ -1,4 +1,5 @@
-# written by the shell when power is plugged or unplugged
-niri/power.kdl
+# written by the shell when the charger or the time of day changes
+niri/live.kdl
+terminal/live.conf
 # pictures by other people, only for this machine
 art/local/

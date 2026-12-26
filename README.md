@@ -41,11 +41,11 @@ Each new terminal greets you with a random picture.
 
 ## Day and night
 
-The desert is orange from 06:00 to 18:00 and moonlit from 18:00 to 06:00. The hours are in `shell/Wallpaper.qml`.
+The desert is orange from 06:00 to 18:00 and moonlit from 18:00 to 06:00. The bar, menus, window borders and terminal turn from sand to silver-blue with it. The hours are in `shell/Theme.qml`.
 
 ## Battery
 
-Animations run only while the charger is plugged in. On battery the sand stands still and the shell writes `niri/power.kdl`, which turns niri's off too.
+Animations run only while the charger is plugged in. On battery the sand stands still and the shell writes `niri/live.kdl`, which turns niri's off too.
 
 ## Test
 

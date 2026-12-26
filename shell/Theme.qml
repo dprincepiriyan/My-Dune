@@ -5,11 +5,24 @@ import Quickshell.Io
 import Quickshell.Services.UPower
 
 Singleton {
-    readonly property color night: "#14100c"
-    readonly property color dusk: "#2a2018"
-    readonly property color dust: "#a08a6e"
-    readonly property color sand: "#e6d5b8"
-    readonly property color spice: "#d9772f"
+    id: root
+
+    // Night falls at 18:00 and lifts at 06:00.
+    readonly property bool isNight: clock.hours >= 18 || clock.hours < 6
+    property real nightness: isNight ? 1 : 0
+    Behavior on nightness { enabled: root.animate; NumberAnimation { duration: 4000; easing.type: Easing.InOutQuad } }
+    SystemClock { id: clock; precision: SystemClock.Minutes }
+
+    function mix(day: color, night: color): color {
+        const t = nightness;
+        return Qt.rgba(day.r + (night.r - day.r) * t, day.g + (night.g - day.g) * t, day.b + (night.b - day.b) * t, 1);
+    }
+    readonly property color ground: mix("#14100c", "#0b0f18")
+    readonly property color dusk: mix("#2a2018", "#1a2230")
+    readonly property color edge: mix("#4a3a2a", "#2c3a50")
+    readonly property color dust: mix("#a08a6e", "#8292ab")
+    readonly property color sand: mix("#e6d5b8", "#d5deec")
+    readonly property color spice: mix("#d9772f", "#9db8dc")
     readonly property color ibad: "#4a9fe0"
     readonly property color danger: "#e0563a"
     readonly property string font: "Montserrat"
@@ -17,15 +30,26 @@ Singleton {
     // Every animation in the shell checks this: plugged in moves, battery is still.
     readonly property bool animate: !UPower.onBattery
 
-    // niri reloads this file by itself, so its animations follow the charger too.
+    // niri and kitty cannot see this file, so each includes a small one that is rewritten here.
     FileView {
-        id: power
-        path: Quickshell.shellPath("../niri/power.kdl")
+        id: niri
+        path: Quickshell.shellPath("../niri/live.kdl")
         printErrors: false
     }
+    FileView {
+        id: kitty
+        path: Quickshell.shellPath("../terminal/live.conf")
+        printErrors: false
+        // USR1 makes open kitty windows reload their config.
+        onSaved: Quickshell.execDetached(["pkill", "-USR1", "-x", "kitty"])
+    }
     function syncNiri() {
-        power.setText(animate ? "// plugged in\n" : "animations { off; }\n");
+        niri.setText((animate ? "" : "animations { off; }\n") + (isNight ? 'layout { border { inactive-color "#2c3a50"; }; }\n' : "") + "// written by the shell\n");
+    }
+    function syncKitty() {
+        kitty.setText(isNight ? "include night.conf\n" : "# written by the shell\n");
     }
     onAnimateChanged: syncNiri()
-    Component.onCompleted: syncNiri()
+    onIsNightChanged: { syncNiri(); syncKitty(); }
+    Component.onCompleted: { syncNiri(); syncKitty(); }
 }

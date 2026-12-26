@@ -49,8 +49,8 @@ PanelWindow {
                 readonly property bool critical: modelData.urgency === NotificationUrgency.Critical
                 width: column.width
                 height: content.height + 28
-                color: "#f014100c"
-                border { width: 1; color: critical ? Theme.danger : "#4a3a2a" }
+                color: Qt.alpha(Theme.ground, 0.94)
+                border { width: 1; color: critical ? Theme.danger : Theme.edge }
                 transform: Translate { id: slide }
                 NumberAnimation { target: slide; property: "x"; from: 60; to: 0; duration: 450; easing.type: Easing.OutExpo; running: Theme.animate }
 
@@ -96,7 +96,7 @@ PanelWindow {
                         maximumLineCount: 4
                         elide: Text.ElideRight
                         text: card.modelData.body
-                        color: "#c4b08f"
+                        color: Qt.alpha(Theme.sand, 0.8)
                         font { family: Theme.font; pixelSize: 12 }
                     }
                     Flow {

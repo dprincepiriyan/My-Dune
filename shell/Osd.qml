@@ -18,7 +18,7 @@ PanelWindow {
     implicitWidth: 300
     implicitHeight: 58
     exclusionMode: ExclusionMode.Ignore
-    color: "#e614100c"
+    color: Qt.alpha(Theme.ground, 0.90)
     mask: Region {}
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "my-dune-osd"

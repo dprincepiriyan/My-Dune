@@ -7,7 +7,7 @@ PanelWindow {
     screen: modelData
     anchors { top: true; left: true; right: true }
     implicitHeight: 34
-    color: "#b814100c"
+    color: Qt.alpha(Theme.ground, 0.72)
 
     readonly property var places: Niri.workspaces.filter(w => w.output === screen.name)
     readonly property int current: places.findIndex(w => w.is_active)

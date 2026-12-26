@@ -47,7 +47,7 @@ PanelWindow {
     Rectangle {
         id: veil
         anchors.fill: parent
-        color: "#d014100c"
+        color: Qt.alpha(Theme.ground, 0.91)
         opacity: 0
         Keys.onEscapePressed: root.open = false
 

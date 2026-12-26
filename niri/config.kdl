@@ -57,8 +57,9 @@ animations {
     window-close { duration-ms 250; curve "ease-out-quad"; }
 }
 
-// Turns all of the above off on battery. Must stay below the animations block.
-include optional=true "power.kdl"
+// Written by the shell: stops animations on battery and cools the borders at night.
+// Must stay below the blocks it overrides.
+include optional=true "live.kdl"
 
 spawn-sh-at-startup "qs -p ~/Projects/My-Dune/shell"
 
