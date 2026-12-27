@@ -4,12 +4,14 @@ A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github
 
 [![A sandworm rising from moonlit dunes. Click to watch the video.](docs/preview.jpg)](docs/my-dune.mp4)
 
-*Click to watch, 33 seconds. Some moments are sped up or triggered for the video.*
+*Click to watch, 54 seconds. Some moments are sped up or triggered for the video, and the study hours are made up.*
 
 - The desert turns from orange to moonlight at 18:00, and everything else with it.
 - A sandworm surfaces when the CPU works hard.
 - On the lock screen, each key beats a thumper and the right password calls the worm.
 - Windows form out of blowing sand and crumble when closed; a sandstorm clears over the launcher and the lock screen.
+- A screenshot flares like a shield, then blows away as sand.
+- Folders, the window switcher, the calendar and the sound and brightness panel wear the same colours.
 - In study mode a worm crosses the bar for 25 minutes while notifications wait.
 - On battery, all animations stop.
 
