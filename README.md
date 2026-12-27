@@ -9,6 +9,7 @@ A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github
 - The desert turns from orange to moonlight at 18:00, and everything else with it.
 - A sandworm surfaces when the CPU works hard.
 - On the lock screen, each key beats a thumper and the right password calls the worm.
+- Windows form out of blowing sand and crumble when closed; a sandstorm clears over the launcher and the lock screen.
 - In study mode a worm crosses the bar for 25 minutes while notifications wait.
 - On battery, all animations stop.
 

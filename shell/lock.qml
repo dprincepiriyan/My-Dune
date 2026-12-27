@@ -83,6 +83,8 @@ ShellRoot {
                 function onRightChanged() { if (Theme.animate) stage.item?.leave(); }
             }
             MouseArea { anchors.fill: parent; cursorShape: Qt.BlankCursor }
+            // Only drawn on top: the password can be typed from the first moment.
+            Storm { z: 1; duration: 1600; Component.onCompleted: blow() }
 
             TextInput {
                 id: input
