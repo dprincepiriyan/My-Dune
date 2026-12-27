@@ -8,6 +8,7 @@ PanelWindow {
     id: bar
     required property var modelData
     signal leave
+    signal wifiMenu
     screen: modelData
     anchors { top: true; left: true; right: true }
     implicitHeight: 34
@@ -134,7 +135,7 @@ PanelWindow {
             visible: bar.width >= 1200 && Networking.devices.values.length > 0
             label: bar.cable ? "NET" : "WIFI"
             value: bar.cable ? "Wired" : !Networking.wifiEnabled ? "Off" : bar.wifi?.name ?? "Not connected"
-            onClicked: Quickshell.execDetached(["kitty", "-c", Quickshell.shellPath("../terminal/kitty.conf"), "--class", "my-dune-float", "nmtui", "connect"])
+            onClicked: bar.wifiMenu()
             onToggled: Networking.wifiEnabled = !Networking.wifiEnabled
         }
         Link {

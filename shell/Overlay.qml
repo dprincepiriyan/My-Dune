@@ -9,6 +9,7 @@ PanelWindow {
     default property alias content: column.data
     property alias top: column.y
     property alias columnWidth: column.width
+    property alias shade: veil.color
     signal opened
 
     // True only for real movement: a mouse that is just resting must not steal the selection.
