@@ -1,0 +1,6 @@
+#!/bin/sh
+# Takes a screenshot of an area, or of everything: session/shot [screen]. If ours fails, niri's own tool takes over.
+exec 9>"$XDG_RUNTIME_DIR/my-dune-shot.lock"
+flock -n 9 || exit 0 # one is open already
+AREA=$1 OUTPUT=$(niri msg --json focused-output | jq -r .name) QS_DISABLE_CRASH_HANDLER=1 \
+    qs -p "$(dirname "$(readlink -f "$0")")/../shell/shot.qml" 9>&- || niri msg action screenshot

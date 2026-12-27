@@ -46,7 +46,9 @@ Mod is Super, or Alt when running in a window. Mod+Shift+/ shows a list on scree
 | Mod+F, Mod+Shift+F | Maximise, fullscreen |
 | Mod+Space | Float or tile |
 | Mod+1 to 0 | Workspace (add Shift to send the column there) |
+| Alt+Tab | Switch windows, with live previews (Alt+` for one app) |
 | Mod+Tab | Overview |
+| Print, Ctrl+Print | Screenshot of an area, of everything |
 | Mod+L | Lock |
 | Mod+Shift+Delete | Power menu (or click ⏻ in the top right corner) |
 | Mod+Delete | Quit, even if the shell has crashed |
@@ -92,6 +94,15 @@ sh ~/Projects/My-Dune/icons/install.sh        # sh icons/install.sh undo goes ba
 ```
 
 Sand folders with their own symbols: a worm's maw on Downloads, a crysknife on `~/Projects`, a sietch door on Home. Needs `papirus-icon-theme` for all other icons. They show in every desktop of this user, not only My-Dune.
+
+## Screenshots
+
+Print freezes the screen. Drag over an area, then:
+
+- **C** copies, **S** or Enter saves to `~/Pictures/Screenshots` and copies, **D** draws, Ctrl+Z undoes a line, Escape cancels.
+- Enter without dragging takes everything.
+
+A shield flares over the picture and it blows away as sand. The tool is `shell/shot.qml`, a program of its own; if it fails, niri's own screenshot tool opens.
 
 ## App colours
 
