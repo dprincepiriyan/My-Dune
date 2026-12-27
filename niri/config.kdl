@@ -88,8 +88,50 @@ animations {
     horizontal-view-movement { duration-ms 400; curve "ease-out-expo"; }
     window-movement { duration-ms 400; curve "ease-out-expo"; }
     window-resize { duration-ms 350; curve "ease-out-expo"; }
-    window-open { duration-ms 350; curve "ease-out-expo"; }
-    window-close { duration-ms 250; curve "ease-out-quad"; }
+    // Sand blows in from the left and settles into the window.
+    window-open {
+        duration-ms 380
+        curve "ease-out-quad"
+        custom-shader r"
+        float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        float noise(vec2 p) {
+            vec2 i = floor(p), f = smoothstep(0.0, 1.0, fract(p));
+            return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + 1.0), f.x), f.y);
+        }
+        vec4 open_color(vec3 coords_geo, vec3 size_geo) {
+            vec2 px = coords_geo.xy * size_geo.xy;
+            float drift = noise(px / vec2(140.0, 45.0) + niri_random_seed * 50.0);
+            float grain = hash(floor(px / 2.0) + niri_random_seed);
+            float gone = 1.0 - clamp(niri_clamped_progress * 2.0 - coords_geo.x * 0.55 - drift * 0.45, 0.0, 1.0);
+            vec2 at = (px + vec2(gone * gone * (60.0 + 120.0 * grain), gone * (drift - 0.5) * 60.0)) / size_geo.xy;
+            if (gone > grain || at.x < 0.0 || at.x > 1.0 || at.y < 0.0 || at.y > 1.0) return vec4(0.0);
+            vec4 color = texture2D(niri_tex, (niri_geo_to_tex * vec3(at, 1.0)).st);
+            return vec4(mix(color.rgb, vec3(0.80, 0.66, 0.47) * (0.6 + 0.4 * grain) * color.a, min(gone * 1.6, 0.85)), color.a);
+        }
+        "
+    }
+    // The window crumbles and the wind carries it off to the right.
+    window-close {
+        duration-ms 320
+        curve "linear"
+        custom-shader r"
+        float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        float noise(vec2 p) {
+            vec2 i = floor(p), f = smoothstep(0.0, 1.0, fract(p));
+            return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + 1.0), f.x), f.y);
+        }
+        vec4 close_color(vec3 coords_geo, vec3 size_geo) {
+            vec2 px = coords_geo.xy * size_geo.xy;
+            float drift = noise(px / vec2(140.0, 45.0) + niri_random_seed * 50.0);
+            float grain = hash(floor(px / 2.0) + niri_random_seed);
+            float gone = clamp(niri_clamped_progress * 2.0 - coords_geo.x * 0.55 - drift * 0.45, 0.0, 1.0);
+            vec2 at = (px - vec2(gone * gone * (60.0 + 120.0 * grain), gone * (drift - 0.8) * 60.0)) / size_geo.xy;
+            if (gone > grain || at.x < 0.0 || at.x > 1.0 || at.y < 0.0 || at.y > 1.0) return vec4(0.0);
+            vec4 color = texture2D(niri_tex, (niri_geo_to_tex * vec3(at, 1.0)).st);
+            return vec4(mix(color.rgb, vec3(0.80, 0.66, 0.47) * (0.6 + 0.4 * grain) * color.a, min(gone * 1.6, 0.85)), color.a);
+        }
+        "
+    }
 }
 
 // Written by the shell: stops animations on battery and cools the borders at night.
