@@ -11,6 +11,7 @@
     { "type": "wm", "key": "ruler", "format": "{pretty-name}" },
     { "type": "packages", "key": "stores", "format": "{all}" },
     { "type": "memory", "key": "spice", "format": "{used} of {total}" },
+    { "type": "disk", "key": "sietch", "folders": "/", "format": "{size-used} of {size-total} on disk" },
     { "type": "battery", "key": "water", "format": "{capacity}" },
     { "type": "uptime", "key": "awake" }
   ]
