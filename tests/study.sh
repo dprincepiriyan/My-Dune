@@ -15,7 +15,8 @@ ShellRoot {
 END
 printf '#!/bin/sh\necho end >>"%s/log"\n' "$t" >"$t/bin/notify-send" && chmod +x "$t/bin/notify-send"
 : >"$t/log"
-PATH="$t/bin:$PATH" XDG_RUNTIME_DIR="$t" QT_QPA_PLATFORM=offscreen timeout 15 dbus-run-session qs -p "$t" >"$t/out" 2>&1
+PATH="$t/bin:$PATH" XDG_RUNTIME_DIR="$t" XDG_STATE_HOME="$t" QT_QPA_PLATFORM=offscreen timeout 15 dbus-run-session qs -p "$t" >"$t/out" 2>&1
 ends=$(wc -l <"$t/log")
-[ "$ends" = 1 ] && echo "ok   the study timer ends once" && exit 0
-echo "FAIL the study timer ended $ends times"; cat "$t/out"; exit 1
+logged=$(grep -cE '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]+$' "$t/my-dune/study" 2>/dev/null)
+[ "$ends" = 1 ] && [ "$logged" = 1 ] && echo "ok   the study timer ends once and is written down once" && exit 0
+echo "FAIL the study timer ended $ends times, written down ${logged:-0} times"; cat "$t/out"; exit 1

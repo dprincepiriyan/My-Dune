@@ -6,7 +6,7 @@ Row {
     id: root
     readonly property var battery: UPower.displayDevice
     readonly property real level: battery.percentage
-    readonly property bool low: UPower.onBattery && level <= 0.2
+    readonly property bool low: Theme.lowWater
     visible: battery.isLaptopBattery
     spacing: 10
 

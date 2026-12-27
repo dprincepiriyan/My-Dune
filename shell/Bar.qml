@@ -3,12 +3,17 @@ import Quickshell
 import Quickshell.Bluetooth
 import Quickshell.Networking
 import Quickshell.Services.SystemTray
+import Quickshell.Services.UPower
 
 PanelWindow {
     id: bar
     required property var modelData
     signal leave
     signal wifiMenu
+    signal bluetoothMenu
+    signal bluetoothPower
+    signal controlsMenu
+    signal calendarMenu
     screen: modelData
     anchors { top: true; left: true; right: true }
     implicitHeight: 34
@@ -89,8 +94,11 @@ PanelWindow {
     Text {
         anchors.centerIn: parent
         text: Qt.formatDateTime(clock.date, "HH:mm")
-        color: Theme.sand
+        color: time.containsMouse ? Theme.spice : Theme.sand
         font { family: Theme.font; pixelSize: 13; letterSpacing: 6; weight: Font.Medium }
+        Accessible.role: Accessible.Button
+        Accessible.name: "Calendar"
+        MouseArea { id: time; anchors { fill: parent; margins: -9 } hoverEnabled: true; onClicked: bar.calendarMenu() }
     }
 
     Link {
@@ -143,13 +151,18 @@ PanelWindow {
             visible: bar.width >= 1200 && adapter !== null
             label: "BT"
             value: !adapter?.enabled ? "Off" : Bluetooth.devices.values.find(d => d.connected)?.name ?? "On"
-            onClicked: Quickshell.execDetached(["blueman-manager"])
-            onToggled: adapter.enabled = !adapter.enabled
+            onClicked: bar.bluetoothMenu()
+            onToggled: bar.bluetoothPower()
         }
         Stat { anchors.verticalCenter: parent.verticalCenter; label: "CPU"; value: Stats.cpu + "%"; high: Stats.cpu >= 90 }
         Stat { anchors.verticalCenter: parent.verticalCenter; label: "RAM"; value: Stats.memory.gib.toFixed(1) + "G"; high: Stats.memory.percent >= 90 }
         Stat { anchors.verticalCenter: parent.verticalCenter; visible: Stats.temp > 0; label: "TEMP"; value: Stats.temp + "°"; high: Stats.temp >= 90 }
-        Water { anchors.verticalCenter: parent.verticalCenter }
+        Water {
+            anchors.verticalCenter: parent.verticalCenter
+            TapHandler { onTapped: bar.controlsMenu() }
+        }
+        // A computer without a battery still needs the way in.
+        Link { visible: !UPower.displayDevice.isLaptopBattery; label: "SUIT"; value: "Open"; onClicked: bar.controlsMenu() }
         Text {
             anchors.verticalCenter: parent.verticalCenter
             text: "⏻"

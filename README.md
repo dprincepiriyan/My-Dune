@@ -16,7 +16,7 @@ A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github
 ## Try it
 
 ```sh
-sudo pacman -S --needed niri quickshell otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick hypridle cliphist wl-clipboard polkit-gnome networkmanager blueman hyprpicker power-profiles-daemon jq hyprlock brightnessctl wireplumber upower libnotify
+sudo pacman -S --needed niri quickshell otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick hypridle cliphist wl-clipboard polkit-gnome networkmanager blueman bluez-utils hyprpicker power-profiles-daemon jq hyprlock brightnessctl wireplumber upower libnotify
 git clone https://github.com/dprincepiriyan/My-Dune.git ~/Projects/My-Dune
 dbus-run-session niri -c ~/Projects/My-Dune/niri/config.kdl
 ```
@@ -63,7 +63,10 @@ Then restart and pick My-Dune on the login screen. Other desktops stay as they a
 
 - **Lock:** after 5 minutes idle, and before every sleep. The screen turns off 30 seconds later. Times are in `session/hypridle.conf`.
 - **Wi-Fi:** click it in the bar for the list of networks; choose one to join, or the connected one to leave. "Other networks" opens `nmtui` for hidden ones and company logins.
-- **Bluetooth:** click it for settings. Right-click either to switch it on or off. They hide when the bar is narrower than 1200 pixels.
+- **Bluetooth:** click it to connect, disconnect or pair. "Other devices" opens `blueman-manager` for ones that want a code, such as keyboards.
+- Right-click either to switch it on or off. They hide when the bar is narrower than 1200 pixels.
+- **Sound, brightness and power mode:** click the battery. Click a percentage to mute.
+- **Calendar and weather:** click the clock. The weather stays off until you type a city there; the city then goes to [open-meteo.com](https://open-meteo.com), and is kept in `~/.config/my-dune/city`. Delete that file to stop.
 - **Clipboard:** history is stored unencrypted in `~/.cache/cliphist`. `cliphist wipe` clears it.
 
 ## Lock screen
@@ -90,6 +93,18 @@ sh ~/Projects/My-Dune/icons/install.sh        # sh icons/install.sh undo goes ba
 
 Sand folders with their own symbols: a worm's maw on Downloads, a crysknife on `~/Projects`, a sietch door on Home. Needs `papirus-icon-theme` for all other icons. They show in every desktop of this user, not only My-Dune.
 
+## App colours
+
+```sh
+sh ~/Projects/My-Dune/gtk/install.sh          # sh gtk/install.sh undo goes back
+```
+
+Files and other modern GNOME apps take the sand or moonlight colours, only while My-Dune runs. An app that is already open changes when you next start it. The colours are in `gtk/day.css` and `gtk/night.css`.
+
+## Prompt
+
+Terminals opened by My-Dune load your own `~/.zshrc`, then `terminal/zsh/.zshrc`, which gives powerlevel10k slopes like dunes. Other terminals are unchanged.
+
 ## Day and night
 
 The desert is orange from 06:00 to 18:00 and moonlit from 18:00 to 06:00. The bar, menus, window borders and terminal turn from sand to silver-blue with it. The hours are in `shell/Theme.qml`.
@@ -108,6 +123,8 @@ Mod+N starts 25 quiet minutes: a worm crosses the bar, and when it reaches the t
 
 Mod+Shift+N lists the last 50 notifications; choose one to see it in full. The list lives in memory only and is gone when the bar restarts. The length is in `shell/Study.qml`.
 
+Each finished session is written to `~/.local/state/my-dune/study`. The calendar marks those days with spice and shows the hours this week and the days in a row. A session you stop early does not count.
+
 ## Tray and now playing
 
 - **Tray:** left click opens the app, right click shows its menu. Some apps only answer to right click.
@@ -116,6 +133,8 @@ Mod+Shift+N lists the last 50 notifications; choose one to see it in full. The l
 ## Battery
 
 Animations run only while the charger is plugged in. On battery the sand stands still and the shell writes `niri/live.kdl`, which turns niri's off too.
+
+From 20% down the edges of the screen crack like dry ground, wider as it empties, with a warning at 20% and 10%.
 
 ## Test
 

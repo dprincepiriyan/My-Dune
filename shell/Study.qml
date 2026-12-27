@@ -41,9 +41,26 @@ Singleton {
     function stop() { saved.until = 0; saved.muted = false; }
     function finish() {
         const waiting = held;
+        // Long past the end means the laptop slept through it: not a harvest.
+        if (Date.now() - saved.until < 60000) harvest();
         saved.until = 0;
         show("Study", "The worm has come", "25 minutes done. Take a break."
             + (waiting ? `\n${waiting} notification${waiting > 1 ? "s" : ""} waited: Super+Shift+N.` : ""), 0);
+    }
+    // One line per finished session, only ever added to: the date and the minutes.
+    property var log: []
+    readonly property string logPath: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/my-dune/study"
+    FileView {
+        id: file
+        path: root.logPath
+        printErrors: false
+        onLoaded: root.log = Logic.parse(text())
+    }
+    Process { id: append; onExited: file.reload() }
+    function harvest() {
+        append.command = ["sh", "-c", 'mkdir -p "$(dirname "$1")" && echo "$2" >>"$1"', "sh", logPath,
+            Qt.formatDate(new Date(), "yyyy-MM-dd") + " " + Math.round(length / 60000)];
+        append.running = true;
     }
     // Our own popups: shown even when quiet, and not remembered.
     function show(app, title, body, timeout) {
