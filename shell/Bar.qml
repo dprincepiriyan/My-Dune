@@ -8,6 +8,7 @@ import Quickshell.Services.SystemTray
 PanelWindow {
     id: bar
     required property var modelData
+    signal leave
     screen: modelData
     anchors { top: true; left: true; right: true }
     implicitHeight: 34
@@ -154,5 +155,15 @@ PanelWindow {
         Stat { anchors.verticalCenter: parent.verticalCenter; label: "RAM"; value: Stats.memory.gib.toFixed(1) + "G"; high: Stats.memory.percent >= 90 }
         Stat { anchors.verticalCenter: parent.verticalCenter; visible: Stats.temp > 0; label: "TEMP"; value: Stats.temp + "°"; high: Stats.temp >= 90 }
         Water { anchors.verticalCenter: parent.verticalCenter }
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: "⏻"
+            color: off.containsMouse ? Theme.danger : Theme.sand
+            font { family: "JetBrainsMono Nerd Font"; pixelSize: 15 }
+            Accessible.role: Accessible.Button
+            Accessible.name: "Power menu"
+            // Reaches into the corner of the screen.
+            MouseArea { id: off; anchors { fill: parent; margins: -8; rightMargin: -20 } hoverEnabled: true; onClicked: bar.leave() }
+        }
     }
 }

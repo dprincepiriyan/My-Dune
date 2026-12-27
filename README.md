@@ -37,7 +37,7 @@ Mod is Super, or Alt when running in a window. Mod+Shift+/ shows a list on scree
 | Mod+1 to 0 | Workspace (add Shift to send the column there) |
 | Mod+Tab | Overview |
 | Mod+L | Lock |
-| Mod+Shift+Delete | Power menu |
+| Mod+Shift+Delete | Power menu (or click ⏻ in the top right corner) |
 | Mod+Delete | Quit, even if the shell has crashed |
 
 A few keys start apps from the author's machine (`brave`, `code`, `nautilus`, `lockin`, `hype-flow`). Change or remove them to taste.

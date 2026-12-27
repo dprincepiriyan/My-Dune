@@ -8,13 +8,13 @@ ShellRoot {
     }
     Variants {
         model: Quickshell.screens
-        Bar {}
+        Bar { onLeave: powerMenu.open = true }
     }
     Launcher {}
     Clipboard {}
     Emoji {}
     History {}
-    PowerMenu {}
+    PowerMenu { id: powerMenu }
     Osd {}
     Notifications {}
 }
