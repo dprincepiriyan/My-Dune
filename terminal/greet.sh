@@ -8,4 +8,6 @@ color=$(sed -n 2p "${pic%.png}.txt" 2>/dev/null)
 # Too narrow for picture and text side by side: stack them.
 [ "$(tput cols)" -ge 72 ] && side=left || side=top
 fastfetch -c "$root/terminal/fastfetch.jsonc" --kitty "$pic" --logo-width 26 --logo-position $side --color-keys "${color:-#d9a066}"
+# zsh reads terminal/zsh/.zshrc, which loads your own and then the prompt.
+export ZDOTDIR="$(readlink -f "$root/terminal/zsh")"
 exec "${SHELL:-/bin/sh}"
