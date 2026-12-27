@@ -2,6 +2,7 @@
 niri/live.kdl
 terminal/live.conf
 lock/live.conf
+gtk/live.css
 # present: always lock with plain hyprlock
 lock/use-plain
 # pictures by other people, only for this machine

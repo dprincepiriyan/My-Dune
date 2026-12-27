@@ -1,7 +1,9 @@
 #!/bin/sh
 # Started by the login screen. Runs niri with this repo's config and undoes its own changes afterwards.
 export NIRI_CONFIG="$(dirname "$(readlink -f "$0")")/../niri/config.kdl"
+# Emptied at the end, so app colours do not follow you to another desktop.
+colours="$(dirname "$(readlink -f "$0")")/../gtk/live.css"
 # The hypridle user service belongs to another desktop's lock screen. --runtime: gone after a reboot at the latest.
-trap 'systemctl --user unmask --runtime hypridle.service; systemctl --user unset-environment NIRI_CONFIG' EXIT
+trap 'systemctl --user unmask --runtime hypridle.service; systemctl --user unset-environment NIRI_CONFIG; : >"$colours"' EXIT
 systemctl --user mask --runtime hypridle.service
 niri-session
