@@ -2,7 +2,6 @@ import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
 import Quickshell.Networking
-import Quickshell.Services.Mpris
 import Quickshell.Services.SystemTray
 
 PanelWindow {
@@ -18,12 +17,6 @@ PanelWindow {
     readonly property int current: places.findIndex(w => w.is_active)
 
     readonly property var wifi: Networking.devices.values.find(d => d.type === DeviceType.Wifi && d.connected)?.networks.values.find(n => n.connected)
-
-    // What plays now, else what played last, so that a second click resumes what the first one paused.
-    readonly property var playing: Mpris.players.values.find(p => p.isPlaying) ?? null
-    property var played: null
-    onPlayingChanged: if (playing) played = playing
-    readonly property var player: playing ?? (Mpris.players.values.includes(played) ? played : Mpris.players.values.find(p => p.trackTitle)) ?? null
 
     SystemClock { id: clock; precision: SystemClock.Minutes }
 
@@ -100,12 +93,12 @@ PanelWindow {
 
     Link {
         readonly property real room: stats.x - 30 - x
-        visible: bar.player !== null && bar.player.trackTitle !== "" && room > 160
+        visible: Media.player !== null && Media.player.trackTitle !== "" && room > 160
         x: bar.width / 2 + 60
-        label: bar.player?.isPlaying ? "PLAYING" : "PAUSED"
-        value: [bar.player?.trackTitle, bar.player?.trackArtist].filter(s => s).join("  ·  ")
+        label: Media.player?.isPlaying ? "PLAYING" : "PAUSED"
+        value: [Media.player?.trackTitle, Media.player?.trackArtist].filter(s => s).join("  ·  ")
         maxWidth: Math.min(260, room - 65)
-        onClicked: if (bar.player.canTogglePlaying) bar.player.togglePlaying()
+        onClicked: Media.toggle()
     }
 
     TrayMenu { id: menu; anchor.window: bar }

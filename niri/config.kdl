@@ -234,10 +234,10 @@ binds {
     F10 allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
     XF86AudioMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
     XF86AudioMicMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
-    XF86AudioPlay allow-when-locked=true repeat=false { spawn "playerctl" "play-pause"; }
-    XF86AudioPause allow-when-locked=true repeat=false { spawn "playerctl" "play-pause"; }
-    XF86AudioNext allow-when-locked=true { spawn "playerctl" "next"; }
-    XF86AudioPrev allow-when-locked=true { spawn "playerctl" "previous"; }
+    XF86AudioPlay allow-when-locked=true repeat=false { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call media toggle"; }
+    XF86AudioPause allow-when-locked=true repeat=false { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call media toggle"; }
+    XF86AudioNext allow-when-locked=true { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call media next"; }
+    XF86AudioPrev allow-when-locked=true { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call media previous"; }
     XF86MonBrightnessUp allow-when-locked=true { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call osd brightness $(brightnessctl -m -c backlight set 5%+ | cut -d, -f4 | tr -d %)"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call osd brightness $(brightnessctl -m -c backlight --min-value=8 set 5%- | cut -d, -f4 | tr -d %)"; }
 

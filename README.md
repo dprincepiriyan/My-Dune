@@ -5,7 +5,7 @@ A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github
 ## Try it
 
 ```sh
-sudo pacman -S --needed niri quickshell otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick hypridle cliphist wl-clipboard polkit-gnome networkmanager blueman playerctl hyprpicker power-profiles-daemon jq hyprlock brightnessctl wireplumber upower
+sudo pacman -S --needed niri quickshell otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick hypridle cliphist wl-clipboard polkit-gnome networkmanager blueman hyprpicker power-profiles-daemon jq hyprlock brightnessctl wireplumber upower
 git clone https://github.com/dprincepiriyan/My-Dune.git ~/Projects/My-Dune
 dbus-run-session niri -c ~/Projects/My-Dune/niri/config.kdl
 ```
@@ -91,7 +91,7 @@ Mod+Shift+N lists the last 50 notifications; choose one to see it in full. The l
 ## Tray and now playing
 
 - **Tray:** left click opens the app, right click shows its menu.
-- **Now playing:** right of the clock; click to pause or resume. It hides when there is no room.
+- **Now playing:** right of the clock; click to pause or resume. It hides when there is no room. The media keys control the same player.
 
 ## Battery
 
