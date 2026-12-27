@@ -1,6 +1,16 @@
 # My-Dune
 
-A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github.com/YaLTeR/niri) manages the windows; the bar, launcher, notifications, power menu and living dune wallpaper are written from scratch in [Quickshell](https://quickshell.org).
+A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github.com/YaLTeR/niri) manages the windows; the bar, launcher, notifications, power menu, lock screen and living dune wallpaper are written from scratch in [Quickshell](https://quickshell.org).
+
+[![A sandworm rising from moonlit dunes. Click to watch the video.](docs/preview.jpg)](docs/my-dune.mp4)
+
+*Click to watch, 33 seconds. Some moments are sped up or triggered for the video.*
+
+- The desert turns from orange to moonlight at 18:00, and everything else with it.
+- A sandworm surfaces when the CPU works hard.
+- On the lock screen, each key beats a thumper and the right password calls the worm.
+- In study mode a worm crosses the bar for 25 minutes while notifications wait.
+- On battery, all animations stop.
 
 ## Try it
 
