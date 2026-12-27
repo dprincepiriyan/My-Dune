@@ -1,7 +1,8 @@
 import QtQuick
+import Quickshell
 import "search.js" as Search
 
-// Search box over a list. Give it items with a name; it emits chosen(item).
+// Search box over a list. Give it items with a name, and an icon if they have one; it emits chosen(item).
 Overlay {
     id: root
     property var items: []
@@ -56,6 +57,14 @@ Overlay {
         model: root.visible ? Search.search(root.items, input.text) : []
         highlightMoveDuration: Theme.animate ? 180 : 0
         highlight: Item {
+            Rectangle {
+                anchors.fill: parent
+                gradient: Gradient {
+                    orientation: Gradient.Horizontal
+                    GradientStop { position: 0; color: Qt.alpha(Theme.spice, 0.28) }
+                    GradientStop { position: 1; color: Qt.alpha(Theme.spice, 0) }
+                }
+            }
             Rectangle { width: 2; height: 20; anchors.verticalCenter: parent.verticalCenter; color: Theme.ibad }
         }
         delegate: Item {
@@ -64,11 +73,19 @@ Overlay {
             required property int index
             width: ListView.view.width
             height: 44
+            Image {
+                id: icon
+                visible: row.modelData.icon !== undefined
+                anchors { verticalCenter: parent.verticalCenter; left: parent.left; leftMargin: 20 }
+                width: 30; height: 30
+                sourceSize { width: 60; height: 60 }
+                source: visible ? Quickshell.iconPath(row.modelData.icon, "application-x-executable") : ""
+            }
             Text {
-                anchors { verticalCenter: parent.verticalCenter; left: parent.left; leftMargin: 20; right: parent.right }
+                anchors { verticalCenter: parent.verticalCenter; left: icon.visible ? icon.right : parent.left; leftMargin: 20; right: parent.right }
                 elide: Text.ElideRight
                 textFormat: Text.PlainText
-                    text: row.modelData.name
+                text: row.modelData.name
                 color: row.ListView.isCurrentItem ? Theme.sand : Theme.dust
                 font { family: Theme.font; pixelSize: 15; letterSpacing: 2 }
             }

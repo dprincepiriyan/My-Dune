@@ -10,6 +10,7 @@ PanelWindow {
     property alias top: column.y
     property alias columnWidth: column.width
     property alias shade: veil.color
+    property bool stormy: false // opens in a gust of sand
     signal opened
 
     // True only for real movement: a mouse that is just resting must not steal the selection.
@@ -36,6 +37,7 @@ PanelWindow {
             mouse = null;
             opened();
             if (Theme.animate) rise.restart();
+            if (stormy) storm.blow();
         } else if (Theme.animate) {
             fade.start();
         } else {
@@ -53,6 +55,7 @@ PanelWindow {
         Keys.onEscapePressed: root.open = false
 
         MouseArea { anchors.fill: parent; onClicked: root.open = false }
+        Storm { id: storm; duration: 700; opacity: 0.7 }
 
         Column {
             id: column

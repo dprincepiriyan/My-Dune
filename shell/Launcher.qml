@@ -6,6 +6,7 @@ Picker {
     id: root
     WlrLayershell.namespace: "my-dune-launcher"
     prompt: "Speak"
+    stormy: true
     items: [...DesktopEntries.applications.values].sort((a, b) => a.name.localeCompare(b.name))
     onChosen: app => {
         if (app.runInTerminal)
