@@ -81,6 +81,14 @@ Each new terminal greets you with a random picture.
 - **Remove one:** delete its file.
 - **Name and accent colour:** lines 1 and 2 of a `.txt` with the same name, so `worm.txt` for `worm.png`.
 
+## Folder icons
+
+```sh
+sh ~/Projects/My-Dune/icons/install.sh        # sh icons/install.sh undo goes back
+```
+
+Sand folders with their own symbols: a worm's maw on Downloads, a crysknife on `~/Projects`, a sietch door on Home. Needs `papirus-icon-theme` for all other icons. They show in every desktop of this user, not only My-Dune.
+
 ## Day and night
 
 The desert is orange from 06:00 to 18:00 and moonlit from 18:00 to 06:00. The bar, menus, window borders and terminal turn from sand to silver-blue with it. The hours are in `shell/Theme.qml`.
