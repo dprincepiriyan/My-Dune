@@ -5,7 +5,7 @@ A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github
 ## Try it
 
 ```sh
-sudo pacman -S --needed niri quickshell otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick hypridle cliphist wl-clipboard polkit-gnome networkmanager blueman hyprpicker power-profiles-daemon jq hyprlock brightnessctl wireplumber upower
+sudo pacman -S --needed niri quickshell otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick hypridle cliphist wl-clipboard polkit-gnome networkmanager blueman hyprpicker power-profiles-daemon jq hyprlock brightnessctl wireplumber upower libnotify
 git clone https://github.com/dprincepiriyan/My-Dune.git ~/Projects/My-Dune
 dbus-run-session niri -c ~/Projects/My-Dune/niri/config.kdl
 ```
