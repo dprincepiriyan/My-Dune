@@ -9,14 +9,14 @@ ShellRoot {
     }
     Variants {
         model: Quickshell.screens
-        Bar { onLeave: powerMenu.open = true; onWifiMenu: wifi.open = true }
+        Bar { onLeave: powerMenu.open = true; onWifiMenu: wifiPanel.open = true }
     }
     Launcher {}
     Clipboard {}
     Emoji {}
     History {}
     PowerMenu { id: powerMenu }
-    Wifi { id: wifi }
+    Wifi { id: wifiPanel }
     Osd {}
     Notifications {}
 }
