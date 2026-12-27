@@ -90,7 +90,7 @@ Mod+Shift+N lists the last 50 notifications; choose one to see it in full. The l
 
 ## Tray and now playing
 
-- **Tray:** left click opens the app, right click shows its menu.
+- **Tray:** left click opens the app, right click shows its menu. Some apps only answer to right click.
 - **Now playing:** right of the clock; click to pause or resume. It hides when there is no room. The media keys control the same player.
 
 ## Battery
