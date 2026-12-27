@@ -78,6 +78,15 @@ window-rule {
     default-window-height { fixed 680; }
 }
 
+// Alt+Tab, with live previews. Also Alt+` for the windows of one app.
+recent-windows {
+    highlight {
+        active-color "#4a9fe0"
+        urgent-color "#d9532c"
+        padding 14
+    }
+}
+
 prefer-no-csd
 hotkey-overlay { skip-at-startup; }
 screenshot-path "~/Pictures/Screenshots/%Y-%m-%d_%H-%M-%S.png"
@@ -283,7 +292,7 @@ binds {
     XF86MonBrightnessUp allow-when-locked=true { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call osd brightness $(brightnessctl -m -c backlight set 5%+ | cut -d, -f4 | tr -d %)"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call osd brightness $(brightnessctl -m -c backlight --min-value=8 set 5%- | cut -d, -f4 | tr -d %)"; }
 
-    Print { screenshot; }
-    Ctrl+Print { screenshot-screen; }
+    Print repeat=false hotkey-overlay-title="Screenshot" { spawn-sh "~/Projects/My-Dune/session/shot"; }
+    Ctrl+Print repeat=false { spawn-sh "~/Projects/My-Dune/session/shot screen"; }
     Alt+Print { screenshot-window; }
 }
