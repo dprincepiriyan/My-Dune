@@ -10,7 +10,7 @@ Singleton {
     Component.onCompleted: on = file.text().trim() === "on"
     function play(name) {
         // One at a time: a held volume key must not start a crowd.
-        if (on && !player.running) player.exec(["pw-play", "--volume=0.5", Quickshell.shellPath(`../sounds/${name}.ogg`)]);
+        if (on && !player.running) player.exec(["pw-play", "--volume=0.8", Quickshell.shellPath(`../sounds/${name}.ogg`)]);
     }
     function toggle() {
         on = !on;
