@@ -18,10 +18,13 @@ A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github
 ## Try it
 
 ```sh
-sudo pacman -S --needed niri quickshell otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick hypridle cliphist wl-clipboard polkit-gnome networkmanager blueman bluez-utils hyprpicker power-profiles-daemon jq hyprlock brightnessctl wireplumber upower libnotify pipewire-audio
+sudo pacman -S --needed git niri xwayland-satellite xdg-desktop-portal-gnome quickshell papirus-icon-theme otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick hypridle cliphist wl-clipboard polkit-gnome networkmanager blueman bluez-utils hyprpicker power-profiles-daemon jq hyprlock brightnessctl wireplumber upower libnotify pipewire-audio pipewire-pulse
+sudo systemctl enable --now NetworkManager bluetooth power-profiles-daemon
 git clone https://github.com/dprincepiriyan/My-Dune.git ~/Projects/My-Dune
 dbus-run-session niri -c ~/Projects/My-Dune/niri/config.kdl
 ```
+
+The second line turns on Wi-Fi, Bluetooth and power modes. If something else runs your network, such as `iwd` or `dhcpcd`, turn that off first or leave NetworkManager out.
 
 `dbus-run-session` lets My-Dune show its own notifications while another desktop is running.
 
@@ -95,7 +98,7 @@ Each new terminal greets you with a random picture.
 sh ~/Projects/My-Dune/icons/install.sh        # sh icons/install.sh undo goes back
 ```
 
-Sand folders with their own symbols: a worm's maw on Downloads, a crysknife on `~/Projects`, a sietch door on Home. Needs `papirus-icon-theme` for all other icons. They show in every desktop of this user, not only My-Dune.
+Sand folders with their own symbols: a worm's maw on Downloads, a crysknife on `~/Projects`, a sietch door on Home. All other icons are Papirus. They show in every desktop of this user, not only My-Dune.
 
 The cursor becomes a crysknife that turns blue over links, and a worm's mouth while something loads. Its size is in `niri/config.kdl`; to change a drawing, edit and run `icons/cursor.py` (needs `librsvg`), then install again.
 
