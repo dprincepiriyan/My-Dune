@@ -81,7 +81,7 @@ window-rule {
 // The crysknife from icons/install.sh. Without it niri uses the default cursor.
 cursor {
     xcursor-theme "My-Dune"
-    xcursor-size 32
+    xcursor-size 36
 }
 
 // Alt+Tab, with live previews. Also Alt+` for the windows of one app.
