@@ -1,4 +1,6 @@
 //@ pragma IconTheme Papirus-Dark
+//@ pragma Env __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json
+// Without the line above Nvidia's driver is loaded too, 10 MB for nothing. Remove it if Nvidia drives your screen.
 import Quickshell
 
 ShellRoot {
