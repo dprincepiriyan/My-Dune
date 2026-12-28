@@ -6,4 +6,8 @@ colours="$(dirname "$(readlink -f "$0")")/../gtk/live.css"
 # The hypridle user service belongs to another desktop's lock screen. --runtime: gone after a reboot at the latest.
 trap 'systemctl --user unmask --runtime hypridle.service; systemctl --user unset-environment NIRI_CONFIG; : >"$colours"' EXIT
 systemctl --user mask --runtime hypridle.service
+# hype-auto-power-profile fights battery-mode over the power profile, so it skips My-Dune. Its unit is in ~/.config,
+# where a runtime mask has no effect. NIRI_CONFIG is unset above, so on another desktop it starts as before.
+skip="$XDG_RUNTIME_DIR/systemd/user/hype-auto-power-profile.service.d"
+mkdir -p "$skip" && printf '[Unit]\nConditionEnvironment=!NIRI_CONFIG\n' >"$skip/my-dune.conf" && systemctl --user daemon-reload
 niri-session
