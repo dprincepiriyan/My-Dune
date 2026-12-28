@@ -6,6 +6,7 @@ theme="$HOME/.local/share/icons/My-Dune"
 if [ "$1" = undo ]; then
     [ "$(gsettings get org.gnome.desktop.interface icon-theme)" != "'My-Dune'" ] || gsettings set org.gnome.desktop.interface icon-theme Papirus-Dark
     [ ! -d "$HOME/Projects" ] || gio set -d "$HOME/Projects" metadata::custom-icon-name
+    [ "$(gsettings get org.gnome.desktop.interface cursor-theme)" != "'My-Dune'" ] || gsettings set org.gnome.desktop.interface cursor-theme "$(cat "$theme/cursor-before" 2>/dev/null || echo Adwaita)"
     rm -rf "$theme"
     exit
 fi
@@ -72,3 +73,12 @@ folder folder-templates '<path d="M32 23l13 6.500v13.500L32 50l-13-7V29.500z"/><
 ln -sf folder-download.svg "$theme/places/folder-downloads.svg"
 [ ! -d "$HOME/Projects" ] || gio set "$HOME/Projects" metadata::custom-icon-name folder-projects
 gsettings set org.gnome.desktop.interface icon-theme My-Dune
+
+# The crysknife cursor. Shapes it does not have, such as the text beam, come from Adwaita.
+mkdir -p "$theme/cursors"
+cp "$(dirname "$0")"/cursors/* "$theme/cursors/"
+for name in left_ptr arrow top_left_arrow; do ln -sf default "$theme/cursors/$name"; done
+for name in hand1 hand2; do ln -sf pointer "$theme/cursors/$name"; done
+before=$(gsettings get org.gnome.desktop.interface cursor-theme | tr -d "'")
+[ "$before" = My-Dune ] || echo "$before" >"$theme/cursor-before"
+gsettings set org.gnome.desktop.interface cursor-theme My-Dune

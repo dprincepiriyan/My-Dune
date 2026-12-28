@@ -89,13 +89,15 @@ Each new terminal greets you with a random picture.
 - **Remove one:** delete its file.
 - **Name and accent colour:** lines 1 and 2 of a `.txt` with the same name, so `worm.txt` for `worm.png`.
 
-## Folder icons
+## Folder icons and cursor
 
 ```sh
 sh ~/Projects/My-Dune/icons/install.sh        # sh icons/install.sh undo goes back
 ```
 
 Sand folders with their own symbols: a worm's maw on Downloads, a crysknife on `~/Projects`, a sietch door on Home. Needs `papirus-icon-theme` for all other icons. They show in every desktop of this user, not only My-Dune.
+
+The cursor becomes a crysknife that turns blue over links. Its size is in `niri/config.kdl`; to change the drawing, edit and run `icons/cursor.py` (needs `librsvg`), then install again.
 
 ## Screenshots
 
