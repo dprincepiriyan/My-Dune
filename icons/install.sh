@@ -74,11 +74,22 @@ ln -sf folder-download.svg "$theme/places/folder-downloads.svg"
 [ ! -d "$HOME/Projects" ] || gio set "$HOME/Projects" metadata::custom-icon-name folder-projects
 gsettings set org.gnome.desktop.interface icon-theme My-Dune
 
-# The crysknife cursor. Shapes it does not have, such as the text beam, come from Adwaita.
+# The cursors. The few shapes that are missing here, such as the grabbing hand, come from Adwaita.
 mkdir -p "$theme/cursors"
 cp "$(dirname "$0")"/cursors/* "$theme/cursors/"
-for name in left_ptr arrow top_left_arrow; do ln -sf default "$theme/cursors/$name"; done
-for name in hand1 hand2; do ln -sf pointer "$theme/cursors/$name"; done
+also() { shape=$1; shift; for name in "$@"; do ln -sf "$shape" "$theme/cursors/$name"; done; }
+also default left_ptr arrow top_left_arrow
+also pointer hand1 hand2
+also wait watch
+also progress left_ptr_watch half-busy
+also text xterm ibeam
+also crosshair cross tcross
+also not-allowed no-drop forbidden crossed_circle
+also move all-scroll fleur size_all
+also ew-resize e-resize w-resize col-resize left_side right_side sb_h_double_arrow size_hor
+also ns-resize n-resize s-resize row-resize top_side bottom_side sb_v_double_arrow size_ver
+also nwse-resize nw-resize se-resize top_left_corner bottom_right_corner bd_double_arrow size_fdiag
+also nesw-resize ne-resize sw-resize top_right_corner bottom_left_corner fd_double_arrow size_bdiag
 before=$(gsettings get org.gnome.desktop.interface cursor-theme | tr -d "'")
 [ "$before" = My-Dune ] || echo "$before" >"$theme/cursor-before"
 gsettings set org.gnome.desktop.interface cursor-theme My-Dune
