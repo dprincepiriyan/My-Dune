@@ -28,6 +28,11 @@ Scope {
         path: Quickshell.shellPath("../gtk/live.css")
         printErrors: false
     }
+    FileView {
+        id: zen
+        path: Quickshell.shellPath("../apps/zen/live.css")
+        printErrors: false
+    }
     function syncNiri() {
         niri.setText((Theme.animate ? "" : "animations { off; }\n") + (Theme.isNight ? 'layout { border { inactive-color "#2c3a50"; }; }\n' : "") + "// written by the shell\n");
     }
@@ -35,6 +40,7 @@ Scope {
         lock.setText("$image = " + Quickshell.shellPath(Theme.isNight ? "../lock/night.jpg" : "../lock/day.jpg") + "\n"
             + (Theme.isNight ? "$ground = rgb(0b0f18)\n$text = rgb(d5deec)\n$dim = rgb(aab6ca)\n$accent = rgb(9db8dc)\n" : ""));
         gtk.setText(`@import url("${Theme.isNight ? "night" : "day"}.css");\n`);
+        zen.setText(`@import url("${Theme.isNight ? "night" : "day"}.css");\n@import url("look.css");\n`);
         kitty.setText(Theme.isNight ? "include night.conf\n" : "# written by the shell\n");
     }
     Connections {

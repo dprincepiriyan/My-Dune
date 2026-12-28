@@ -2,9 +2,9 @@
 # Started by the login screen. Runs niri with this repo's config and undoes its own changes afterwards.
 export NIRI_CONFIG="$(dirname "$(readlink -f "$0")")/../niri/config.kdl"
 # Emptied at the end, so app colours do not follow you to another desktop.
-colours="$(dirname "$(readlink -f "$0")")/../gtk/live.css"
+here="$(dirname "$(readlink -f "$0")")/.."
 # The hypridle user service belongs to another desktop's lock screen. --runtime: gone after a reboot at the latest.
-trap 'systemctl --user unmask --runtime hypridle.service; systemctl --user unset-environment NIRI_CONFIG; : >"$colours"' EXIT
+trap 'systemctl --user unmask --runtime hypridle.service; systemctl --user unset-environment NIRI_CONFIG; : >"$here/gtk/live.css"; : >"$here/apps/zen/live.css"' EXIT
 systemctl --user mask --runtime hypridle.service
 # hype-auto-power-profile fights battery-mode over the power profile, so it skips My-Dune. Its unit is in ~/.config,
 # where a runtime mask has no effect. NIRI_CONFIG is unset above, so on another desktop it starts as before.

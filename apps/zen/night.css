@@ -1,0 +1,3 @@
+@-moz-document url("chrome://browser/content/browser.xhtml"), url-prefix("about:") {
+  :root { --dune-ground: #0b0f18; --dune-dusk: #1a2230; --dune-edge: #2c3a50; --dune-dust: #8292ab; --dune-sand: #d5deec; --dune-spice: #9db8dc; }
+}

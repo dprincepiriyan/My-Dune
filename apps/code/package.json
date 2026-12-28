@@ -1,0 +1,9 @@
+{
+  "name": "my-dune", "displayName": "My-Dune", "version": "1.0.0", "publisher": "my-dune",
+  "description": "Sand, spice and moonlight.",
+  "engines": { "vscode": "^1.70.0" }, "categories": ["Themes"],
+  "contributes": { "themes": [
+    { "label": "My-Dune", "uiTheme": "vs-dark", "path": "./day.json" },
+    { "label": "My-Dune Night", "uiTheme": "vs-dark", "path": "./night.json" }
+  ] }
+}

@@ -1,0 +1,40 @@
+/* Zen itself. It writes its own colours into the window, so ours need !important. */
+@-moz-document url("chrome://browser/content/browser.xhtml") {
+  :root {
+    color-scheme: dark !important;
+    --zen-primary-color: var(--dune-spice) !important;
+    --toolbox-textcolor: var(--dune-sand) !important;
+    --zen-themed-toolbar-bg-transparent: var(--dune-ground) !important;
+    --zen-colors-primary: var(--dune-dusk) !important;
+    --zen-colors-secondary: var(--dune-dusk) !important;
+    --zen-colors-tertiary: var(--dune-ground) !important;
+    --zen-colors-border: var(--dune-edge) !important;
+    --arrowpanel-background: var(--dune-ground) !important;
+    --arrowpanel-color: var(--dune-sand) !important;
+    --arrowpanel-border-color: var(--dune-edge) !important;
+    --toolbar-field-background-color: var(--dune-dusk) !important;
+    --toolbar-field-focus-background-color: var(--dune-ground) !important;
+    --toolbar-field-focus-color: var(--dune-sand) !important;
+    --urlbarView-highlight-background: var(--dune-edge) !important;
+    --urlbarView-highlight-color: var(--dune-sand) !important;
+  }
+  #zen-browser-background, #zen-toolbar-background, .zen-toolbar-background {
+    --zen-main-browser-background: linear-gradient(170deg, var(--dune-dusk), var(--dune-ground) 70%) !important;
+    --zen-main-browser-background-old: var(--zen-main-browser-background) !important;
+    --zen-main-browser-background-toolbar: var(--zen-main-browser-background) !important;
+    --zen-main-browser-background-toolbar-old: var(--zen-main-browser-background) !important;
+  }
+  #urlbar[breakout-extend] .urlbar-background { background: var(--dune-ground) !important; border-color: var(--dune-edge) !important; }
+}
+/* The page of a new tab. */
+@-moz-document url("about:newtab"), url("about:home"), url("about:privatebrowsing") {
+  :root, body {
+    --newtab-background-color: var(--dune-ground) !important;
+    --newtab-background-color-secondary: var(--dune-dusk) !important;
+    --newtab-text-primary-color: var(--dune-sand) !important;
+    --newtab-text-secondary-color: var(--dune-dust) !important;
+    --newtab-primary-action-background: var(--dune-spice) !important;
+    background: linear-gradient(var(--dune-ground), var(--dune-dusk)) fixed !important;
+    color: var(--dune-sand) !important;
+  }
+}
