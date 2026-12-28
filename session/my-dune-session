@@ -10,4 +10,5 @@ systemctl --user mask --runtime hypridle.service
 # where a runtime mask has no effect. NIRI_CONFIG is unset above, so on another desktop it starts as before.
 skip="$XDG_RUNTIME_DIR/systemd/user/hype-auto-power-profile.service.d"
 mkdir -p "$skip" && printf '[Unit]\nConditionEnvironment=!NIRI_CONFIG\n' >"$skip/my-dune.conf" && systemctl --user daemon-reload
-niri-session
+# exit on the same line: sh reads this file as it goes, and an update meanwhile must not add a second start.
+niri-session; exit
