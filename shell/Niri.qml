@@ -18,6 +18,9 @@ Singleton {
             const id = event.WorkspaceActivated.id;
             const output = workspaces.find(w => w.id === id)?.output;
             workspaces = workspaces.map(w => w.output === output ? Object.assign({}, w, { is_active: w.id === id }) : w);
+        } else if (event.WorkspaceActiveWindowChanged) {
+            const change = event.WorkspaceActiveWindowChanged;
+            workspaces = workspaces.map(w => w.id === change.workspace_id ? Object.assign({}, w, { active_window_id: change.active_window_id }) : w);
         }
     }
 

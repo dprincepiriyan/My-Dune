@@ -4,6 +4,7 @@ import QtQuick
 ShaderEffect {
     id: root
     property int duration: 900
+    property int curve: Easing.Linear
     property real blown: 1
     property real night: Theme.nightness
     property real aspect: width / Math.max(height, 1)
@@ -11,5 +12,5 @@ ShaderEffect {
     anchors.fill: parent
     visible: blown < 1
     fragmentShader: "storm.frag.qsb"
-    NumberAnimation { id: pass; target: root; property: "blown"; from: 0; to: 1; duration: root.duration }
+    NumberAnimation { id: pass; target: root; property: "blown"; from: 0; to: 1; duration: root.duration; easing.type: root.curve }
 }

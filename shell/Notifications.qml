@@ -21,8 +21,14 @@ PanelWindow {
         id: server
         actionsSupported: true
         imageSupported: true
-        onNotification: notification => notification.tracked = true
+        onNotification: notification => {
+            notification.tracked = true;
+            if (root.shown(notification)) Sounds.play("thumper");
+        }
     }
+
+    // While quiet only critical ones and our own show; the rest wait in the history.
+    function shown(n) { return !Study.quiet || n.urgency === NotificationUrgency.Critical || n.hints.category === "my-dune"; }
 
     // lock/lock.sh keeps this file while the screen is locked.
     property bool locked: false
@@ -61,11 +67,7 @@ PanelWindow {
 
         Repeater {
             id: cards
-            // While quiet only critical ones and our own show; the rest wait in the history.
-            model: ScriptModel {
-                values: [...server.trackedNotifications.values].reverse()
-                    .filter(n => !Study.quiet || n.urgency === NotificationUrgency.Critical || n.hints.category === "my-dune").slice(0, 5)
-            }
+            model: ScriptModel { values: [...server.trackedNotifications.values].reverse().filter(root.shown).slice(0, 5) }
             Rectangle {
                 id: card
                 required property var modelData

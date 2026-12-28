@@ -18,7 +18,7 @@ A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github
 ## Try it
 
 ```sh
-sudo pacman -S --needed niri quickshell otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick hypridle cliphist wl-clipboard polkit-gnome networkmanager blueman bluez-utils hyprpicker power-profiles-daemon jq hyprlock brightnessctl wireplumber upower libnotify
+sudo pacman -S --needed niri quickshell otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick hypridle cliphist wl-clipboard polkit-gnome networkmanager blueman bluez-utils hyprpicker power-profiles-daemon jq hyprlock brightnessctl wireplumber upower libnotify pipewire-audio
 git clone https://github.com/dprincepiriyan/My-Dune.git ~/Projects/My-Dune
 dbus-run-session niri -c ~/Projects/My-Dune/niri/config.kdl
 ```
@@ -97,7 +97,7 @@ sh ~/Projects/My-Dune/icons/install.sh        # sh icons/install.sh undo goes ba
 
 Sand folders with their own symbols: a worm's maw on Downloads, a crysknife on `~/Projects`, a sietch door on Home. Needs `papirus-icon-theme` for all other icons. They show in every desktop of this user, not only My-Dune.
 
-The cursor becomes a crysknife that turns blue over links. Its size is in `niri/config.kdl`; to change the drawing, edit and run `icons/cursor.py` (needs `librsvg`), then install again.
+The cursor becomes a crysknife that turns blue over links, and a worm's mouth while something loads. Its size is in `niri/config.kdl`; to change a drawing, edit and run `icons/cursor.py` (needs `librsvg`), then install again.
 
 ## Screenshots
 
@@ -116,13 +116,25 @@ sh ~/Projects/My-Dune/gtk/install.sh          # sh gtk/install.sh undo goes back
 
 Files and other modern GNOME apps take the sand or moonlight colours, only while My-Dune runs. An app that is already open changes when you next start it. The colours are in `gtk/day.css` and `gtk/night.css`.
 
+```sh
+sh ~/Projects/My-Dune/apps/install.sh         # sh apps/install.sh undo goes back
+```
+
+The same for Zen, VS Code and Neovim. Zen follows day and night while My-Dune runs, from its next start. VS Code gets two themes, My-Dune and My-Dune Night (Ctrl+K Ctrl+T). Neovim gets the colorscheme `my-dune`, day or night by the hour it starts; LazyVim is set to use it.
+
+## Sounds
+
+A thumper for popups, wind when the screen locks and a tick for the volume. Off until you turn on "Desert sounds" in the panel behind the battery. `sounds/make.sh` makes them.
+
 ## Prompt
 
 Terminals opened by My-Dune load your own `~/.zshrc`, then `terminal/zsh/.zshrc`, which gives powerlevel10k slopes like dunes. Other terminals are unchanged.
 
 ## Day and night
 
-The desert is orange from 06:00 to 18:00 and moonlit from 18:00 to 06:00. The bar, menus, window borders and terminal turn from sand to silver-blue with it. The hours are in `shell/Theme.qml`.
+The desert is orange from 06:00 to 18:00 and moonlit from 18:00 to 06:00. The bar, menus, window borders and terminal turn from sand to silver-blue with it. The hours are in `shell/Theme.qml`. A sandstorm crosses the screen at the change, though never over a full-screen window.
+
+An empty workspace shows the time, the date and a line for the day. The lines are in `shell/Saying.qml`.
 
 ## Wormsign
 
@@ -158,5 +170,6 @@ niri validate -c niri/config.kdl
 QT_QPA_PLATFORM=offscreen /usr/lib/qt6/bin/qmltestrunner -input tests
 sh tests/lock.sh
 sh tests/study.sh
+sh tests/apps.sh
 sh tests/shaders.sh
 ```

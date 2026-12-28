@@ -36,6 +36,7 @@ PanelWindow {
         // Values also arrive when the sink first appears or changes; those are not key presses.
         if (settle.running || !audio) return;
         show("Volume", Math.round(audio.volume * 100), audio.muted);
+        Sounds.play("tick");
     }
 
     onAudioChanged: settle.restart()

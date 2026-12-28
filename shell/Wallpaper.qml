@@ -50,4 +50,11 @@ PanelWindow {
             }
         }
     }
+
+    Saying {
+        x: parent.width * 0.08; y: parent.height * 0.14
+        // Windows are a little see-through: no words behind words.
+        opacity: Niri.workspaces.some(w => w.output === screen.name && w.is_active && w.active_window_id !== null) ? 0 : 1
+        Behavior on opacity { enabled: Theme.animate; NumberAnimation { duration: 300 } }
+    }
 }

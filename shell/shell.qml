@@ -20,6 +20,10 @@ ShellRoot {
             onCalendarMenu: calendarPanel.open = true
         }
     }
+    Variants {
+        model: Quickshell.screens
+        Dusk {}
+    }
     Launcher {}
     Clipboard {}
     Emoji {}

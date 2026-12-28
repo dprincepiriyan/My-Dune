@@ -64,7 +64,11 @@ ShellRoot {
     WlSessionLock {
         id: lock
         locked: true
-        onSecureChanged: if (secure) Quickshell.execDetached(["touch", Quickshell.env("LOCKED")])
+        onSecureChanged: {
+            if (!secure) return;
+            Quickshell.execDetached(["touch", Quickshell.env("LOCKED")]);
+            Sounds.play("wind");
+        }
         onLockedChanged: if (!locked && !root.right) Qt.exit(1)
 
         WlSessionLockSurface {

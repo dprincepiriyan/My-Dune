@@ -107,5 +107,6 @@ Flyout {
             }
         }
     }
+    Flyout.Press { text: Sounds.on ? "Desert sounds: on" : "Desert sounds: off"; onPressed: Sounds.toggle() }
     Item { width: 1; height: 1 }
 }
