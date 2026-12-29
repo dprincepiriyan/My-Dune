@@ -39,6 +39,10 @@ Singleton {
                 windows[w.id] = geometry(w);
                 windowsChanged();
             }
+        } else if (event.WindowLayoutsChanged) {
+            // Entering or leaving full screen only sends this.
+            for (const [id, layout] of event.WindowLayoutsChanged.changes) if (windows[id]) windows[id].size = layout.window_size;
+            windowsChanged();
         } else if (event.WindowClosed) {
             delete windows[event.WindowClosed.id];
             windowsChanged();

@@ -143,7 +143,7 @@ An empty workspace shows the time, the date and a line for the day. The lines ar
 
 From 40% CPU a mound travels under the dunes. After 8 seconds at 90% or more the worm surfaces, and it sinks when the load drops. Charger only. The numbers are in `shell/Wallpaper.qml`.
 
-On wall power, the bar ripples follow the display refresh rate. The wallpaper pauses on each fully covered screen. Only the cached dune background is capped at 3.7 megapixels. Moving sand and lettering render at native resolution.
+The wallpaper pauses on each fully covered screen. Only the cached dune background is capped at 3.7 megapixels. Moving sand and lettering render at native resolution.
 
 ## Goals
 

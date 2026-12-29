@@ -44,12 +44,11 @@ Row {
                 c.lineTo(0, height);
                 c.fill();
             }
-            NumberAnimation on phase {
-                from: 0
-                to: 2 * Math.PI
-                duration: 2073
-                loops: Animation.Infinite
+            // 15 fps is enough for a ripple this small and keeps the GPU asleep.
+            Timer {
+                interval: 66; repeat: true
                 running: Theme.animate && root.visible && root.level < 0.97
+                onTriggered: water.phase = (water.phase + 0.2) % (2 * Math.PI)
             }
         }
     }

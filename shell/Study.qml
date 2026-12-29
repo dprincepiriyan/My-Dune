@@ -14,7 +14,8 @@ Singleton {
     readonly property int minutes: Math.ceil(left / 60000)
     // The worm's way to the thumper, 0 to 1. On battery it moves once a minute.
     readonly property real progress: 1 - (Theme.animate ? left : minutes * 60000) / length
-    property var history: []
+    // Always read from `saved`: that is filled in only after Component.onCompleted, so a copy made there is empty.
+    readonly property var history: JSON.parse(saved.history)
     readonly property alias held: saved.held
 
     // Survives a reload of the shell, not a restart. Messages are never written to disk.
@@ -26,7 +27,6 @@ Singleton {
         property int held: 0 // came in while quiet
         property string history: "[]" // text, because a list does not survive a reload
     }
-    Component.onCompleted: history = JSON.parse(saved.history)
     function savedText(value, limit) {
         if (value.length <= limit) return value;
         const finish = /[\uD800-\uDBFF]/.test(value[limit - 1]) ? limit - 1 : limit;
@@ -77,15 +77,13 @@ Singleton {
         const known = history.some(e => e.id === notification.id);
         if (quiet && !critical && !known) saved.held++;
         const at = Qt.formatDateTime(new Date(), "HH:mm");
-        const next = Logic.remember(history, {
+        saved.history = JSON.stringify(Logic.remember(history, {
             id: notification.id,
             at,
             app: savedText(notification.appName, 256),
             title: savedText(notification.summary, 1024),
             body: savedText(notification.body, 16384)
-        });
-        history = next;
-        saved.history = JSON.stringify(next);
+        }));
     }
 
     IpcHandler {

@@ -1,11 +1,12 @@
 #!/bin/sh
-# Run the shell's clipboard and goals readers on a private bus with synthetic data.
+# Run the shell's clipboard, goals and window readers on a private bus with synthetic data.
 set -eu
 root=$(dirname "$(readlink -f "$0")")/..
 t=$(mktemp -d)
 trap 'rm -rf "$t"' EXIT
 mkdir -p "$t/bin" "$t/.config/scripts" "$t/.local/share/lockin"
-cp "$root/shell/Goals.qml" "$t/"
+cp "$root/shell/Goals.qml" "$root/shell/Niri.qml" "$t/"
+unset NIRI_SOCKET # no real windows in here
 mkdir -p "$t/.cache"
 export XDG_CACHE_HOME="$t/.cache"
 cat >"$t/.config/scripts/lockin" <<'MOCK'
@@ -28,9 +29,7 @@ import QtQuick
 Item {
     property bool open: false
     property var items
-    property string query: ""
     property string prompt
-    signal endReached()
     signal chosen(var entry)
 }
 QML
@@ -42,17 +41,24 @@ ShellRoot {
     id: root
     property bool checked: false
     Clipboard { id: clip; open: true }
-    Component.onCompleted: console.log(Goals.script)
+    // A window goes full screen and back; the wallpaper pauses only in between.
+    function covers(size) {
+        Niri.handle({ WindowLayoutsChanged: { changes: [[7, { window_size: size }]] } });
+        return Niri.covered({ name: "A", width: 1920, height: 1080 });
+    }
+    Component.onCompleted: {
+        console.log(Goals.script);
+        Niri.handle({ WorkspacesChanged: { workspaces: [{ id: 1, idx: 1, output: "A", is_active: true, active_window_id: 7 }] } });
+        Niri.handle({ WindowsChanged: { windows: [{ id: 7, layout: { window_size: [900, 1000] } }] } });
+        if (covers([900, 1000]) || !covers([1920, 1080]) || covers([900, 1000])) Qt.exit(4);
+    }
     Timer {
         interval: 50
         repeat: true
         running: true
         property int stage: 0
         onTriggered: {
-            if (stage === 0 && clip.items.length === 250) {
-                stage++;
-                clip.query = "750";
-            } else if (stage === 1 && clip.items.length === 750) {
+            if (stage === 0 && clip.items.length === 750) {
                 stage++;
                 clip.open = false;
                 if (clip.items.length) return Qt.exit(1);
@@ -75,4 +81,4 @@ if ! timeout 12 dbus-run-session qs -p "$t" >"$t/log" 2>&1 || [ "$(wc -l <"$t/ru
     cat "$t/log"
     exit 1
 fi
-echo "ok   clipboard releases previews, and goals run once even when the script rewrites its file"
+echo "ok   clipboard releases previews, and goals run once even when the script rewrites its file, full screen is noticed"

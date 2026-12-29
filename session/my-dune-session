@@ -30,4 +30,5 @@ esac
 mkdir -p "$skip"
 printf '[Unit]\nConditionEnvironment=!MY_DUNE_ROOT\n' >"$skip/my-dune.conf"
 systemctl --user daemon-reload
-niri-session
+# exit on the same line: sh reads this file as it goes, and an update meanwhile must not add a second start.
+niri-session; exit
