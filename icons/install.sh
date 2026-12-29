@@ -77,7 +77,10 @@ gsettings set org.gnome.desktop.interface icon-theme My-Dune
 # The cursors. The few shapes that are missing here, such as the grabbing hand, come from Adwaita.
 mkdir -p "$theme/cursors"
 cp "$(dirname "$0")"/cursors/* "$theme/cursors/"
-also() { shape=$1; shift; for name in "$@"; do ln -sf "$shape" "$theme/cursors/$name"; done; }
+also() {
+    shape=$1; shift
+    for name in "$@"; do ln -sf "$shape" "$theme/cursors/$name"; done
+}
 also default left_ptr arrow top_left_arrow
 also pointer hand1 hand2
 also wait watch

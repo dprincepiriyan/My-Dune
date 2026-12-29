@@ -26,11 +26,11 @@ Singleton {
     // hwmon numbers change between boots, so look the CPU sensor up by name.
     Process {
         running: true
-        command: ["sh", "-c", "for h in /sys/class/hwmon/hwmon*; do case $(cat $h/name) in coretemp|k10temp|zenpower) echo $h/temp1_input; break;; esac; done"]
+        command: ["sh", "-c", "for h in /sys/class/hwmon/hwmon*; do case $(cat \"$h/name\") in coretemp|k10temp|zenpower) echo \"$h/temp1_input\"; break;; esac; done"]
         stdout: SplitParser { onRead: line => sensor.path = line }
     }
     Timer {
         interval: 3000; repeat: true; running: true
-        onTriggered: { stat.reload(); meminfo.reload(); if (root.temp) sensor.reload(); }
+        onTriggered: { stat.reload(); meminfo.reload(); if (sensor.path) sensor.reload(); }
     }
 }

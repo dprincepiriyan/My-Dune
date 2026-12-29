@@ -8,7 +8,10 @@ tmp=$(mktemp -d) && trap 'rm -rf "$tmp"' EXIT
 # first FILE LINE: puts a line at the top of a file, or takes it out again on undo.
 first() {
     touch "$1"
-    { [ "$undo" ] || echo "$2"; grep -vxF "$2" "$1" || true; } >"$tmp/file"
+    {
+        [ "$undo" ] || echo "$2"
+        grep -vxF "$2" "$1" || true
+    } >"$tmp/file"
     cat "$tmp/file" >"$1"
     [ -s "$1" ] || rm "$1"
 }
@@ -42,8 +45,10 @@ if command -v code >/dev/null; then
         (cd "$tmp" && bsdtar --format zip -cf my-dune.vsix extension extension.vsixmanifest '[Content_Types].xml')
         code --install-extension "$tmp/my-dune.vsix" --force
         # Settings of your own are left alone.
-        if [ "$(cat "$settings" 2>/dev/null)" = "$ours" ]; then :
-        elif [ -e "$settings" ]; then echo "VS Code: choose My-Dune with Ctrl+K Ctrl+T"
+        if [ "$(cat "$settings" 2>/dev/null)" = "$ours" ]; then
+            :
+        elif [ -e "$settings" ]; then
+            echo "VS Code: choose My-Dune with Ctrl+K Ctrl+T"
         else mkdir -p "$(dirname "$settings")" && echo "$ours" >"$settings"; fi
     fi
 fi
@@ -56,7 +61,8 @@ if command -v nvim >/dev/null; then
         rm -f "$scheme" "$lazy"
     else
         mkdir -p "$config/nvim/colors" && ln -sf "$here/nvim/my-dune.lua" "$scheme"
-        if [ -e "$config/nvim/lazyvim.json" ]; then echo 'return { { "LazyVim/LazyVim", opts = { colorscheme = "my-dune" } } }' >"$lazy"
+        if [ -e "$config/nvim/lazyvim.json" ]; then
+            echo 'return { { "LazyVim/LazyVim", opts = { colorscheme = "my-dune" } } }' >"$lazy"
         else echo "Neovim: put  vim.cmd.colorscheme('my-dune')  in your init.lua"; fi
     fi
 fi

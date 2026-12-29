@@ -11,6 +11,10 @@ Item {
         anchors { right: parent.right; rightMargin: 7; bottom: parent.bottom }
         // The weight drops once a second.
         anchors.bottomMargin: Theme.animate && Math.round(Study.left / 1000) % 2 ? 3 : 7
+        Behavior on anchors.bottomMargin {
+            enabled: Theme.animate && root.visible
+            NumberAnimation { duration: 170; easing.type: Easing.OutQuad }
+        }
         width: 6; height: 4
         color: Theme.spice
     }
@@ -21,6 +25,10 @@ Item {
         width: 96
         height: parent.height
         x: (root.width - width - 12) * Study.progress
+        Behavior on x {
+            enabled: Theme.animate && root.visible
+            SmoothedAnimation { velocity: -1; duration: 1000; reversingMode: SmoothedAnimation.Immediate }
+        }
         onPhaseChanged: requestPaint()
         onSkinChanged: requestPaint()
         onPaint: {
@@ -38,10 +46,12 @@ Item {
             c.lineTo(width, height);
             c.fill();
         }
-        Timer {
-            interval: 66; repeat: true
+        NumberAnimation on phase {
+            from: 0
+            to: 2 * Math.PI
+            duration: 1659
+            loops: Animation.Infinite
             running: Theme.animate && root.visible
-            onTriggered: worm.phase = (worm.phase + 0.25) % (2 * Math.PI)
         }
     }
 }

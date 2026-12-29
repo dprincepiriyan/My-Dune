@@ -1,5 +1,7 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
+import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.Pam
 
@@ -59,20 +61,21 @@ ShellRoot {
     // Timers, not animations, decide when to go: animations stand still while the monitor is off.
     Timer { id: leaving; interval: 700; onTriggered: root.leave() }
     Timer { id: gone; interval: 500; onTriggered: Qt.exit(10) }
-    Timer { interval: 5000; running: !lock.secure && !root.right; onTriggered: Qt.exit(1) }
+    Timer { interval: 2500; running: !lock.secure && !root.right; onTriggered: Qt.exit(1) }
+
+    Process { id: ready; command: ["touch", Quickshell.env("LOCKED")] }
 
     WlSessionLock {
         id: lock
         locked: true
         onSecureChanged: {
             if (!secure) return;
-            Quickshell.execDetached(["touch", Quickshell.env("LOCKED")]);
+            ready.running = true;
             Sounds.play("wind");
         }
         onLockedChanged: if (!locked && !root.right) Qt.exit(1)
 
         WlSessionLockSurface {
-            id: surface
             color: Theme.ground
 
             Loader {
@@ -91,7 +94,6 @@ ShellRoot {
             Storm { z: 1; duration: 1600; Component.onCompleted: blow() }
 
             TextInput {
-                id: input
                 focus: true
                 opacity: 0
                 echoMode: TextInput.Password

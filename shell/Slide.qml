@@ -20,7 +20,6 @@ Item {
     Flyout.Label { text: root.label; color: root.activeFocus ? Theme.sand : Theme.dust }
     Flyout.Press { anchors.right: parent.right; text: root.note; onPressed: root.pressedNote() }
     Rectangle {
-        id: track
         anchors { bottom: parent.bottom; bottomMargin: 5 }
         width: parent.width; height: 3
         color: Theme.dusk

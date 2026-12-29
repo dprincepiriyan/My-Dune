@@ -12,9 +12,17 @@ echo '{}' >"$t/c/nvim/lazyvim.json"
 list() { (cd "$t/c" && find . -type f -exec md5sum {} + | sort); }
 before=$(list)
 PATH="$t/bin:$PATH"
-sh "$root/apps/install.sh" >/dev/null && sh "$root/apps/install.sh" >/dev/null || { echo "FAIL install"; exit 1; }
-[ "$(grep -c my-dune/live.css "$t/c/zen/a.Default (release)/chrome/userChrome.css")" = 1 ] || { echo "FAIL Zen's line"; exit 1; }
-[ -r "$t/c/zen/a.Default (release)/chrome/my-dune/look.css" ] && [ -r "$t/c/nvim/colors/my-dune.lua" ] || { echo "FAIL links"; exit 1; }
+if ! sh "$root/apps/install.sh" >/dev/null || ! sh "$root/apps/install.sh" >/dev/null; then
+    echo "FAIL install"; exit 1
+fi
+[ "$(grep -c my-dune/live.css "$t/c/zen/a.Default (release)/chrome/userChrome.css")" = 1 ] || {
+    echo "FAIL Zen's line"; exit 1
+}
+if [ ! -r "$t/c/zen/a.Default (release)/chrome/my-dune/look.css" ] || [ ! -r "$t/c/nvim/colors/my-dune.lua" ]; then
+    echo "FAIL links"; exit 1
+fi
 sh "$root/apps/install.sh" undo >/dev/null
-[ "$(list)" = "$before" ] && [ ! -L "$t/c/nvim/colors/my-dune.lua" ] || { echo "FAIL undo"; exit 1; }
+if [ "$(list)" != "$before" ] || [ -L "$t/c/nvim/colors/my-dune.lua" ]; then
+    echo "FAIL undo"; exit 1
+fi
 echo "ok   the app colours go in once and come out again"

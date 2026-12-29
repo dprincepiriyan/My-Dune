@@ -26,7 +26,6 @@ Singleton {
     readonly property color danger: "#e0563a"
     readonly property string font: "Montserrat"
 
-    // Every animation in the shell checks this: plugged in moves, battery is still.
     readonly property bool animate: !UPower.onBattery
     readonly property real water: UPower.displayDevice.percentage
     readonly property bool lowWater: UPower.onBattery && UPower.displayDevice.isLaptopBattery && water <= 0.2

@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Shapes
 import Quickshell
@@ -11,14 +12,34 @@ PanelWindow {
     id: root
     property bool open: true // choosing or drawing
     readonly property bool whole: Quickshell.env("AREA") === "screen" // take everything at once
-    readonly property alias frozen: view.hasContent
+    readonly property string snapshot: Quickshell.env("MY_DUNE_SNAPSHOT") ?? ""
+    readonly property bool frozen: snapshot ? still.status === Image.Ready : !!view.item?.hasContent
+    onFrozenChanged: if (frozen && whole) Qt.callLater(root.take, true)
     property bool drawing: false
     property bool dragging: false
     property rect area: Qt.rect(0, 0, 0, 0)
     readonly property bool chosen: area.width > 0 && !dragging
-    property var strokes: [] // { color, points }
+    property var strokes: []
+    // One mutable buffer for the live line. Publish it at most once per frame.
+    property var activeStroke: null
+    function undo() {
+        activeStroke = null;
+        strokes = strokes.slice(0, -1);
+    }
+    function flushStroke() {
+        if (!activeStroke || !activeStroke.dirty) return;
+        const shape = lines.itemAt(strokes.length - 1);
+        if (shape) {
+            shape.polyline = activeStroke.points;
+            activeStroke.dirty = false;
+        }
+    }
+    FrameAnimation {
+        running: root.activeStroke !== null
+        onTriggered: root.flushStroke()
+    }
     property color ink: Theme.danger
-    readonly property real dpr: view.sourceSize.width > 0 && width > 0 ? view.sourceSize.width / width : 1
+    readonly property real dpr: frozen && width > 0 ? (snapshot ? still.sourceSize.width : view.item.sourceSize.width) / width : 1
 
     screen: Quickshell.screens.find(s => s.name === Quickshell.env("OUTPUT")) ?? Quickshell.screens[0]
     anchors { top: true; bottom: true; left: true; right: true }
@@ -32,6 +53,8 @@ PanelWindow {
     // Always copies; also writes a file when saving.
     function take(saving) {
         if (!frozen || !open || write.running) return;
+        flushStroke();
+        activeStroke = null;
         // `cut` still has to be drawn when nothing was dragged; the scene is there already.
         const from = chosen ? cut : scene;
         if (!chosen) area = Qt.rect(0, 0, width, height);
@@ -40,7 +63,7 @@ PanelWindow {
         const ok = from.grabToImage(result => {
             if (!result.saveToFile(file)) return Qt.exit(1);
             write.saving = saving;
-            write.command = ["sh", "-c", 'trap \'rm -f "$1"\' EXIT; [ -z "$2" ] || { mkdir -p "$(dirname "$2")" && cp "$1" "$2"; } && wl-copy -t image/png <"$1"', "sh", file,
+            write.command = ["sh", "-c", 'trap \'rm -f "$1"\' EXIT; [ -z "$2" ] || { mkdir -p "$(dirname "$2")" && cp "$1" "$2"; } && timeout -k 1 10 wl-copy -t image/png <"$1"', "sh", file,
                 saving ? Quickshell.env("HOME") + "/Pictures/Screenshots/" + Qt.formatDateTime(new Date(), "yyyy-MM-dd_HH-mm-ss") + ".png" : ""];
             write.running = true;
             if (Theme.animate) fly.start();
@@ -48,6 +71,7 @@ PanelWindow {
         if (!ok) Qt.exit(1);
     }
     function leave() { if (!write.running && !fly.running) Qt.exit(0); }
+    Timer { interval: 15000; running: !root.open; onTriggered: Qt.exit(1) }
     Process {
         id: write
         property bool saving
@@ -68,7 +92,7 @@ PanelWindow {
         Keys.onPressed: event => {
             if (event.isAutoRepeat) return;
             if (event.key === Qt.Key_Escape) Qt.exit(0);
-            else if (event.key === Qt.Key_Z && event.modifiers & Qt.ControlModifier) root.strokes = root.strokes.slice(0, -1);
+            else if (event.key === Qt.Key_Z && event.modifiers & Qt.ControlModifier) root.undo();
             else if (event.key === Qt.Key_C) root.take(false);
             else if (event.key === Qt.Key_S || event.key === Qt.Key_Return || event.key === Qt.Key_Enter) root.take(true);
             else if (event.key === Qt.Key_D && root.chosen) root.drawing = !root.drawing;
@@ -80,16 +104,29 @@ PanelWindow {
             anchors.fill: parent
             opacity: fly.running ? 0 : 1
             visible: root.frozen
-            ScreencopyView {
+            Loader {
                 id: view
                 anchors.fill: parent
-                captureSource: root.screen
-                onHasContentChanged: if (hasContent && root.whole) root.take(true)
+                active: !root.snapshot
+                sourceComponent: ScreencopyView {
+                    captureSource: root.screen
+                }
+            }
+            Image {
+                id: still
+                anchors.fill: parent
+                visible: !!root.snapshot
+                asynchronous: true
+                cache: false
+                source: root.snapshot ? "file://" + root.snapshot.split("/").map(encodeURIComponent).join("/") : ""
+                onStatusChanged: if (status === Image.Error) Qt.exit(1)
             }
             Repeater {
+                id: lines
                 model: root.strokes.length
                 Shape {
                     id: stroke
+                    property alias polyline: segment.path
                     required property int index
                     preferredRendererType: Shape.CurveRenderer
                     ShapePath {
@@ -98,7 +135,7 @@ PanelWindow {
                         fillColor: "transparent"
                         capStyle: ShapePath.RoundCap
                         joinStyle: ShapePath.RoundJoin
-                        PathPolyline { path: root.strokes[stroke.index]?.points ?? [] }
+                        PathPolyline { id: segment; path: root.strokes[stroke.index]?.points ?? [] }
                     }
                 }
             }
@@ -143,19 +180,35 @@ PanelWindow {
             function clamped(event) { return Qt.point(Math.max(0, Math.min(width, Math.round(event.x))), Math.max(0, Math.min(height, Math.round(event.y)))); }
             onPressed: event => {
                 begin = clamped(event);
-                if (root.drawing) root.strokes = [...root.strokes, { color: root.ink, points: [begin, begin] }];
-                else { root.area = Qt.rect(0, 0, 0, 0); root.strokes = []; root.dragging = true; }
+                if (root.drawing) {
+                    root.activeStroke = { color: root.ink, points: [begin, begin], dirty: false };
+                    root.strokes = [...root.strokes, root.activeStroke];
+                } else { root.area = Qt.rect(0, 0, 0, 0); root.strokes = []; root.dragging = true; }
             }
             onPositionChanged: event => {
+                if (!pressed) return;
                 const p = clamped(event);
                 if (root.drawing) {
-                    const last = root.strokes[root.strokes.length - 1];
-                    if (last) root.strokes = [...root.strokes.slice(0, -1), { color: last.color, points: [...last.points, p] }];
+                    const stroke = root.activeStroke;
+                    if (!stroke) return;
+                    const points = stroke.points;
+                    const end = points[points.length - 1];
+                    if (end.x === p.x && end.y === p.y) return;
+                    const prev = points[points.length - 2];
+                    const dx = end.x - prev.x, dy = end.y - prev.y;
+                    if ((p.x - end.x) * dy === (p.y - end.y) * dx && dx * (p.x - end.x) + dy * (p.y - end.y) >= 0)
+                        points[points.length - 1] = p;
+                    else
+                        points.push(p);
+                    stroke.dirty = true;
                 } else {
                     root.area = Qt.rect(Math.min(p.x, begin.x), Math.min(p.y, begin.y), Math.abs(p.x - begin.x), Math.abs(p.y - begin.y));
                 }
             }
+            onCanceled: { root.flushStroke(); root.activeStroke = null; root.dragging = false; }
             onReleased: {
+                root.flushStroke();
+                root.activeStroke = null;
                 root.dragging = false;
                 if (!root.drawing && (root.area.width < 5 || root.area.height < 5)) root.area = Qt.rect(0, 0, 0, 0);
             }
@@ -195,7 +248,7 @@ PanelWindow {
                         MouseArea { anchors { fill: parent; margins: -5 } onClicked: root.ink = parent.modelData }
                     }
                 }
-                Flyout.Press { visible: root.strokes.length > 0; text: "Undo"; onPressed: root.strokes = root.strokes.slice(0, -1) }
+                Flyout.Press { visible: root.strokes.length > 0; text: "Undo"; onPressed: root.undo() }
                 Flyout.Press { visible: root.chosen; text: "Cancel"; onPressed: Qt.exit(0) }
             }
         }

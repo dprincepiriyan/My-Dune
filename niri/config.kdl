@@ -153,10 +153,10 @@ animations {
 // Must stay below the blocks it overrides.
 include optional=true "live.kdl"
 
-spawn-sh-at-startup "qs -p ~/Projects/My-Dune/shell"
-spawn-sh-at-startup "~/Projects/My-Dune/session/autolock"
-// Dictation. Only in a real session: a test window has its own bus and would start a second copy.
-spawn-sh-at-startup "[ \"$DBUS_SESSION_BUS_ADDRESS\" != \"unix:path=$XDG_RUNTIME_DIR/bus\" ] || exec ~/.local/bin/hype-flow --background"
+spawn-sh-at-startup "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\""
+spawn-sh-at-startup "\"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/session/autolock\""
+// Start dictation once on the login session bus.
+spawn-sh-at-startup "[ \"$DBUS_SESSION_BUS_ADDRESS\" != \"unix:path=$XDG_RUNTIME_DIR/bus\" ] || [ ! -x ~/.local/bin/hype-flow ] || busctl --user --auto-start=no status dev.hype.Flow >/dev/null 2>&1 || exec ~/.local/bin/hype-flow --background"
 // asks for your password when an app needs admin rights
 spawn-at-startup "/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1"
 spawn-at-startup "wl-paste" "--type" "text" "--watch" "cliphist" "store"
@@ -164,20 +164,20 @@ spawn-at-startup "wl-paste" "--type" "image" "--watch" "cliphist" "store"
 
 binds {
     // Apps
-    Mod+T repeat=false hotkey-overlay-title="Terminal" { spawn-sh "kitty -c ~/Projects/My-Dune/terminal/kitty.conf ~/Projects/My-Dune/terminal/greet.sh"; }
-    Mod+Return repeat=false hotkey-overlay-title=null { spawn-sh "kitty -c ~/Projects/My-Dune/terminal/kitty.conf ~/Projects/My-Dune/terminal/greet.sh"; }
-    Mod+A repeat=false hotkey-overlay-title="Launcher" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call launcher toggle"; }
-    Mod+D repeat=false hotkey-overlay-title=null { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call launcher toggle"; }
-    Mod+V repeat=false hotkey-overlay-title="Clipboard history" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call clipboard toggle"; }
-    Mod+Period repeat=false hotkey-overlay-title="Emoji" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call emoji toggle"; }
-    Mod+N repeat=false hotkey-overlay-title="Study mode" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call study toggle"; }
-    Mod+Ctrl+N repeat=false hotkey-overlay-title="Do not disturb" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call study mute"; }
-    Mod+Shift+N repeat=false hotkey-overlay-title="Past notifications" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call history toggle"; }
+    Mod+T repeat=false hotkey-overlay-title="Terminal" { spawn-sh "kitty -c \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/terminal/kitty.conf\" \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/terminal/greet.sh\""; }
+    Mod+Return repeat=false hotkey-overlay-title=null { spawn-sh "kitty -c \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/terminal/kitty.conf\" \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/terminal/greet.sh\""; }
+    Mod+A repeat=false hotkey-overlay-title="Launcher" { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call launcher toggle"; }
+    Mod+D repeat=false hotkey-overlay-title=null { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call launcher toggle"; }
+    Mod+V repeat=false hotkey-overlay-title="Clipboard history" { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call clipboard toggle"; }
+    Mod+Period repeat=false hotkey-overlay-title="Emoji" { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call emoji toggle"; }
+    Mod+N repeat=false hotkey-overlay-title="Study mode" { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call study toggle"; }
+    Mod+Ctrl+N repeat=false hotkey-overlay-title="Do not disturb" { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call study mute"; }
+    Mod+Shift+N repeat=false hotkey-overlay-title="Past notifications" { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call history toggle"; }
     Mod+E repeat=false hotkey-overlay-title="Files" { spawn "nautilus" "-w"; }
     Mod+U repeat=false hotkey-overlay-title=null { spawn "nautilus" "-w"; }
     Mod+B repeat=false hotkey-overlay-title="Browser" { spawn "brave"; }
-    Mod+C repeat=false hotkey-overlay-title="Neovim" { spawn-sh "kitty -c ~/Projects/My-Dune/terminal/kitty.conf nvim"; }
-    Ctrl+Shift+Escape repeat=false hotkey-overlay-title="htop" { spawn-sh "kitty -c ~/Projects/My-Dune/terminal/kitty.conf htop"; }
+    Mod+C repeat=false hotkey-overlay-title="Neovim" { spawn-sh "kitty -c \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/terminal/kitty.conf\" nvim"; }
+    Ctrl+Shift+Escape repeat=false hotkey-overlay-title="htop" { spawn-sh "kitty -c \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/terminal/kitty.conf\" htop"; }
     Mod+Shift+P repeat=false hotkey-overlay-title="Pick a colour" { spawn "hyprpicker" "-a"; }
     // The Copilot key, under every name keyboards give it.
     Mod+Shift+F23 repeat=false hotkey-overlay-title="VS Code" { spawn "code"; }
@@ -188,27 +188,27 @@ binds {
     XF86Assistant repeat=false { spawn "code"; }
 
     // Goals and dictation
-    Mod+Y repeat=false hotkey-overlay-title="Lock-in goals" { spawn "~/.config/scripts/lockin" "menu"; }
-    Mod+Shift+Y repeat=false hotkey-overlay-title="Quick-add goal" { spawn "~/.config/scripts/lockin" "quick"; }
-    Alt+Space repeat=false hotkey-overlay-title="Dictate" { spawn-sh "gapplication action dev.hype.Flow toggle 2>/dev/null || exec ~/.local/bin/hype-flow --toggle"; }
-    Mod+Ctrl+Escape repeat=false hotkey-overlay-title="Cancel dictation" { spawn-sh "gapplication action dev.hype.Flow cancel 2>/dev/null || exec ~/.local/bin/hype-flow --cancel"; }
+    Mod+Y repeat=false hotkey-overlay-title="Lock-in goals" { spawn-sh "[ -x ~/.config/scripts/lockin ] && exec ~/.config/scripts/lockin menu"; }
+    Mod+Shift+Y repeat=false hotkey-overlay-title="Quick-add goal" { spawn-sh "[ -x ~/.config/scripts/lockin ] && exec ~/.config/scripts/lockin quick"; }
+    Alt+Space repeat=false hotkey-overlay-title="Dictate" { spawn-sh "gapplication action dev.hype.Flow toggle 2>/dev/null || { [ -x ~/.local/bin/hype-flow ] && exec ~/.local/bin/hype-flow --toggle; }"; }
+    Mod+Ctrl+Escape repeat=false hotkey-overlay-title="Cancel dictation" { spawn-sh "gapplication action dev.hype.Flow cancel 2>/dev/null || { [ -x ~/.local/bin/hype-flow ] && exec ~/.local/bin/hype-flow --cancel; }"; }
 
     // Session
     // Screen off after 30 seconds, but only if this is still the same lock.
-    Mod+L repeat=false hotkey-overlay-title="Lock" { spawn-sh "~/Projects/My-Dune/lock/lock.sh & sleep 30; at=$(stat -c %Y $XDG_RUNTIME_DIR/my-dune-locked) && [ $(($(date +%s) - at)) -ge 28 ] && niri msg action power-off-monitors"; }
-    Mod+Shift+Delete repeat=false hotkey-overlay-title="Power menu" { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call power toggle"; }
-    Mod+Shift+E repeat=false hotkey-overlay-title=null { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call power toggle"; }
+    Mod+L repeat=false hotkey-overlay-title="Lock" { spawn-sh "\"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/lock/lock.sh\" & sleep 30; at=$(stat -c %Y \"$XDG_RUNTIME_DIR/my-dune-locked\" 2>/dev/null) && [ $(($(date +%s) - at)) -ge 28 ] && niri msg action power-off-monitors"; }
+    Mod+Shift+Delete repeat=false hotkey-overlay-title="Power menu" { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call power toggle"; }
+    Mod+Shift+E repeat=false hotkey-overlay-title=null { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call power toggle"; }
     // These two work even if the shell has crashed.
     Mod+Delete { quit; }
     Ctrl+Alt+Delete { quit; }
-    XF86PowerOff repeat=false allow-when-locked=true { spawn "systemctl" "suspend"; }
-    XF86Sleep repeat=false allow-when-locked=true { spawn "systemctl" "suspend"; }
-    XF86Suspend repeat=false allow-when-locked=true { spawn "systemctl" "suspend"; }
-    Mod+M repeat=false hotkey-overlay-title="Cycle power profile" { spawn-sh "~/Projects/My-Dune/session/power-profile"; }
-    Mod+Shift+D repeat=false hotkey-overlay-title="Toggle refresh rate" { spawn-sh "~/Projects/My-Dune/session/refresh-rate"; }
-    Mod+Alt+Up repeat=false hotkey-overlay-title="Restart the bar" { spawn-sh "qs -p ~/Projects/My-Dune/shell kill; exec qs -p ~/Projects/My-Dune/shell"; }
-    Mod+Alt+R repeat=false hotkey-overlay-title=null { spawn-sh "qs -p ~/Projects/My-Dune/shell kill; exec qs -p ~/Projects/My-Dune/shell"; }
-    Mod+Alt+Down repeat=false hotkey-overlay-title="Stop the bar" { spawn-sh "qs -p ~/Projects/My-Dune/shell kill"; }
+    XF86PowerOff repeat=false allow-when-locked=true { spawn-sh "\"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/lock/lock.sh\" --suspend"; }
+    XF86Sleep repeat=false allow-when-locked=true { spawn-sh "\"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/lock/lock.sh\" --suspend"; }
+    XF86Suspend repeat=false allow-when-locked=true { spawn-sh "\"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/lock/lock.sh\" --suspend"; }
+    Mod+M repeat=false hotkey-overlay-title="Cycle power profile" { spawn-sh "\"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/session/power-profile\""; }
+    Mod+Shift+D repeat=false hotkey-overlay-title="Toggle refresh rate" { spawn-sh "\"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/session/refresh-rate\""; }
+    Mod+Alt+Up repeat=false hotkey-overlay-title="Restart the bar" { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" kill; exec qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\""; }
+    Mod+Alt+R repeat=false hotkey-overlay-title=null { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" kill; exec qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\""; }
+    Mod+Alt+Down repeat=false hotkey-overlay-title="Stop the bar" { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" kill"; }
     Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
     Mod+Shift+Slash { show-hotkey-overlay; }
 
@@ -291,14 +291,14 @@ binds {
     F10 allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
     XF86AudioMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SINK@" "toggle"; }
     XF86AudioMicMute allow-when-locked=true repeat=false { spawn "wpctl" "set-mute" "@DEFAULT_AUDIO_SOURCE@" "toggle"; }
-    XF86AudioPlay allow-when-locked=true repeat=false { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call media toggle"; }
-    XF86AudioPause allow-when-locked=true repeat=false { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call media toggle"; }
-    XF86AudioNext allow-when-locked=true { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call media next"; }
-    XF86AudioPrev allow-when-locked=true { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call media previous"; }
-    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call osd brightness $(brightnessctl -m -c backlight set 5%+ | cut -d, -f4 | tr -d %)"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "qs -p ~/Projects/My-Dune/shell ipc call osd brightness $(brightnessctl -m -c backlight --min-value=8 set 5%- | cut -d, -f4 | tr -d %)"; }
+    XF86AudioPlay allow-when-locked=true repeat=false { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call media toggle"; }
+    XF86AudioPause allow-when-locked=true repeat=false { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call media toggle"; }
+    XF86AudioNext allow-when-locked=true { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call media next"; }
+    XF86AudioPrev allow-when-locked=true { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call media previous"; }
+    XF86MonBrightnessUp allow-when-locked=true { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call osd brightness $(brightnessctl -m -c backlight set 5%+ | cut -d, -f4 | tr -d %)"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call osd brightness $(brightnessctl -m -c backlight --min-value=8 set 5%- | cut -d, -f4 | tr -d %)"; }
 
-    Print repeat=false hotkey-overlay-title="Screenshot" { spawn-sh "~/Projects/My-Dune/session/shot"; }
-    Ctrl+Print repeat=false { spawn-sh "~/Projects/My-Dune/session/shot screen"; }
+    Print repeat=false hotkey-overlay-title="Screenshot" { spawn-sh "\"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/session/shot\""; }
+    Ctrl+Print repeat=false { spawn-sh "\"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/session/shot\" screen"; }
     Alt+Print { screenshot-window; }
 }

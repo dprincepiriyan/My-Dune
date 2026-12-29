@@ -9,25 +9,56 @@ Singleton {
     property string day: ""
     property string status: ""
     readonly property string script: Quickshell.env("HOME") + "/.config/scripts/lockin"
-    property string seen: ""
+    property bool installed: false
+
+    Process {
+        command: ["test", "-x", root.script]
+        running: true
+        onExited: code => root.installed = code === 0
+    }
 
     Process {
         id: bar
-        command: [root.script, "bar"]
+        command: ["timeout", "-k", "1", "15", root.script, "bar"]
         stdout: StdioCollector {
             // "Day 28 ▰▱▱ 337d left · 2/5 · Lv 3"
-            onStreamFinished: if (text) [root.day, root.status] = JSON.parse(text).text.split(/ [▰▱]+ /)
+            onStreamFinished: {
+                if (!text) return;
+                try {
+                    const [day, status] = JSON.parse(text).text.split(/ [▰▱]+ /);
+                    root.day = day;
+                    root.status = status ?? "";
+                } catch (error) {
+                    console.warn("Invalid lockin bar response", error);
+                }
+            }
         }
-        onExited: file.reload()
+        onExited: {
+            refresh.stop();
+            settle.restart();
+        }
+    }
+    // Ignore writes made by the script itself, including delayed file system events.
+    Timer { id: settle; interval: 350 }
+    Timer {
+        id: refresh
+        interval: 150
+        onTriggered: if (!bar.running) bar.running = true
     }
     FileView {
-        id: file
-        path: Quickshell.env("HOME") + "/.local/share/lockin/goals.json"
+        path: root.installed ? Quickshell.env("HOME") + "/.local/share/lockin/goals.json" : ""
         printErrors: false
-        watchChanges: true
-        onFileChanged: reload()
-        // The script saves this file on every run, so only new content may start it again.
-        onLoaded: if (!bar.running && text() !== root.seen) { root.seen = text(); bar.running = true; }
+        watchChanges: root.installed
+        onFileChanged: {
+            reload();
+            if (!bar.running && !settle.running) refresh.restart();
+        }
     }
-    Timer { interval: 600000; repeat: true; running: true; triggeredOnStart: true; onTriggered: bar.running = true }
+    Timer {
+        interval: 600000
+        repeat: true
+        running: root.installed
+        triggeredOnStart: true
+        onTriggered: if (!bar.running) bar.running = true
+    }
 }

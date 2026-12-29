@@ -1,11 +1,23 @@
 :root {
-  --window-bg-color: #1c1610; --window-fg-color: #e6d5b8;
-  --view-bg-color: #14100c; --view-fg-color: #e6d5b8;
-  --headerbar-bg-color: #2a2018; --headerbar-fg-color: #e6d5b8; --headerbar-backdrop-color: #1c1610;
-  --sidebar-bg-color: #231b13; --sidebar-fg-color: #e6d5b8; --sidebar-backdrop-color: #1c1610;
-  --secondary-sidebar-bg-color: #1c1610; --secondary-sidebar-fg-color: #e6d5b8;
-  --card-bg-color: #2f241a; --card-fg-color: #e6d5b8;
-  --popover-bg-color: #2f241a; --popover-fg-color: #e6d5b8;
-  --dialog-bg-color: #2f241a; --dialog-fg-color: #e6d5b8;
-  --accent-bg-color: #d9772f; --accent-fg-color: #14100c; --accent-color: #d9772f;
+  --window-bg-color: #1c1610;
+  --window-fg-color: #e6d5b8;
+  --view-bg-color: #14100c;
+  --view-fg-color: #e6d5b8;
+  --headerbar-bg-color: #2a2018;
+  --headerbar-fg-color: #e6d5b8;
+  --headerbar-backdrop-color: #1c1610;
+  --sidebar-bg-color: #231b13;
+  --sidebar-fg-color: #e6d5b8;
+  --sidebar-backdrop-color: #1c1610;
+  --secondary-sidebar-bg-color: #1c1610;
+  --secondary-sidebar-fg-color: #e6d5b8;
+  --card-bg-color: #2f241a;
+  --card-fg-color: #e6d5b8;
+  --popover-bg-color: #2f241a;
+  --popover-fg-color: #e6d5b8;
+  --dialog-bg-color: #2f241a;
+  --dialog-fg-color: #e6d5b8;
+  --accent-bg-color: #d9772f;
+  --accent-fg-color: #14100c;
+  --accent-color: #d9772f;
 }

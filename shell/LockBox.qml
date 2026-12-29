@@ -2,7 +2,6 @@ import QtQuick
 
 // The pain box: keys heat it, a wrong password brings the needle, the right one opens it.
 Item {
-    id: root
     function beat() {
         cool.stop();
         warm.to = Math.min(1, box.heat + 0.22);
@@ -22,7 +21,6 @@ Item {
         property real opening: 0
         fragmentShader: "box.frag.qsb"
 
-        // A cold box does not move, so it costs nothing.
         FrameAnimation {
             running: Theme.animate && box.heat > 0
             onTriggered: box.time = (box.time + frameTime) % 3600

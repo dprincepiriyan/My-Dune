@@ -1,9 +1,12 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
 
 PanelWindow {
+    id: wallpaper
     required property var modelData
+    property bool paused: false
     screen: modelData
     anchors { top: true; bottom: true; left: true; right: true }
     exclusionMode: ExclusionMode.Ignore
@@ -17,6 +20,11 @@ PanelWindow {
         anchors.fill: parent
         visible: false
         layer.enabled: true
+        // Only the cached background is downsampled. Text and moving sand stay native.
+        layer.smooth: true
+        layer.textureSize: Qt.size(Math.max(1, Math.round(width * scaleFactor)), Math.max(1, Math.round(height * scaleFactor)))
+        readonly property real scaleFactor: Math.min(Screen.devicePixelRatio,
+            Math.sqrt(2560 * 1440 / Math.max(1, width * height)))
         property real aspect: width / Math.max(height, 1)
         fragmentShader: "dunes.frag.qsb"
     }
@@ -37,16 +45,16 @@ PanelWindow {
         Behavior on stir { enabled: Theme.animate; NumberAnimation { duration: 3000 } }
         Behavior on rise { enabled: Theme.animate; NumberAnimation { duration: 3000; easing.type: Easing.InOutQuad } }
         fragmentShader: "sand.frag.qsb"
-        // On battery the sand stands still and costs nothing.
         FrameAnimation {
-            running: Theme.animate
+            running: Theme.animate && wallpaper.visible && !wallpaper.paused && !Niri.covered(wallpaper.screen)
             onTriggered: {
-                sand.time = (sand.time + frameTime) % 3600;
-                sand.hot = Stats.cpu >= 90 ? sand.hot + frameTime : 0;
+                const dt = Math.min(frameTime, 0.1);
+                sand.time = (sand.time + dt) % 3600;
+                sand.hot = Stats.cpu >= 90 ? sand.hot + dt : 0;
                 // Surfaces only where it can be seen.
                 sand.up = sand.hot > 8 && (sand.up || (sand.where > 0.25 && sand.where < 0.75));
                 // Crosses in 40 seconds, and stands still while its mouth is up.
-                if (sand.stir > 0) sand.where = (sand.where + frameTime / 40 * (1 - sand.rise)) % 1;
+                if (sand.stir > 0) sand.where = (sand.where + dt / 40 * (1 - sand.rise)) % 1;
             }
         }
     }
@@ -54,7 +62,7 @@ PanelWindow {
     Saying {
         x: parent.width * 0.08; y: parent.height * 0.14
         // Windows are a little see-through: no words behind words.
-        opacity: Niri.workspaces.some(w => w.output === screen.name && w.is_active && w.active_window_id !== null) ? 0 : 1
+        opacity: Niri.workspaces.some(w => w.output === wallpaper.screen.name && w.is_active && w.active_window_id !== null) ? 0 : 1
         Behavior on opacity { enabled: Theme.animate; NumberAnimation { duration: 300 } }
     }
 }

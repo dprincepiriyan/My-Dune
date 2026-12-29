@@ -2,17 +2,36 @@
 # Locks when idle (hypridle) and before sleep (the loop below: lid, power menu, anything).
 # hypridle can only do the second on compositors with hyprland's lock protocol, which niri lacks.
 
+if [ "$1" = prepare ]; then
+    signal=$(busctl --json=short --system wait /org/freedesktop/login1 org.freedesktop.login1.Manager PrepareForSleep) || exit 1
+    case "$signal" in
+        *true*) exec "$LOCK" --ready ;;
+        *false*) exit 0 ;;
+        *) exit 1 ;;
+    esac
+fi
+
 # Own process group, so everything here can end together with niri.
 [ "$1" = child ] || exec setsid "$0" child
-{ niri msg event-stream >/dev/null 2>&1; kill 0; } &
-hypridle -q -c "$(dirname "$(readlink -f "$0")")/hypridle.conf" &
+: "${XDG_RUNTIME_DIR:?Missing session runtime directory}"
+exec 8>"$XDG_RUNTIME_DIR/my-dune-autolock-${WAYLAND_DISPLAY##*/}"
+flock -n 8 || exit 0
+{
+    niri msg event-stream >/dev/null 2>&1
+    kill 0
+} 8>&- &
+here=$(dirname "$(readlink -f "$0")")
+MY_DUNE_ROOT=$(dirname "$here")
+LOCK="$MY_DUNE_ROOT/lock/lock.sh"
+export MY_DUNE_ROOT LOCK
+{
+    while :; do
+        hypridle -q -c "$here/hypridle.conf"
+        sleep 2
+    done
+} 8>&- &
 
-export LOCK="$(dirname "$(readlink -f "$0")")/../lock/lock.sh"
-export SIGNAL="${SIGNAL:---system wait /org/freedesktop/login1 org.freedesktop.login1.Manager PrepareForSleep}"
-# The signal says true before sleep and false on wake-up. A failed round (also: logind refuses new
-# inhibitors while it is going to sleep) is tried again, so this never stops guarding.
 while :; do
     systemd-inhibit --what=sleep --mode=delay --who=My-Dune --why="Lock before sleep" \
-        sh -c 'busctl --json=short $SIGNAL | grep -q true && { "$LOCK" & timeout 4 sh -c "until [ -e $XDG_RUNTIME_DIR/my-dune-locked ]; do sleep 0.1; done"; true; }' \
-        || sleep 1
+        "$here/autolock" prepare 8>&- || sleep 1
 done

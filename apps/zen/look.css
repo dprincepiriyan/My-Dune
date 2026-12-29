@@ -1,5 +1,6 @@
 /* Zen itself. It writes its own colours into the window, so ours need !important. */
-@-moz-document url("chrome://browser/content/browser.xhtml") {
+@-moz-document url("chrome://browser/content/browser.xhtml")
+{
   :root {
     color-scheme: dark !important;
     --zen-primary-color: var(--dune-spice) !important;
@@ -18,17 +19,33 @@
     --urlbarView-highlight-background: var(--dune-edge) !important;
     --urlbarView-highlight-color: var(--dune-sand) !important;
   }
-  #zen-browser-background, #zen-toolbar-background, .zen-toolbar-background {
-    --zen-main-browser-background: linear-gradient(170deg, var(--dune-dusk), var(--dune-ground) 70%) !important;
-    --zen-main-browser-background-old: var(--zen-main-browser-background) !important;
-    --zen-main-browser-background-toolbar: var(--zen-main-browser-background) !important;
-    --zen-main-browser-background-toolbar-old: var(--zen-main-browser-background) !important;
+  #zen-browser-background,
+  #zen-toolbar-background,
+  .zen-toolbar-background {
+    --zen-main-browser-background: linear-gradient(
+      170deg,
+      var(--dune-dusk),
+      var(--dune-ground) 70%
+    ) !important;
+    --zen-main-browser-background-old: var(
+      --zen-main-browser-background
+    ) !important;
+    --zen-main-browser-background-toolbar: var(
+      --zen-main-browser-background
+    ) !important;
+    --zen-main-browser-background-toolbar-old: var(
+      --zen-main-browser-background
+    ) !important;
   }
-  #urlbar[breakout-extend] .urlbar-background { background: var(--dune-ground) !important; border-color: var(--dune-edge) !important; }
+  #urlbar[breakout-extend] .urlbar-background {
+    background: var(--dune-ground) !important;
+    border-color: var(--dune-edge) !important;
+  }
 }
 /* The page of a new tab. */
 @-moz-document url("about:newtab"), url("about:home"), url("about:privatebrowsing") {
-  :root, body {
+  :root,
+  body {
     --newtab-background-color: var(--dune-ground) !important;
     --newtab-background-color-secondary: var(--dune-dusk) !important;
     --newtab-text-primary-color: var(--dune-sand) !important;

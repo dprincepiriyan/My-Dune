@@ -19,4 +19,5 @@ PATH="$t/bin:$PATH" XDG_RUNTIME_DIR="$t" XDG_STATE_HOME="$t" QT_QPA_PLATFORM=off
 ends=$(wc -l <"$t/log")
 logged=$(grep -cE '^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]+$' "$t/my-dune/study" 2>/dev/null)
 [ "$ends" = 1 ] && [ "$logged" = 1 ] && echo "ok   the study timer ends once and is written down once" && exit 0
-echo "FAIL the study timer ended $ends times, written down ${logged:-0} times"; cat "$t/out"; exit 1
+echo "FAIL the study timer ended $ends times, written down ${logged:-0} times"
+cat "$t/out"; exit 1

@@ -4,7 +4,6 @@ import Quickshell.Wayland
 
 // A sandstorm crosses the screen when day turns to night or night to day. Never over a full-screen window, and clicks go through.
 PanelWindow {
-    id: root
     required property var modelData
     screen: modelData
     visible: storm.blown < 1

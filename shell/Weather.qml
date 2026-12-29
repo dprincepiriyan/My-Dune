@@ -11,6 +11,21 @@ Singleton {
     property var now: null // { place, temp, high, low, wind, code }
     property string problem: ""
     property real asked: 0
+    property var activeRequest: null
+    Timer {
+        id: deadline
+        interval: 12000
+        onTriggered: root.cancelRequest()
+    }
+    function cancelRequest() {
+        if (!activeRequest) return;
+        const previous = activeRequest;
+        activeRequest = null;
+        deadline.stop();
+        previous.abort();
+        problem = "Weather request timed out";
+        asked = 0;
+    }
     readonly property string sky: now ? Logic.sky(now.code) : ""
     readonly property string advice: now ? Logic.advice(now.code, now.temp, now.wind) : ""
 
@@ -21,6 +36,7 @@ Singleton {
         blockLoading: true
     }
     function move(name) {
+        cancelRequest();
         file.setText(name.trim() + "\n");
         now = null;
         problem = "";
@@ -50,8 +66,11 @@ Singleton {
     }
     function get(url, done, fail) {
         const request = new XMLHttpRequest();
+        activeRequest = request;
         request.onreadystatechange = () => {
-            if (request.readyState !== XMLHttpRequest.DONE) return;
+            if (request !== root.activeRequest || request.readyState !== XMLHttpRequest.DONE) return;
+            deadline.stop();
+            root.activeRequest = null;
             try {
                 if (request.status !== 200) throw request.status;
                 done(JSON.parse(request.responseText));
@@ -60,6 +79,7 @@ Singleton {
             }
         };
         request.open("GET", url);
+        deadline.restart();
         request.send();
     }
 }

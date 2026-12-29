@@ -39,18 +39,18 @@ Overlay {
         signal hovered(Item area, var event)
         height: 42
         Accessible.role: Accessible.Button
-        Accessible.name: text + " " + note
+        Accessible.name: entry.text + " " + entry.note
         Rectangle { visible: entry.current; width: 2; height: 18; y: 12; color: Theme.ibad }
         Item { id: slot; x: 14; y: 14; width: 18; height: 14 }
         Label {
-            anchors { left: slot.right; leftMargin: 14; right: note.left; rightMargin: 10; verticalCenter: slot.verticalCenter }
+            anchors { left: slot.right; leftMargin: 14; right: detail.left; rightMargin: 10; verticalCenter: slot.verticalCenter }
             elide: Text.ElideRight
             text: entry.text
             color: entry.current || entry.lit ? Theme.sand : Theme.dust
             font.pixelSize: 13
         }
         Label {
-            id: note
+            id: detail
             anchors { right: parent.right; verticalCenter: slot.verticalCenter }
             text: entry.note
             color: entry.bad ? Theme.danger : Theme.dust

@@ -4,7 +4,7 @@ A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github
 
 [![A sandworm rising from moonlit dunes. Click to watch the video.](docs/preview.jpg)](docs/my-dune.mp4)
 
-*Click to watch, 54 seconds. Some moments are sped up or triggered for the video, and the study hours are made up.*
+_Click to watch, 54 seconds. Some moments are sped up or triggered for the video, and the study hours are made up._
 
 - The desert turns from orange to moonlight at 18:00, and everything else with it.
 - A sandworm surfaces when the CPU works hard.
@@ -18,45 +18,45 @@ A Dune desktop for Arch Linux, after the Villeneuve films. [niri](https://github
 ## Try it
 
 ```sh
-sudo pacman -S --needed git niri xwayland-satellite xdg-desktop-portal-gnome quickshell papirus-icon-theme otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick hypridle cliphist wl-clipboard polkit-gnome networkmanager blueman bluez-utils hyprpicker power-profiles-daemon jq hyprlock brightnessctl wireplumber upower libnotify pipewire-audio pipewire-pulse
+sudo pacman -S --needed git niri xwayland-satellite xdg-desktop-portal-gnome quickshell papirus-icon-theme otf-montserrat kitty ttf-jetbrains-mono-nerd fastfetch imagemagick hypridle grim cliphist wl-clipboard polkit-gnome networkmanager blueman bluez-utils hyprpicker power-profiles-daemon jq hyprlock brightnessctl wireplumber upower libnotify pipewire-audio pipewire-pulse
 sudo systemctl enable --now NetworkManager bluetooth power-profiles-daemon
 git clone https://github.com/dprincepiriyan/My-Dune.git ~/Projects/My-Dune
-dbus-run-session niri -c ~/Projects/My-Dune/niri/config.kdl
+~/Projects/My-Dune/session/my-dune-session --preview
 ```
 
 The second line turns on Wi-Fi, Bluetooth and power modes. If something else runs your network, such as `iwd` or `dhcpcd`, turn that off first or leave NetworkManager out.
 
 `dbus-run-session` lets My-Dune show its own notifications while another desktop is running.
 
-Run from an existing desktop, that opens My-Dune in a window and changes nothing else. The config expects the repo at `~/Projects/My-Dune`.
+From any checkout, run `./session/my-dune-session --preview` to open My-Dune in a window.
 
 ## Keys
 
 Mod is Super, or Alt when running in a window. Mod+Shift+/ shows a list on screen; all of them are in `niri/config.kdl`.
 
-| Key | Action |
-|---|---|
-| Mod+A or D | Launcher |
-| Mod+T or Return | Terminal |
-| Mod+V | Clipboard history |
-| Mod+. | Emoji |
-| Mod+N | Study mode |
-| Mod+Ctrl+N | Do not disturb |
-| Mod+Shift+N | Past notifications |
-| Mod+E / B / C | Files / browser / Neovim |
-| Mod+Q | Close window |
-| Mod+arrows | Move focus |
-| Alt+Shift+arrows | Move window |
-| Mod+Ctrl+arrows | Resize |
-| Mod+F, Mod+Shift+F | Maximise, fullscreen |
-| Mod+Space | Float or tile |
-| Mod+1 to 0 | Workspace (add Shift to send the column there) |
-| Alt+Tab | Switch windows, with live previews (Alt+` for one app) |
-| Mod+Tab | Overview |
-| Print, Ctrl+Print | Screenshot of an area, of everything |
-| Mod+L | Lock |
-| Mod+Shift+Delete | Power menu (or click ⏻ in the top right corner) |
-| Mod+Delete | Quit, even if the shell has crashed |
+| Key                | Action                                                 |
+| ------------------ | ------------------------------------------------------ |
+| Mod+A or D         | Launcher                                               |
+| Mod+T or Return    | Terminal                                               |
+| Mod+V              | Clipboard history                                      |
+| Mod+.              | Emoji                                                  |
+| Mod+N              | Study mode                                             |
+| Mod+Ctrl+N         | Do not disturb                                         |
+| Mod+Shift+N        | Past notifications                                     |
+| Mod+E / B / C      | Files / browser / Neovim                               |
+| Mod+Q              | Close window                                           |
+| Mod+arrows         | Move focus                                             |
+| Alt+Shift+arrows   | Move window                                            |
+| Mod+Ctrl+arrows    | Resize                                                 |
+| Mod+F, Mod+Shift+F | Maximise, fullscreen                                   |
+| Mod+Space          | Float or tile                                          |
+| Mod+1 to 0         | Workspace (add Shift to send the column there)         |
+| Alt+Tab            | Switch windows, with live previews (Alt+` for one app) |
+| Mod+Tab            | Overview                                               |
+| Print, Ctrl+Print  | Screenshot of an area, of everything                   |
+| Mod+L              | Lock                                                   |
+| Mod+Shift+Delete   | Power menu (or click ⏻ in the top right corner)        |
+| Mod+Delete         | Quit, even if the shell has crashed                    |
 
 A few keys start apps from the author's machine (`brave`, `code`, `nautilus`, `lockin`, `hype-flow`). Change or remove them to taste.
 
@@ -68,7 +68,7 @@ sudo ~/Projects/My-Dune/session/install.sh
 
 Then restart and pick My-Dune on the login screen. Other desktops stay as they are. To undo: `sudo rm /usr/share/wayland-sessions/my-dune.desktop`.
 
-- **Lock:** after 5 minutes idle, and before every sleep. The screen turns off 30 seconds later. Times are in `session/hypridle.conf`.
+- **Lock:** after 5 minutes idle and on sleep requests. The screen turns off 30 seconds later. Times are in `session/hypridle.conf`. The sleep shortcuts and power menu wait up to 12 seconds for lock confirmation and cancel on timeout. For lid events, logind controls the maximum delay.
 - **Wi-Fi:** click it in the bar for the list of networks; choose one to join, or the connected one to leave. "Other networks" opens `nmtui` for hidden ones and company logins.
 - **Bluetooth:** click it to connect, disconnect or pair. "Other devices" opens `blueman-manager` for ones that want a code, such as keyboards.
 - Right-click either to switch it on or off. They hide when the bar is narrower than 1200 pixels.
@@ -78,7 +78,7 @@ Then restart and pick My-Dune on the login screen. Other desktops stay as they a
 
 ## Lock screen
 
-Two scenes take turns: a thumper that calls the sandworm, and the Gom Jabbar's pain box. Both are `shell/lock.qml`, a program of its own. If it crashes or fails to start, the screen stays locked and hyprlock takes over.
+Two scenes take turns: a thumper that calls the sandworm, and the Gom Jabbar's pain box. Both are `shell/lock.qml`, a program of its own. If it crashes or fails to start, the launcher starts hyprlock and waits for its lock confirmation before reporting readiness.
 
 - **Stuck on it:** press Ctrl+Alt+F3, log in, run `pkill -f shell/lock.qml`, then go back with Ctrl+Alt+F2. hyprlock is there now, and your windows are still open.
 - **Always use plain hyprlock:** `touch ~/Projects/My-Dune/lock/use-plain`. Delete that file to get the scenes back.
@@ -143,6 +143,8 @@ An empty workspace shows the time, the date and a line for the day. The lines ar
 
 From 40% CPU a mound travels under the dunes. After 8 seconds at 90% or more the worm surfaces, and it sinks when the load drops. Charger only. The numbers are in `shell/Wallpaper.qml`.
 
+On wall power, the bar ripples follow the display refresh rate. The wallpaper pauses on each fully covered screen. Only the cached dune background is capped at 3.7 megapixels. Moving sand and lettering render at native resolution.
+
 ## Goals
 
 The bar shows the day count and today's goals from `~/.config/scripts/lockin`, if that script exists. Click it for today's list. It also sends the script's reminders. The entry hides when there is no room beside the clock.
@@ -151,7 +153,7 @@ The bar shows the day count and today's goals from `~/.config/scripts/lockin`, i
 
 Mod+N starts 25 quiet minutes: a worm crosses the bar, and when it reaches the thumper you get a break. Popups are held back meanwhile, except critical ones. Mod+Ctrl+N holds them back without a timer. Click the bar entry to stop either.
 
-Mod+Shift+N lists the last 50 notifications; choose one to see it in full. The list lives in memory only and is gone when the bar restarts. The length is in `shell/Study.qml`.
+Mod+Shift+N lists the last 50 notifications. Choose one to open the saved text. The list lives in memory until the bar restarts. History uses up to 256 KiB of serialized text and keeps up to 16,384 characters per message. The queue keeps up to 50 pending popups, expiring the oldest noncritical ones first.
 
 Each finished session is written to `~/.local/state/my-dune/study`. The calendar marks those days with spice and shows the hours this week and the days in a row. A session you stop early does not count.
 
@@ -173,6 +175,7 @@ niri validate -c niri/config.kdl
 QT_QPA_PLATFORM=offscreen /usr/lib/qt6/bin/qmltestrunner -input tests
 sh tests/lock.sh
 sh tests/study.sh
+sh tests/lifecycle.sh
 sh tests/apps.sh
 sh tests/shaders.sh
 ```

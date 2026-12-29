@@ -3,7 +3,6 @@ import Quickshell
 
 // Dunes with a thumper: keys beat it, a wrong password sinks it, the right one brings the worm.
 Item {
-    id: root
     function beat() {
         sand.beats = Qt.vector4d(0, sand.beats.x, sand.beats.y, sand.beats.z);
         thump.restart();

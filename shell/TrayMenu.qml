@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 
@@ -5,12 +6,15 @@ import Quickshell
 PopupWindow {
     id: root
     property var path: [] // the open menu, last, below the ones that led to it
+    onVisibleChanged: if (!visible) path = []
     function show(menu, x) {
         path = [menu];
         anchor.rect.x = x;
         visible = true;
     }
-    anchor { rect.y: 40; edges: Edges.Top | Edges.Left; gravity: Edges.Bottom | Edges.Right }
+    anchor.rect.y: 40
+    anchor.edges: Edges.Top | Edges.Left
+    anchor.gravity: Edges.Bottom | Edges.Right
     implicitWidth: 240
     implicitHeight: Math.max(1, column.height + 16)
     color: Qt.alpha(Theme.ground, 0.96)
@@ -56,7 +60,7 @@ PopupWindow {
         width: parent.width
         Entry { visible: root.path.length > 1; text: "Back"; mark: "‹"; onPicked: root.path = root.path.slice(0, -1) }
         Repeater {
-            model: levels.count > 0 ? levels.objectAt(levels.count - 1).children : null
+            model: root.visible && levels.count > 0 ? levels.objectAt(levels.count - 1).children : null
             Item {
                 id: row
                 required property var modelData

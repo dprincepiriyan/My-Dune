@@ -5,5 +5,8 @@ css="${XDG_CONFIG_HOME:-$HOME/.config}/gtk-4.0/gtk.css"
 line="@import url(\"file://$(dirname "$(readlink -f "$0")")/live.css\");"
 mkdir -p "$(dirname "$css")" && touch "$css"
 new=$(mktemp) && trap 'rm -f "$new"' EXIT
-{ [ "$1" = undo ] || echo "$line"; grep -vxF "$line" "$css" || true; } >"$new"
+{
+    [ "$1" = undo ] || echo "$line"
+    grep -vxF "$line" "$css" || true
+} >"$new"
 cat "$new" >"$css"

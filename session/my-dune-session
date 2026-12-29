@@ -1,14 +1,33 @@
 #!/bin/sh
 # Started by the login screen. Runs niri with this repo's config and undoes its own changes afterwards.
-export NIRI_CONFIG="$(dirname "$(readlink -f "$0")")/../niri/config.kdl"
-# Emptied at the end, so app colours do not follow you to another desktop.
-here="$(dirname "$(readlink -f "$0")")/.."
-# The hypridle user service belongs to another desktop's lock screen. --runtime: gone after a reboot at the latest.
-trap 'systemctl --user unmask --runtime hypridle.service; systemctl --user unset-environment NIRI_CONFIG; : >"$here/gtk/live.css"; : >"$here/apps/zen/live.css"' EXIT
-systemctl --user mask --runtime hypridle.service
-# hype-auto-power-profile fights battery-mode over the power profile, so it skips My-Dune. Its unit is in ~/.config,
-# where a runtime mask has no effect. NIRI_CONFIG is unset above, so on another desktop it starts as before.
+set -e
+here=$(realpath "$(dirname "$(readlink -f "$0")")/..")
+export MY_DUNE_ROOT="$here"
+export NIRI_CONFIG="$MY_DUNE_ROOT/niri/config.kdl"
+if [ "$1" = --preview ]; then
+    exec dbus-run-session niri -c "$NIRI_CONFIG"
+fi
+if systemctl --user -q is-active niri.service; then
+    echo "A niri session is already running." >&2
+    exit 1
+fi
 skip="$XDG_RUNTIME_DIR/systemd/user/hype-auto-power-profile.service.d"
-mkdir -p "$skip" && printf '[Unit]\nConditionEnvironment=!NIRI_CONFIG\n' >"$skip/my-dune.conf" && systemctl --user daemon-reload
-# exit on the same line: sh reads this file as it goes, and an update meanwhile must not add a second start.
-niri-session; exit
+masked=no
+trap '
+    if [ "$masked" = yes ]; then systemctl --user unmask --runtime hypridle.service || true; fi
+    systemctl --user unset-environment NIRI_CONFIG MY_DUNE_ROOT || true
+    rm -f "$skip/my-dune.conf" || true
+    systemctl --user daemon-reload || true
+    : >"$here/gtk/live.css"
+    : >"$here/apps/zen/live.css"
+' EXIT
+trap 'exit 1' HUP INT TERM
+case $(systemctl --user is-enabled hypridle.service) in
+    masked*) ;;
+    *) systemctl --user mask --runtime hypridle.service && masked=yes ;;
+esac
+# A unit installed under ~/.config takes precedence over a runtime mask.
+mkdir -p "$skip"
+printf '[Unit]\nConditionEnvironment=!MY_DUNE_ROOT\n' >"$skip/my-dune.conf"
+systemctl --user daemon-reload
+niri-session

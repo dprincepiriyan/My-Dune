@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -13,8 +14,7 @@ Overlay {
     readonly property string lock: Quickshell.shellPath("../lock/lock.sh")
     readonly property var actions: [
         { name: "Lock", command: [lock] },
-        // session/autolock locks the screen on the way down.
-        { name: "Sleep", command: ["systemctl", "suspend"] },
+        { name: "Sleep", command: [lock, "--suspend"] },
         { name: "Log out", command: ["niri", "msg", "action", "quit", "--skip-confirmation"] },
         { name: "Restart", command: ["systemctl", "reboot"] },
         { name: "Shut down", command: ["systemctl", "poweroff"] }
