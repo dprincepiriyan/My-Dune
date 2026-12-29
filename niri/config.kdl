@@ -26,12 +26,6 @@ layout {
     }
 }
 
-workspace "Arrakeen"
-workspace "Tabr"
-workspace "Carthag"
-workspace "Caladan"
-workspace "Giedi"
-
 layer-rule {
     match namespace="^my-dune-wallpaper$"
     place-within-backdrop true

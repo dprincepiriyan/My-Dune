@@ -21,6 +21,8 @@ PanelWindow {
     color: Qt.alpha(Theme.ground, 0.72)
 
     readonly property var places: Niri.workspaces.filter(w => w.output === screen.name)
+    // By position. Names in niri's config would keep empty workspaces open.
+    readonly property list<string> names: ["Arrakeen", "Tabr", "Carthag", "Caladan", "Giedi"]
     readonly property int current: places.findIndex(w => w.is_active)
 
     readonly property var wifi: Networking.devices.values.find(d => d.type === DeviceType.Wifi && d.connected)?.networks.values.find(n => n.connected)
@@ -46,7 +48,7 @@ PanelWindow {
                 Text {
                     id: label
                     anchors.centerIn: parent
-                    text: (place.workspace?.name ?? place.workspace?.idx ?? "").toString().toUpperCase()
+                    text: (place.workspace?.name ?? bar.names[place.index] ?? place.workspace?.idx ?? "").toString().toUpperCase()
                     color: place.active ? Theme.sand : hover.containsMouse ? Theme.spice : Theme.dust
                     font { family: Theme.font; pixelSize: 10; letterSpacing: 2; weight: Font.Medium }
                     Behavior on color { enabled: Theme.animate; ColorAnimation { duration: 300 } }
