@@ -179,3 +179,7 @@ sh tests/lifecycle.sh
 sh tests/apps.sh
 sh tests/shaders.sh
 ```
+
+## License
+
+[MIT](LICENSE). This is a fan project: Dune, its names and its characters belong to their owners.
