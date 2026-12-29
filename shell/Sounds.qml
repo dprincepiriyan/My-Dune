@@ -5,7 +5,6 @@ import Quickshell.Io
 
 // Small sounds: a thumper for popups, wind for the lock, a tick for the volume. Silent until turned on in the sound panel.
 Singleton {
-    id: root
     property bool on: false
     Component.onCompleted: on = file.text().trim() === "on"
     function play(name) {

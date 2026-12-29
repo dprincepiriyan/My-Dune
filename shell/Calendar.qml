@@ -1,6 +1,6 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
-import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import "study.js" as Logic

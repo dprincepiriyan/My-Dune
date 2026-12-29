@@ -6,7 +6,9 @@ Picker {
     id: root
     WlrLayershell.namespace: "my-dune-history"
     prompt: "Remember"
-    items: Study.history
+    items: open ? Study.history.map(entry => Object.assign({}, entry, {
+        name: [entry.at, entry.app, entry.title, entry.body.replace(/\s+/g, " ")].filter(s => s).join("  ·  ")
+    })) : []
     onChosen: entry => Study.show(entry.app, entry.title, entry.body, 15000)
 
     IpcHandler {

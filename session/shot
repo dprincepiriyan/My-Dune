@@ -1,6 +1,16 @@
 #!/bin/sh
 # Takes a screenshot of an area, or of everything: session/shot [screen]. If ours fails, niri's own tool takes over.
+: "${XDG_RUNTIME_DIR:?Missing session runtime directory}"
 exec 9>"$XDG_RUNTIME_DIR/my-dune-shot.lock"
 flock -n 9 || exit 0 # one is open already
-AREA=$1 OUTPUT=$(niri msg --json focused-output | jq -r .name) QS_DISABLE_CRASH_HANDLER=1 \
+tmp=$(mktemp -d "$XDG_RUNTIME_DIR/my-dune-capture.XXXXXXXX") || exit 1
+trap 'rm -rf "$tmp"; rm -f "$XDG_RUNTIME_DIR/my-dune-shot.png"' EXIT
+OUTPUT=$(niri msg --json focused-output | jq -r .name)
+export OUTPUT
+unset MY_DUNE_SNAPSHOT
+# Some nested compositors only expose DMA-BUF v3. Capture before opening the overlay.
+if command -v grim >/dev/null && timeout -k 1 2 grim -o "$OUTPUT" "$tmp/screen.png"; then
+    export MY_DUNE_SNAPSHOT="$tmp/screen.png"
+fi
+AREA=$1 QS_DISABLE_CRASH_HANDLER=1 \
     qs -p "$(dirname "$(readlink -f "$0")")/../shell/shot.qml" 9>&- || niri msg action screenshot

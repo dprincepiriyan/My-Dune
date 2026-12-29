@@ -12,7 +12,8 @@ function cpuPercent(before, now) {
 }
 
 function memory(text) {
-    const kib = key => Number(text.match(new RegExp("^" + key + ":\\s+(\\d+)", "m"))[1]);
-    const total = kib("MemTotal"), used = total - kib("MemAvailable");
-    return { gib: used / 1048576, percent: Math.round(100 * used / total) };
+    const kib = (key) => Number(text.match(new RegExp("^" + key + ":\\s+(\\d+)", "m"))[1]);
+    const total = kib("MemTotal"),
+        used = total - kib("MemAvailable");
+    return { gib: used / 1048576, percent: Math.round((100 * used) / total) };
 }

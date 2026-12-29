@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -10,7 +11,7 @@ Flyout {
     id: root
     readonly property var sink: Pipewire.defaultAudioSink
     readonly property var source: Pipewire.defaultAudioSource
-    readonly property var outputs: Pipewire.nodes.values.filter(n => n.isSink && !n.isStream && n.audio)
+    readonly property var outputs: root.visible ? Pipewire.nodes.values.filter(n => n.isSink && !n.isStream && n.audio) : []
     property real light: -1 // unknown until brightnessctl answers
     WlrLayershell.namespace: "my-dune-controls"
     title: "Stillsuit"
@@ -20,7 +21,7 @@ Flyout {
         target: "controls"
         function toggle(): void { root.open = !root.open; }
     }
-    PwObjectTracker { objects: [root.sink, root.source, ...root.outputs] }
+    PwObjectTracker { objects: root.visible ? [root.sink, root.source, ...root.outputs] : [] }
     Process {
         id: read
         command: ["brightnessctl", "-m", "-c", "backlight"]

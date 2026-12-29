@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import "search.js" as Search
@@ -6,6 +7,8 @@ import "search.js" as Search
 Overlay {
     id: root
     property var items: []
+    readonly property string query: input.text
+    signal endReached()
     property string prompt: ""
     signal chosen(var item)
 
@@ -16,6 +19,7 @@ Overlay {
         list.currentIndex = 0;
         input.forceActiveFocus();
     }
+    onVisibleChanged: if (!visible) input.text = ""
     function choose(item) {
         if (!item) return;
         open = false;
@@ -54,6 +58,7 @@ Overlay {
         width: parent.width
         height: 44 * 8
         clip: true
+        onAtYEndChanged: if (atYEnd && count > 0) root.endReached()
         model: root.visible ? Search.search(root.items, input.text) : []
         highlightMoveDuration: Theme.animate ? 180 : 0
         highlight: Item {

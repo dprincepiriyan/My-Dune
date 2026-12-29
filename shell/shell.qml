@@ -1,11 +1,12 @@
 //@ pragma IconTheme Papirus-Dark
+pragma ComponentBehavior: Bound
 import Quickshell
 
 ShellRoot {
     Sync {}
     Variants {
         model: Quickshell.screens
-        Wallpaper {}
+        Wallpaper { paused: notifications.locked }
     }
     Variants {
         model: Quickshell.screens
@@ -33,5 +34,5 @@ ShellRoot {
     Calendar { id: calendarPanel }
     Thirst {}
     Osd {}
-    Notifications {}
+    Notifications { id: notifications }
 }

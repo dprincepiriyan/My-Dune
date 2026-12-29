@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -63,8 +64,8 @@ Flyout {
         model: ScriptModel { values: root.visible && Networking.wifiEnabled ? Logic.order(root.networks) : [] }
         Keys.onUpPressed: decrementCurrentIndex()
         Keys.onDownPressed: incrementCurrentIndex()
-        Keys.onReturnPressed: event => { if (!event.isAutoRepeat) root.choose(currentItem?.modelData); }
-        Keys.onEnterPressed: event => { if (!event.isAutoRepeat) root.choose(currentItem?.modelData); }
+        Keys.onReturnPressed: event => { if (!event.isAutoRepeat) root.choose(model.values[currentIndex]); }
+        Keys.onEnterPressed: event => { if (!event.isAutoRepeat) root.choose(model.values[currentIndex]); }
         delegate: Item {
             id: row
             required property var modelData

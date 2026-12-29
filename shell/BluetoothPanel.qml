@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
@@ -69,8 +70,8 @@ Flyout {
         model: ScriptModel { values: root.devices }
         Keys.onUpPressed: decrementCurrentIndex()
         Keys.onDownPressed: incrementCurrentIndex()
-        Keys.onReturnPressed: event => { if (!event.isAutoRepeat) root.choose(currentItem?.modelData); }
-        Keys.onEnterPressed: event => { if (!event.isAutoRepeat) root.choose(currentItem?.modelData); }
+        Keys.onReturnPressed: event => { if (!event.isAutoRepeat) root.choose(model.values[currentIndex]); }
+        Keys.onEnterPressed: event => { if (!event.isAutoRepeat) root.choose(model.values[currentIndex]); }
         delegate: Flyout.Entry {
             id: row
             required property var modelData

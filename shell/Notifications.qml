@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -23,8 +24,19 @@ PanelWindow {
         imageSupported: true
         onNotification: notification => {
             notification.tracked = true;
+            Qt.callLater(root.trimQueue);
             if (root.shown(notification)) Sounds.play("thumper");
         }
+    }
+
+    // Persistent notifications also keep timers, actions and images alive.
+    function trimQueue() {
+        const pending = server.trackedNotifications.values;
+        const excess = pending.length - 50;
+        if (excess <= 0) return;
+        const ordinary = pending.filter(n => n.urgency !== NotificationUrgency.Critical);
+        const critical = pending.filter(n => n.urgency === NotificationUrgency.Critical);
+        for (const n of ordinary.concat(critical).slice(0, excess)) n.expire();
     }
 
     // While quiet only critical ones and our own show; the rest wait in the history.

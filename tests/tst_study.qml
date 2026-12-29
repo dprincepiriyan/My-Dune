@@ -14,6 +14,15 @@ TestCase {
         compare(h.filter(e => e.id === 20).length, 1);
     }
 
+    function test_large_history() {
+        let entries = [];
+        for (let i = 0; i < 50; i++)
+            entries = Study.remember(entries, { id: i, body: "界".repeat(16384) });
+        verify(entries.length > 0 && entries.length < 50);
+        compare(entries[0].id, 49);
+        verify(JSON.stringify(entries).length * 3 <= 256 * 1024);
+    }
+
     function test_report() {
         // 1 March 2026 is a Sunday, so the week began on 23 February.
         const days = Study.parse("2026-02-28 25\n2026-02-28 25\nrubbish\n2026-02-27 25\n2026-02-22 50\n");
