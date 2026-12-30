@@ -94,7 +94,7 @@ PanelWindow {
             if (event.key === Qt.Key_Escape) Qt.exit(0);
             else if (event.key === Qt.Key_Z && event.modifiers & Qt.ControlModifier) root.undo();
             else if (event.key === Qt.Key_C) root.take(false);
-            else if (event.key === Qt.Key_S || event.key === Qt.Key_Return || event.key === Qt.Key_Enter) root.take(true);
+            else if (event.key === Qt.Key_Space || event.key === Qt.Key_S || event.key === Qt.Key_Return || event.key === Qt.Key_Enter) root.take(true);
             else if (event.key === Qt.Key_D && root.chosen) root.drawing = !root.drawing;
         }
 

@@ -106,7 +106,7 @@ The cursor becomes a crysknife that turns blue over links, and a worm's mouth wh
 
 Print freezes the screen. Drag over an area, then:
 
-- **C** copies, **S** or Enter saves to `~/Pictures/Screenshots` and copies, **D** draws, Ctrl+Z undoes a line, Escape cancels.
+- **C** copies, **Space**, **S** or Enter saves to `~/Pictures/Screenshots` and copies, **D** draws, Ctrl+Z undoes a line, Escape cancels.
 - Enter without dragging takes everything.
 
 A shield flares over the picture and it blows away as sand. The tool is `shell/shot.qml`, a program of its own; if it fails, niri's own screenshot tool opens.
