@@ -86,7 +86,7 @@ Two scenes take turns: a thumper that calls the sandworm, and the Gom Jabbar's p
 
 ## Change the pictures
 
-Each new terminal greets you with a random picture.
+Each new terminal greets you with a different picture; all are shown once before any repeats.
 
 - **Add one:** drop any PNG into `art/`, or into `art/local/` to keep it off GitHub.
 - **Remove one:** delete its file.
@@ -178,6 +178,7 @@ sh tests/study.sh
 sh tests/lifecycle.sh
 sh tests/apps.sh
 sh tests/shaders.sh
+sh tests/greet.sh
 ```
 
 ## License

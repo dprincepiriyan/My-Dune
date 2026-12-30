@@ -2,7 +2,21 @@
 # Greets with a random picture from art/ or art/local/, then starts the shell.
 # A picture's .txt holds its name on line 1 and accent colour on line 2.
 root=$(dirname "$(readlink -f "$0")")/..
-pic=$(find "$root/art" -name '*.png' | shuf -n 1)
+# Every picture is shown once before any comes back.
+# shortcut: two terminals opened at the same instant can match, add flock if that happens.
+seen="${XDG_STATE_HOME:-$HOME/.local/state}/my-dune/pictures"
+mkdir -p "${seen%/*}" && touch "$seen"
+pick() { find "$root/art" -name '*.png' | grep -vxFf "$seen" | shuf -n 1; }
+pic=$(pick)
+if [ -z "$pic" ]; then
+    # All shown: start over, but not with the last one.
+    last=$(tail -n 1 "$seen")
+    echo "$last" >"$seen"
+    pic=$(pick)
+fi
+# Only one picture, or the list cannot be written.
+[ -n "$pic" ] || pic=$(find "$root/art" -name '*.png' | shuf -n 1)
+echo "$pic" >>"$seen"
 MY_DUNE_NAME="$(sed -n 1p "${pic%.png}.txt" 2>/dev/null)"
 export MY_DUNE_NAME
 color=$(sed -n 2p "${pic%.png}.txt" 2>/dev/null)
