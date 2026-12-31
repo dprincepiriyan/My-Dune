@@ -5,7 +5,15 @@ here=$(realpath "$(dirname "$(readlink -f "$0")")/..")
 export MY_DUNE_ROOT="$here"
 export NIRI_CONFIG="$MY_DUNE_ROOT/niri/config.kdl"
 if [ "$1" = --preview ]; then
-    exec dbus-run-session niri -c "$NIRI_CONFIG"
+    # Take the app colours out again, unless a real My-Dune session is using them.
+    trap '
+        if ! systemctl --user show-environment | grep -q "^MY_DUNE_ROOT="; then
+            : >"$here/gtk/live.css"
+            : >"$here/apps/zen/live.css"
+        fi
+    ' EXIT
+    trap 'exit 1' HUP INT TERM
+    dbus-run-session niri -c "$NIRI_CONFIG"; exit
 fi
 if systemctl --user -q is-active niri.service; then
     echo "A niri session is already running." >&2
