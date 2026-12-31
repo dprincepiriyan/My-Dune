@@ -47,6 +47,7 @@ Singleton {
     function refresh(name = city) {
         if (!name || Date.now() - asked < 30 * 60000) return;
         asked = Date.now();
+        now = null; // too old to pass for today's, also when no answer comes
         const mine = asked;
         const fail = why => { if (mine === root.asked) { problem = why; asked = 0; } };
         get("https://geocoding-api.open-meteo.com/v1/search?count=1&name=" + encodeURIComponent(name), found => {
