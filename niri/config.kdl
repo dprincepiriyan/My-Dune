@@ -189,7 +189,7 @@ binds {
 
     // Session
     // Screen off after 30 seconds, but only if this is still the same lock.
-    Mod+L repeat=false hotkey-overlay-title="Lock" { spawn-sh "\"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/lock/lock.sh\" & sleep 30; at=$(stat -c %Y \"$XDG_RUNTIME_DIR/my-dune-locked\" 2>/dev/null) && [ $(($(date +%s) - at)) -ge 28 ] && niri msg action power-off-monitors"; }
+    Mod+L repeat=false hotkey-overlay-title="Lock" { spawn-sh "\"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/lock/lock.sh\" & sleep 30; at=$(stat -c %Y \"$XDG_RUNTIME_DIR/my-dune-locked-${WAYLAND_DISPLAY##*/}\" 2>/dev/null) && [ $(($(date +%s) - at)) -ge 28 ] && niri msg action power-off-monitors"; }
     Mod+Shift+Delete repeat=false hotkey-overlay-title="Power menu" { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call power toggle"; }
     Mod+Shift+E repeat=false hotkey-overlay-title=null { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call power toggle"; }
     // These two work even if the shell has crashed.

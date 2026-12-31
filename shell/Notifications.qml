@@ -45,7 +45,7 @@ PanelWindow {
     // lock/lock.sh keeps this file while the screen is locked.
     property bool locked: false
     FileView {
-        path: Quickshell.env("XDG_RUNTIME_DIR") + "/my-dune-locked"
+        path: Quickshell.env("XDG_RUNTIME_DIR") + "/my-dune-locked-" + Quickshell.env("WAYLAND_DISPLAY").split("/").pop()
         watchChanges: true
         printErrors: false
         onFileChanged: reload()

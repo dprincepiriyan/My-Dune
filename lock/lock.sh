@@ -3,9 +3,10 @@
 # If they fail in any way, hyprlock takes over. To always use hyprlock: touch lock/use-plain
 here=$(dirname "$(readlink -f "$0")")
 : "${XDG_RUNTIME_DIR:?Missing session runtime directory}"
-export LOCKED="$XDG_RUNTIME_DIR/my-dune-locked"
+# One of each per session: a locked preview must not pass for a locked screen.
+export LOCKED="$XDG_RUNTIME_DIR/my-dune-locked-${WAYLAND_DISPLAY##*/}"
 
-guard="$XDG_RUNTIME_DIR/my-dune-lock"
+guard="$XDG_RUNTIME_DIR/my-dune-lock-${WAYLAND_DISPLAY##*/}"
 ready() {
     [ -e "$LOCKED" ] || return 1
     flock -n -E 42 "$guard" true

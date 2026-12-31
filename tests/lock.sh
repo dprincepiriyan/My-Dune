@@ -4,7 +4,7 @@ t=$(mktemp -d) || exit 1
 trap 'touch "$t/quit"; sleep 0.5; rm -rf "$t"' EXIT
 root=$(dirname "$(readlink -f "$0")")/..
 mkdir "$t/bin" "$t/lock" && cp -R "$root/session" "$t/" && cp "$root/lock/lock.sh" "$t/lock/"
-export T="$t" XDG_RUNTIME_DIR="$t" XDG_STATE_HOME="$t" PATH="$t/bin:$PATH"
+export T="$t" WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR="$t" XDG_STATE_HOME="$t" PATH="$t/bin:$PATH"
 failed=0
 check() { if [ "$2" = "$3" ]; then echo "ok   $1"; else
     echo "FAIL $1: expected '$2', got '$3'"
@@ -29,7 +29,7 @@ for code in 10 0 1 139; do
 done
 # Stand-ins log readiness to a private file. No call here may reach the host's systemctl.
 fake systemctl "$(cat <<'MOCK'
-test -f "$T/my-dune-locked" && echo "$1" >>"$T/power"
+test -f "$T/my-dune-locked-wayland-1" && echo "$1" >>"$T/power"
 MOCK
 )"
 fake hyprlock "$(cat <<'MOCK'
@@ -50,12 +50,12 @@ check "a running fallback alone is not ready" "" "$(cat "$t/power")"
 wait "$request"
 check "suspend follows confirmation" suspend "$(cat "$t/power")"
 sleep 0.8
-check "unlock removes the marker" no "$(if [ -e "$t/my-dune-locked" ]; then echo yes; else echo no; fi)"
+check "unlock removes the marker" no "$(if [ -e "$t/my-dune-locked-wayland-1" ]; then echo yes; else echo no; fi)"
 fake hyprlock "$(cat <<'MOCK'
 exit 1
 MOCK
 )"
-touch "$t/my-dune-locked"
+touch "$t/my-dune-locked-wayland-1"
 if "$t/lock/lock.sh" --suspend 2>/dev/null; then failed=1; fi
 check "a stale marker cannot start suspend" suspend "$(cat "$t/power")"
 fake qs "$(cat <<'MOCK'
@@ -71,6 +71,12 @@ first=$!
 "$t/lock/lock.sh" --ready || failed=1
 wait "$first" || failed=1
 check "concurrent callers share one locker" 1 "$(wc -l <"$t/count")"
+sleep 0.8
+# A preview window that is locked says nothing about the real screen.
+: >"$t/count"
+WAYLAND_DISPLAY=wayland-2 "$t/lock/lock.sh" --ready
+"$t/lock/lock.sh" --ready || failed=1
+check "a locked preview does not stop the real lock" 2 "$(wc -l <"$t/count")"
 sleep 0.8
 
 # autolock: every sleep locks, whatever happened before it.
