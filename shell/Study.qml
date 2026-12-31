@@ -48,9 +48,10 @@ Singleton {
     function finish() {
         const waiting = held;
         // Long past the end means the laptop slept through it: not a harvest.
-        if (Date.now() - saved.until < 60000) harvest();
+        const done = Date.now() - saved.until < 60000;
+        if (done) harvest();
         saved.until = 0;
-        show("Study", "The worm has come", "25 minutes done. Take a break."
+        show("Study", done ? "The worm has come" : "The worm went by", (done ? "25 minutes done. Take a break." : "The laptop slept through the end, so this one does not count.")
             + (waiting ? `\n${waiting} notification${waiting > 1 ? "s" : ""} waited: Super+Shift+N.` : ""), 0);
     }
     // One line per finished session, only ever added to: the date and the minutes.
