@@ -290,7 +290,7 @@ binds {
     XF86AudioNext allow-when-locked=true { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call media next"; }
     XF86AudioPrev allow-when-locked=true { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call media previous"; }
     XF86MonBrightnessUp allow-when-locked=true { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call osd brightness $(brightnessctl -m -c backlight set 5%+ | cut -d, -f4 | tr -d %)"; }
-    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call osd brightness $(brightnessctl -m -c backlight --min-value=8 set 5%- | cut -d, -f4 | tr -d %)"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "qs -p \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/shell\" ipc call osd brightness $(brightnessctl -m -c backlight --min-value=40 set 5%- | cut -d, -f4 | tr -d %)"; }
 
     Print repeat=false hotkey-overlay-title="Screenshot" { spawn-sh "\"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/session/shot\""; }
     Ctrl+Print repeat=false { spawn-sh "\"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/session/shot\" screen"; }
