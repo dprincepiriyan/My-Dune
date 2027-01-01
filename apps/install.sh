@@ -1,5 +1,5 @@
 #!/bin/sh
-# Gives Zen, VS Code and Neovim the Dune colours, whichever of them you have. To undo: apps/install.sh undo
+# Gives Files and other modern GNOME apps, Zen, VS Code and Neovim the Dune colours, whichever of them you have. To undo: apps/install.sh undo
 set -e
 here=$(dirname "$(readlink -f "$0")")
 config="${XDG_CONFIG_HOME:-$HOME/.config}"
@@ -16,6 +16,10 @@ first() {
     [ -s "$1" ] || rm "$1"
 }
 [ "$1" = undo ] && undo=1 || undo=
+
+# Files and other GNOME apps: one line in your gtk.css. No colours unless My-Dune runs.
+mkdir -p "$config/gtk-4.0"
+first "$config/gtk-4.0/gtk.css" "@import url(\"file://$(dirname "$here")/gtk/live.css\");"
 
 # Zen: colours in the profile it starts with, and the setting that lets it read them. No colours unless My-Dune runs.
 for root in "$config/zen" "$HOME/.zen"; do

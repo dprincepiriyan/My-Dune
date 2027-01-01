@@ -114,14 +114,10 @@ A shield flares over the picture and it blows away as sand. The tool is `shell/s
 ## App colours
 
 ```sh
-sh ~/Projects/My-Dune/gtk/install.sh          # sh gtk/install.sh undo goes back
+sh ~/Projects/My-Dune/apps/install.sh         # sh apps/install.sh undo goes back
 ```
 
 Files and other modern GNOME apps take the sand or moonlight colours, only while My-Dune runs. An app that is already open changes when you next start it. The colours are in `gtk/day.css` and `gtk/night.css`.
-
-```sh
-sh ~/Projects/My-Dune/apps/install.sh         # sh apps/install.sh undo goes back
-```
 
 The same for Zen, VS Code and Neovim. Zen follows day and night while My-Dune runs, from its next start. VS Code gets two themes, My-Dune and My-Dune Night (Ctrl+K Ctrl+T). Neovim gets the colorscheme `my-dune`, day or night by the hour it starts; LazyVim is set to use it.
 
