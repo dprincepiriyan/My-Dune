@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls.Basic
-import Quickshell.Io
 import Quickshell.Wayland
 import "study.js" as Logic
 
@@ -22,10 +21,6 @@ Flyout {
         const to = by ? new Date(grid.year, grid.month + by, 1) : today;
         grid.year = to.getFullYear();
         grid.month = to.getMonth();
-    }
-    IpcHandler {
-        target: "calendar"
-        function toggle(): void { root.open = !root.open; }
     }
 
     DayOfWeekRow {

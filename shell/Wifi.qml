@@ -1,7 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
-import Quickshell.Io
 import Quickshell.Networking
 import Quickshell.Wayland
 import "wifi.js" as Logic
@@ -43,11 +42,6 @@ Flyout {
         const lost = reason === ConnectionFailReason.WifiNetworkLost;
         if (!lost && lock(network) === "password") asking = network;
         why = lost ? "Out of reach" : reason === ConnectionFailReason.NoSecrets ? "Wrong password" : "Could not join";
-    }
-
-    IpcHandler {
-        target: "wifi"
-        function toggle(): void { root.open = !root.open; }
     }
 
     Flyout.Label {

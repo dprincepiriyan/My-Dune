@@ -2,7 +2,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Bluetooth
-import Quickshell.Io
 import Quickshell.Wayland
 
 Flyout {
@@ -51,12 +50,6 @@ Flyout {
         }
     }
     QtObject { id: wait; property bool trying: false }
-
-    IpcHandler {
-        target: "bluetooth"
-        function toggle(): void { root.open = !root.open; }
-        function power(): void { root.power(); }
-    }
 
     Flyout.Label {
         visible: list.count === 0

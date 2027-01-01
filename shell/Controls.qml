@@ -17,10 +17,6 @@ Flyout {
     title: "Stillsuit"
     onOpened: { read.running = true; volume.forceActiveFocus(); }
 
-    IpcHandler {
-        target: "controls"
-        function toggle(): void { root.open = !root.open; }
-    }
     PwObjectTracker { objects: root.visible ? [root.sink, root.source, ...root.outputs] : [] }
     Process {
         id: read
