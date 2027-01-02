@@ -166,6 +166,17 @@ PanelWindow {
         }
         // A computer without a battery still needs the way in.
         Link { visible: !UPower.displayDevice.isLaptopBattery; label: "SUIT"; value: "Open"; onClicked: bar.controlsMenu() }
+        // Blue within blue while it keeps the screen from sleeping.
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: Awake.on ? "\uf06e" : "\uf070"
+            color: Awake.on ? Theme.ibad : watch.containsMouse ? Theme.spice : Theme.dust
+            font { family: "JetBrainsMono Nerd Font"; pixelSize: 15 }
+            Accessible.role: Accessible.CheckBox
+            Accessible.name: "Keep the screen on"
+            Accessible.checked: Awake.on
+            MouseArea { id: watch; anchors { fill: parent; margins: -8; rightMargin: -6 } hoverEnabled: true; onClicked: Awake.toggle() }
+        }
         Text {
             anchors.verticalCenter: parent.verticalCenter
             text: "⏻"

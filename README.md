@@ -73,6 +73,7 @@ Then restart and pick My-Dune on the login screen. Other desktops stay as they a
 - **Bluetooth:** click it to connect, disconnect or pair. "Other devices" opens `blueman-manager` for ones that want a code, such as keyboards.
 - Right-click either to switch it on or off. They hide when the bar is narrower than 1200 pixels.
 - **Sound, brightness and power mode:** click the battery. Click a percentage to mute.
+- **Keep the screen on:** click the eye next to ⏻. While it is blue, the screen does not lock or turn off by itself. Mod+L and sleep still lock. It is off again after a restart.
 - **Calendar and weather:** click the clock. The weather stays off until you type a city there; the city then goes to [open-meteo.com](https://open-meteo.com), and is kept in `~/.config/my-dune/city`. Delete that file to stop.
 - **Clipboard:** history is stored unencrypted in `~/.cache/cliphist`. `cliphist wipe` clears it.
 
