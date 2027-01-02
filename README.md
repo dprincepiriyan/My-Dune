@@ -44,6 +44,7 @@ Mod is Super, or Alt when running in a window. Mod+Shift+/ shows a list on scree
 | Mod+Ctrl+N         | Do not disturb                                         |
 | Mod+Shift+N        | Past notifications                                     |
 | Mod+E / B / C      | Files / browser / Neovim                               |
+| Mod+Z              | Zen                                                    |
 | Mod+Q              | Close window                                           |
 | Mod+arrows         | Move focus                                             |
 | Alt+Shift+arrows   | Move window                                            |
@@ -58,7 +59,7 @@ Mod is Super, or Alt when running in a window. Mod+Shift+/ shows a list on scree
 | Mod+Shift+Delete   | Power menu (or click ⏻ in the top right corner)        |
 | Mod+Delete         | Quit, even if the shell has crashed                    |
 
-A few keys start apps from the author's machine (`brave`, `code`, `nautilus`, `lockin`, `hype-flow`). Change or remove them to taste.
+A few keys start apps from the author's machine (`brave`, `zen-browser`, `code`, `nautilus`, `lockin`, `hype-flow`). Change or remove them to taste.
 
 ## Use it as your desktop
 

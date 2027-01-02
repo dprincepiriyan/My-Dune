@@ -170,6 +170,7 @@ binds {
     Mod+E repeat=false hotkey-overlay-title="Files" { spawn "nautilus" "-w"; }
     Mod+U repeat=false hotkey-overlay-title=null { spawn "nautilus" "-w"; }
     Mod+B repeat=false hotkey-overlay-title="Browser" { spawn "brave"; }
+    Mod+Z repeat=false hotkey-overlay-title="Zen" { spawn "zen-browser"; }
     Mod+C repeat=false hotkey-overlay-title="Neovim" { spawn-sh "kitty -c \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/terminal/kitty.conf\" nvim"; }
     Ctrl+Shift+Escape repeat=false hotkey-overlay-title="htop" { spawn-sh "kitty -c \"${MY_DUNE_ROOT:-$HOME/Projects/My-Dune}/terminal/kitty.conf\" htop"; }
     Mod+Shift+P repeat=false hotkey-overlay-title="Pick a colour" { spawn "hyprpicker" "-a"; }
